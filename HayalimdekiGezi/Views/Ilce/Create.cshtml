@@ -1,0 +1,33 @@
+@model HayalimdekiGezi.Models.Ilce
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white text-center py-3">
+            <h5 class="mb-0 fw-bold">Yeni Turistik Bölge / Lokasyon Ekle</h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-4">
+                    <label asp-for="SehirId" class="form-label fw-semibold text-secondary">Bağlı Olduğu Şehir</label>
+                    <select asp-for="SehirId" class="form-select form-select-lg border-2" asp-items="ViewBag.Sehirler" required>
+                        <option value="">-- Lütfen Şehir Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="SehirId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="IlceAdi" class="form-label fw-semibold text-secondary">Bölge, İlçe veya Mekan Adı</label>
+                    <input asp-for="IlceAdi" class="form-control form-control-lg border-2" placeholder="Örn: Göreme Açık Hava Müzesi" required />
+                    <span asp-validation-for="IlceAdi" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-light border btn-lg px-4">İptal</a>
+                    <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

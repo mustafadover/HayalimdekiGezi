@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<div class="container my-5">
+    <div class="p-5 mb-5 rounded-4 shadow-sm border bg-light position-relative overflow-hidden">
+        <div class="position-absolute end-0 top-50 translate-middle-y opacity-10 d-none d-lg-block" style="font-size: 15rem; transform: rotate(15deg); pointer-events: none;">
+            <i class="bi bi-compass"></i>
+        </div>
+
+        <div class="row align-items-center position-relative" style="z-index: 1;">
+            <div class="col-lg-8">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold mb-3">
+                    🚀 Yapay Zeka Destekli Gezi Rehberi
+                </span>
+                <h1 class="display-4 fw-black text-dark mb-3">
+                    Gezi Planlama <span class="text-primary">Sihirbazı</span>
+                </h1>
+                <p class="fs-5 text-secondary lh-base mb-4" style="max-width: 650px;">
+                    Geziye çıkmak istiyorsunuz ve nerelere gidilir, nasıl gidilir, nerede kalınır, nerede yemek yenir gibi gezilerin olmazsa olmaz sorunlarına tek tıkla çözüm bulalım istedik. Hayalindeki rotayı seç, keşfetmeye hemen başla!
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Sehir" asp-action="Index" class="btn btn-primary btn-lg px-4 py-3 rounded-3 shadow-sm fw-semibold d-flex align-items-center">
+                        <i class="bi bi-search me-2"></i> Şehirleri Keşfet
+                    </a>
+                    <a asp-controller="Ulasim" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-3 fw-semibold d-flex align-items-center">
+                        <i class="bi bi-geo-alt me-2"></i> Ulaşım Seçenekleri
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="card border-0 shadow-sm bg-white p-4 rounded-4 border-start border-primary border-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-lightning-charge-fill text-warning"></i> Hızlı İpuçları</h5>
+                    <ul class="list-unstyled p-0 m-0 small text-secondary">
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                            <span>Şehirlerin detay sayfalarından alt turistik mekanlara ulaşabilirsiniz.</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                            <span>Ulaşım sekmesinden hangi şehre nasıl gideceğinizi planlayın.</span>
+                        </li>
+                        <li class="d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                            <span>Sistem tamamen dinamik olup anlık güncellenmektedir.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

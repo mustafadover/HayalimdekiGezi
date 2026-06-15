@@ -1,0 +1,81 @@
+﻿@model HayalimdekiGezi.Models.Ulasim
+
+<div class="container my-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h3 class="fw-bold text-dark mb-1">🆕 Yeni Rota Ekle</h3>
+        <p class="text-muted small mb-4">Sisteme yeni bir ulaşım rehberi ve akıllı rota alternatifi ekleyin.</p>
+        <hr />
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="KalkisYeri" class="form-label fw-semibold">Kalkış Noktası</label>
+                    <input asp-for="KalkisYeri" class="form-control" placeholder="Örn: Antalya" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="VarisYeri" class="form-label fw-semibold">Varış Noktası</label>
+                    <input asp-for="VarisYeri" class="form-control" placeholder="Örn: Nevşehir" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="MesafeKm" class="form-label fw-semibold">Toplam Mesafe (KM)</label>
+                    <input asp-for="MesafeKm" type="number" class="form-control" placeholder="Örn: 510" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="OrtalamaMaliyet" class="form-label fw-semibold">Ortalama Bütçe Seviyesi</label>
+                    <select asp-for="OrtalamaMaliyet" class="form-select" required>
+                        <option value="1">1 - Düşük (Ekonomik)</option>
+                        <option value="2" selected>2 - Orta (Orta Seviye)</option>
+                        <option value="3">3 - Yüksek (Lüks Bütçe)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end mb-2">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" asp-for="IsActive" checked>
+                        <label class="form-check-input-label fw-semibold ms-2" asp-for="IsActive">Rota Yayında Olsun mu?</label>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="SureKisisel" class="form-label fw-semibold">🚗 Kişisel Araç Süresi</label>
+                    <input asp-for="SureKisisel" class="form-control" placeholder="Örn: 6 saat 30 dk" required />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="SureOtobus" class="form-label fw-semibold">🚌 Otobüs Süresi</label>
+                    <input asp-for="SureOtobus" class="form-control" placeholder="Örn: 8 saat" required />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="SureUcak" class="form-label fw-semibold">✈️ Uçak Süresi (Opsiyonel)</label>
+                    <input asp-for="SureUcak" class="form-control" placeholder="Örn: 1 saat 10 dk (Yoksa boş bırakın)" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="SureVapur" class="form-label fw-semibold">🚢 Deniz Süresi (Opsiyonel)</label>
+                    <input asp-for="SureVapur" class="form-control" placeholder="Örn: 45 dk (Yoksa boş bırakın)" />
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="SihirbazOnerisi" class="form-label fw-semibold">🪄 Sihirbazın Önerisi</label>
+                    <textarea asp-for="SihirbazOnerisi" class="form-control" rows="2" placeholder="Kullanıcıya yol gösterecek akıllı seyahat ipuçları yazın..."></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="KritikUyari" class="form-label fw-semibold">⚠️ Kritik Hava / Yol Uyarısı</label>
+                    <textarea asp-for="KritikUyari" class="form-control" rows="2" placeholder="Varsa kış şartları, yol çalışması veya gizli buzlanma uyarıları..."></textarea>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-2 text-end">
+                <a asp-action="Index" class="btn btn-light border me-2 rounded-3">İptal Değişiklikleri</a>
+                <button type="submit" class="btn btn-primary px-4 rounded-3">💾 Rotayı Veritabanına Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
