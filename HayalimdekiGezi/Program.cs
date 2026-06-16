@@ -1,3 +1,4 @@
+using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,8 +12,7 @@ namespace HayalimdekiGezi
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddDbContext<SehirContext>();
-            builder.Services.AddDbContext<IlceContext>();
+            builder.Services.AddDbContext<VeritabaniContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 

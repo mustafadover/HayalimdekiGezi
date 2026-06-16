@@ -1,51 +1,63 @@
-<div class="container my-5">
+@model IEnumerable<HayalimdekiGezi.Models.Ilce>
+
+<div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold text-dark">Bölge & Lokasyon Yönetimi</h2>
-            <p class="text-muted">Sistemdeki tüm bölgeleri buradan listeleyebilir, düzenleyebilir veya yeni eklemeler yapabilirsin.</p>
+            <h2 class="fw-bold text-dark m-0"><i class="bi bi-geo-alt text-primary me-2"></i>Bölgeler / İlçeler</h2>
+            <p class="text-secondary small mb-0">Sistemde kayıtlı tüm gezi bölgelerini buradan yönetebilirsiniz.</p>
         </div>
-        <a asp-action="Create" class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
-            <i class="bi bi-plus-lg me-2"></i> Yeni Bölge Ekle
+        <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Bölge Ekle
         </a>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle m-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="px-4 py-3">Şehir ID</th>
-                            <th class="py-3">Bölge Kodu</th>
-                            <th class="py-3">Bölge Adı</th>
-                            <th class="text-end px-4 py-3">İşlemler</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td class="px-4 text-muted">@item.SehirId</td>
-                                <td><span class="badge bg-light text-dark border">#@item.IlceKodu</span></td>
-                                <td class="fw-semibold">@item.IlceAdi</td>
-                                <td class="text-end px-4">
-                                    <div class="btn-group" role="group">
-                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary rounded-start-pill px-3">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info px-3">
-                                            <i class="bi bi-info-circle"></i>
-                                        </a>
-                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-end-pill px-3">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <table id="ilceTable" class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Kod</th>
+                    <th>İlçe Adı</th>
+                    <th>Şehir ID</th>
+                    <th>Açıklama</th>
+                    <th class="text-center">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><span class="badge bg-light text-dark border">#@item.IlceKodu</span></td>
+                        <td class="fw-bold">@item.IlceAdi</td>
+                        <td><span class="badge bg-primary">@item.SehirId</span></td>
+                        <td class="text-truncate" style="max-width: 250px;">
+                            @(string.IsNullOrEmpty(item.Aciklama) ? "-" : item.Aciklama)
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning"><i class="bi bi-pencil-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#ilceTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json"
+                },
+                "columnDefs": [
+                    { "orderable": false, "targets": 4 } // İşlemler sütununda sıralamayı devre dışı bırak
+                ],
+                "pageLength": 10
+            });
+        });
+    </script>
+}

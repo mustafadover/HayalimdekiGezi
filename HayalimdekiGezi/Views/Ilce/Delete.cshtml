@@ -1,42 +1,35 @@
 @model HayalimdekiGezi.Models.Ilce
 
-@{
-    ViewData["Title"] = "Sil";
-}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden border-top border-danger border-4">
+                <div class="card-body p-4 text-center">
+                    <div class="text-danger display-4 mb-3">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-2">Bu Bölgeyi Silmek İstiyor musunuz?</h4>
+                    <p class="text-secondary small mb-4">
+                        <strong>@Model.IlceAdi</strong> isimli bölge kalıcı olarak silinecektir. Bu işlem geri alınamaz!
+                    </p>
 
-<h1>Sil</h1>
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="IlceAdi" />
+                        <input type="hidden" asp-for="IlceKodu" />
+                        <input type="hidden" asp-for="SehirId" />
+                        <input type="hidden" asp-for="Aciklama" />
 
-<h3>Bu veri silinecek emin misiniz?</h3>
-<div>
-    <h4>HayalimdekiGezi.Models.Ilce</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SehirId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SehirId)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IlceKodu)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IlceKodu)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IlceAdi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IlceAdi)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Sil" class="btn btn-danger" /> |
-        <a asp-action="Index">Listeye Dön</a>
-    </form>
+                        <div class="d-flex gap-2 justify-content-center pt-2">
+                            <a asp-action="Index" class="btn btn-light border rounded-pill px-4">Vazgeç</a>
+                            <button type="submit" class="btn btn-danger rounded-pill px-4">
+                                <i class="bi bi-trash3-fill me-1"></i> Evet, Sil
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

@@ -1,38 +1,55 @@
 @model HayalimdekiGezi.Models.Ilce
 
-@{
-    ViewData["Title"] = "Detaylar";
+@if (!string.IsNullOrEmpty(Model.ResimUrl))
+{
+    <div class="mb-4 text-center">
+        <img src="@Model.ResimUrl" class="img-fluid rounded shadow" alt="@Model.IlceAdi" style="max-height: 350px; width: 100%; object-fit: cover;">
+    </div>
+}
+else
+{
+    @if (!string.IsNullOrEmpty(Model.Sehir?.ResimUrl))
+    {
+        <div class="mb-4 text-center">
+            <img src="@Model.Sehir.ResimUrl" class="img-fluid rounded shadow opacity-75" alt="@Model.IlceAdi" style="max-height: 350px; width: 100%; object-fit: cover; filter: grayscale(30%);">
+        </div>
+    }
 }
 
-<h1>Detaylar</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white p-3 px-4 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Bölge Detayları</h5>
+                    <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold">Kod: @Model.IlceKodu</span>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <div class="mb-3 pb-3 border-bottom d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold">Şehir Kimliği (ID):</span>
+                        <span class="fs-5 fw-bold text-dark">@Model.Sehir?.Adi</span>
+                    </div>
+                    <div class="mb-3 pb-3 border-bottom d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold">İlçe/Bölge Adı:</span>
+                        <span class="text-primary fw-bold fs-5">@Model.IlceAdi</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-secondary d-block fw-semibold mb-2">Bölge Açıklaması:</span>
+                        <div class="p-3 bg-light rounded-3 text-secondary small" style="min-height: 80px; line-height: 1.6;">
+                            @(string.IsNullOrEmpty(Model.Aciklama) ? "Bu bölgeye dair bir açıklama metni girilmemiş." : Model.Aciklama)
+                        </div>
+                    </div>
 
-<div>
-    <h4>Ilce</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SehirId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SehirId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IlceKodu)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IlceKodu)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IlceAdi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IlceAdi)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Düzenle" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Listeye Dön</a>
+                    <div class="d-flex gap-2 pt-2 justify-content-end border-top">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-warning rounded-pill px-4 text-white">
+                            <i class="bi bi-pencil-square me-1"></i> Düzenle
+                        </a>
+                        <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-4">
+                            <i class="bi bi-arrow-left-short me-1"></i> Listeye Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

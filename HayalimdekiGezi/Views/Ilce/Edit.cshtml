@@ -1,44 +1,64 @@
 @model HayalimdekiGezi.Models.Ilce
 
-@{
-    ViewData["Title"] = "Edit";
-}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white p-3 px-4">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-pencil-square me-2"></i> Bölge Bilgilerini Kaydet
+                    </h5>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="@(ViewContext.RouteData.Values["action"].ToString())" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-<h1>Edit</h1>
+                        @if (ViewContext.RouteData.Values["action"].ToString() == "Edit")
+                        {
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="IlceKodu" />
+                        }
 
-<h4>Ilce</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="SehirId" class="control-label"></label>
-                <input asp-for="SehirId" class="form-control" />
-                <span asp-validation-for="SehirId" class="text-danger"></span>
+                        @if (ViewContext.RouteData.Values["action"].ToString() == "Create")
+                        {
+                            <div class="mb-3">
+                                <label asp-for="SehirId" class="form-label fw-semibold text-secondary">Bağlı Olduğu Şehir</label>
+                                <select asp-for="SehirId" class="form-select rounded-3" asp-items="ViewBag.Sehirler">
+                                    <option value="0">-- Lütfen Şehir Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="SehirId" class="text-danger small"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary">Şehir ID</label>
+                                <input asp-for="SehirId" class="form-control rounded-3 bg-light" readonly />
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="IlceAdi" class="form-label fw-semibold text-secondary">İlçe / Bölge Adı</label>
+                            <input asp-for="IlceAdi" class="form-control rounded-3" placeholder="Örn: Avanos veya Kızılçukur" required />
+                            <span asp-validation-for="IlceAdi" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Aciklama" class="form-label fw-semibold text-secondary">Bölge Açıklaması / Gezi Notları</label>
+                            <textarea asp-for="Aciklama" class="form-control rounded-3" rows="3" placeholder="Bu bölge hakkında tanıtıcı bilgiler veya notlar ekleyin..."></textarea>
+                            <span asp-validation-for="Aciklama" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-3">
+                            <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-4">İptal</a>
+                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-4">
+                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="IlceKodu" class="control-label"></label>
-                <input asp-for="IlceKodu" class="form-control" />
-                <span asp-validation-for="IlceKodu" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="IlceAdi" class="control-label"></label>
-                <input asp-for="IlceAdi" class="form-control" />
-                <span asp-validation-for="IlceAdi" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}

@@ -1,0 +1,15 @@
+﻿using Microsoft.EntityFrameworkCore;
+using HayalimdekiGezi.Models; 
+
+namespace HayalimdekiGezi.Data
+{
+    public class VeritabaniContext : DbContext
+    {
+        public VeritabaniContext(DbContextOptions<VeritabaniContext> options) : base(options) { }
+                
+        public DbSet<Sehir> Sehirler { get; set; }
+        public DbSet<Ilce> Ilceler { get; set; }
+        public DbSet<Ulasim> Ulasimlar { get; set; }
+        //public DbSet<Uye> Uyeler { get; set; }
+    }
+}

@@ -1,4 +1,5 @@
-﻿@model List<HayalimdekiGezi.Models.Ulasim>
+﻿@using System.Text.Encodings.Web
+@model List<HayalimdekiGezi.Models.Ulasim>
 
 <div class="container my-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
@@ -10,7 +11,7 @@
             <p class="text-muted mb-0">Hangi şehre, hangi ulaşım aracıyla, ne kadar sürede ve bütçeyle seyahat edeceğinizi planlayın.</p>
         </div>
         <div>
-            <button class="btn btn-primary btn-lg px-4 rounded-3 shadow-sm fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCreateForm" aria-expanded="false" aria-controls="collapseCreateForm">
+            <button class="btn btn-primary btn-lg px-4 rounded-3 shadow-sm fw-semibold" type="button" onclick="prepareCreateForm()">
                 <i class="bi bi-plus-circle-fill me-2"></i> Yeni Rota Ekle
             </button>
         </div>
@@ -20,35 +21,37 @@
         <div class="card border-0 shadow rounded-4 p-4 bg-light-subtle border-top border-primary border-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <h4 class="fw-bold text-dark mb-1">🆕 Yeni Rota Giriş Paneli</h4>
-                    <p class="text-muted small mb-0">Formu doldurup kaydettiğinizde rota anında aşağıdaki listeye eklenecektir.</p>
+                    <h4 class="fw-bold text-dark mb-1" id="formPanelTitle">🆕 Yeni Rota Giriş Paneli</h4>
+                    <p class="text-muted small mb-0">Verileri güncellediğinizde veya yeni kayıt girdiğinizde liste anında yenilenecektir.</p>
                 </div>
-                <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target="#collapseCreateForm" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target="#collapseCreateForm"></button>
             </div>
             <hr class="text-muted opacity-25" />
 
-            <form asp-action="Create" method="post">
+            <form id="rotaForm" asp-action="Create" method="post">
                 @Html.AntiForgeryToken()
+
+                <input type="hidden" name="Id" id="input_Id" value="0" />
 
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kalkış Noktası</label>
-                        <input name="KalkisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Antalya" required />
+                        <input name="KalkisYeri" id="input_KalkisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Antalya" required />
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Varış Noktası</label>
-                        <input name="VarisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Nevşehir" required />
+                        <input name="VarisYeri" id="input_VarisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Nevşehir" required />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold small text-secondary">Toplam Mesafe (KM)</label>
-                        <input name="MesafeKm" type="number" class="form-control bg-white" placeholder="Örn: 510" required />
+                        <input name="MesafeKm" id="input_MesafeKm" type="number" class="form-control bg-white" placeholder="Örn: 510" required />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold small text-secondary">Ortalama Bütçe Seviyesi</label>
-                        <select name="OrtalamaMaliyet" class="form-select" required>
+                        <select name="OrtalamaMaliyet" id="input_OrtalamaMaliyet" class="form-select" required>
                             <option value="1">1 - Düşük (Ekonomik)</option>
                             <option value="2" selected>2 - Orta (Orta Seviye)</option>
                             <option value="3">3 - Yüksek (Lüks Bütçe)</option>
@@ -57,45 +60,46 @@
 
                     <div class="col-md-4 d-flex align-items-end mb-2">
                         <div class="form-check form-switch ps-5">
-                            <input class="form-check-input" type="checkbox" name="IsActive" value="true" checked>
+                            <input type="checkbox" class="form-check-input" name="IsActive" id="input_IsActive" value="true" checked />
+                            <input type="hidden" name="IsActive" value="false" />
                             <label class="form-check-input-label fw-semibold small text-dark ms-2">Rotayı Doğrudan Yayınla</label>
                         </div>
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚗 Kişisel Araç Süresi</label>
-                        <input name="SureKisisel" class="form-control bg-white" placeholder="Örn: 5 saat 53 dk" required />
+                        <input name="SureKisisel" id="input_SureKisisel" class="form-control bg-white" placeholder="Örn: 5 saat 53 dk" required />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚌 Otobüs Süresi</label>
-                        <input name="SureOtobus" class="form-control bg-white" placeholder="Örn: 10 saat 30 dk" required />
+                        <input name="SureOtobus" id="input_SureOtobus" class="form-control bg-white" placeholder="Örn: 10 saat 30 dk" required />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">✈️ Uçak Süresi (Opsiyonel)</label>
-                        <input name="SureUcak" class="form-control bg-white" placeholder="Örn: 1 saat 15 dk" />
+                        <input name="SureUcak" id="input_SureUcak" class="form-control bg-white" placeholder="Örn: 1 saat 15 dk" />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚢 Deniz Süresi (Opsiyonel)</label>
-                        <input name="SureVapur" class="form-control bg-white" placeholder="Mevcut Değil" />
+                        <input name="SureVapur" id="input_SureVapur" class="form-control bg-white" placeholder="Mevcut Değil" />
                     </div>
 
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">🪄 Sihirbazın Önerisi</label>
-                        <textarea name="SihirbazOnerisi" class="form-control bg-white" rows="2" placeholder="Kullanıcıya seyahat kolaylığı sağlayacak akıllı ipuçları..."></textarea>
+                        <textarea name="SihirbazOnerisi" id="input_SihirbazOnerisi" class="form-control bg-white" rows="2" placeholder="Kullanıcıya seyahat kolaylığı sağlayacak akıllı ipuçları..."></textarea>
                     </div>
 
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">⚠️ Kritik Yol / Hava Durumu Uyarısı</label>
-                        <textarea name="KritikUyari" class="form-control bg-white" rows="2" placeholder="Akseki bölgesinde yol çalışması var, gizli buzlanmaya dikkat vb..."></textarea>
+                        <textarea name="KritikUyari" id="input_KritikUyari" class="form-control bg-white" rows="2" placeholder="Uyarılar..."></textarea>
                     </div>
                 </div>
 
                 <div class="mt-4 pt-2 text-end">
                     <button type="button" class="btn btn-light border me-2 rounded-3" data-bs-toggle="collapse" data-bs-target="#collapseCreateForm">Kapat</button>
-                    <button type="submit" class="btn btn-success px-4 rounded-3 fw-semibold">💾 Değişiklikleri Veritabanına Kaydet</button>
+                    <button type="submit" class="btn btn-success px-4 rounded-3 fw-semibold" id="btnSubmitForm">💾 Değişiklikleri Veritabanına Kaydet</button>
                 </div>
             </form>
         </div>
@@ -111,38 +115,33 @@
 
                             <div class="col-lg-4 border-end mb-4 mb-lg-0">
                                 <div class="d-flex align-items-center mb-3">
-                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
                                         <i class="bi bi-signpost-2 fs-4"></i>
                                     </div>
-                                    <div>
-                                        <div class="fw-bold text-dark fs-5">@item.KalkisYeri <i class="bi bi-arrow-right text-primary mx-1"></i> @item.VarisYeri</div>
+                                    <div style="max-width: 70%;">
+                                        <div class="fw-bold text-dark fs-5 text-truncate">@item.KalkisYeri <i class="bi bi-arrow-right text-primary mx-1"></i> @item.VarisYeri</div>
                                         <span class="badge bg-light text-secondary border mt-1">Popüler Rota</span>
                                     </div>
                                 </div>
 
                                 <div class="ms-2">
                                     <div class="text-secondary small mb-1">
-                                        <i class="bi bi-geo-alt-fill text-danger me-2"></i>
-                                        Toplam Mesafe: <strong class="text-dark">@item.MesafeKm KM</strong>
+                                        <i class="bi bi-geo-alt-fill text-danger me-2"></i>Toplam Mesafe: <strong class="text-dark">@item.MesafeKm KM</strong>
                                     </div>
 
                                     <div class="text-secondary small">
-                                        <i class="bi bi-wallet2 text-success me-2"></i>
-                                        Ortalama Bütçe:
+                                        <i class="bi bi-wallet2 text-success me-2"></i>Ortalama Bütçe:
                                         @if (item.OrtalamaMaliyet == "1")
                                         {
-                                            <span class="text-success fw-bold fs-6">₺</span><span class="text-muted opacity-25 fs-6">₺₺</span>
-                                            <span class="text-muted small ms-1">(Ekonomik)</span>
+                                            <span class="text-success fw-bold fs-6">₺</span><span class="text-muted opacity-25 fs-6">₺₺</span> <span class="text-muted small ms-1">(Ekonomik)</span>
                                         }
                                         else if (item.OrtalamaMaliyet == "2")
                                         {
-                                            <span class="text-success fw-bold fs-6">₺₺</span><span class="text-muted opacity-25 fs-6">₺</span>
-                                            <span class="text-muted small ms-1">(Orta Seviye)</span>
+                                            <span class="text-success fw-bold fs-6">₺₺</span><span class="text-muted opacity-25 fs-6">₺</span> <span class="text-muted small ms-1">(Orta Seviye)</span>
                                         }
                                         else if (item.OrtalamaMaliyet == "3")
                                         {
-                                            <span class="text-success fw-bold fs-6">₺₺₺</span>
-                                            <span class="text-muted small ms-1">(Yüksek Bütçe)</span>
+                                            <span class="text-success fw-bold fs-6">₺₺₺</span> <span class="text-muted small ms-1">(Yüksek Bütçe)</span>
                                         }
                                     </div>
                                 </div>
@@ -150,7 +149,6 @@
 
                             <div class="col-lg-8">
                                 <div class="row g-3">
-
                                     <div class="col-6 col-md-3">
                                         <div class="p-3 bg-light rounded-3 text-center border">
                                             <i class="bi bi-car-front-fill text-primary fs-3 mb-2 d-block"></i>
@@ -186,10 +184,8 @@
                                             </span>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-
                         </div>
 
                         @if (!string.IsNullOrEmpty(item.SihirbazOnerisi) || !string.IsNullOrEmpty(item.KritikUyari))
@@ -202,23 +198,18 @@
                                             <div class="bg-light-subtle rounded-3 p-3 h-100 border-start border-primary border-3">
                                                 <div class="d-flex align-items-start">
                                                     <i class="bi bi-magic text-primary me-2 mt-1"></i>
-                                                    <p class="m-0 small text-secondary">
-                                                        <strong>Sihirbazın Önerisi:</strong> @item.SihirbazOnerisi
-                                                    </p>
+                                                    <p class="m-0 small text-secondary"><strong>Sihirbazın Önerisi:</strong> @item.SihirbazOnerisi</p>
                                                 </div>
                                             </div>
                                         </div>
                                     }
-
                                     @if (!string.IsNullOrEmpty(item.KritikUyari))
                                     {
                                         <div class="@(!string.IsNullOrEmpty(item.SihirbazOnerisi) ? "col-md-5" : "col-12")">
                                             <div class="bg-danger-subtle rounded-3 p-3 h-100 border-start border-danger border-3">
                                                 <div class="d-flex align-items-start">
                                                     <i class="bi bi-exclamation-triangle-fill text-danger me-2 mt-1"></i>
-                                                    <p class="m-0 small text-danger-emphasis">
-                                                        <strong>Kritik Uyarı:</strong> @item.KritikUyari
-                                                    </p>
+                                                    <p class="m-0 small text-danger-emphasis"><strong>Kritik Uyarı:</strong> @item.KritikUyari</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -226,10 +217,78 @@
                                 </div>
                             </div>
                         }
-
                     </div>
+
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-light border-top">
+                        <span class="text-muted small me-auto"><i class="bi bi-gear-fill me-1"></i> Rota Yönetimi</span>
+
+                        <button class="btn btn-sm btn-white border shadow-sm rounded-3 px-3 fw-medium text-dark"
+                                onclick="prepareEditForm(@item.Id, '@item.KalkisYeri', '@item.VarisYeri', @item.MesafeKm, '@item.OrtalamaMaliyet', '@item.SureKisisel', '@item.SureOtobus', '@item.SureUcak', '@item.SureVapur', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SihirbazOnerisi ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.KritikUyari ?? ""))')">
+                            <i class="bi bi-pencil-square text-warning me-1"></i> Düzenle
+                        </button>
+
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-white border shadow-sm rounded-3 px-3 fw-medium text-danger"
+                           onclick="return confirm('@item.KalkisYeri -> @item.VarisYeri rotasını silmek istediğinize emin misiniz?')">
+                            <i class="bi bi-trash3-fill me-1"></i> Sil
+                        </a>
+                    </div>
+
                 </div>
             }
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        var formBS = new bootstrap.Collapse(document.getElementById('collapseCreateForm'), { toggle: false });
+
+        // Yeni Ekleme Moduna Geçiş
+        function prepareCreateForm() {
+            document.getElementById('rotaForm').action = '/Ulasim/Create';
+            document.getElementById('formPanelTitle').innerText = '🆕 Yeni Rota Giriş Paneli';
+            document.getElementById('btnSubmitForm').innerText = '💾 Değişiklikleri Veritabanına Kaydet';
+            document.getElementById('btnSubmitForm').className = 'btn btn-success px-4 rounded-3 fw-semibold';
+
+            // Tüm inputları sıfırla
+            document.getElementById('input_Id').value = "0";
+            document.getElementById('input_KalkisYeri').value = "";
+            document.getElementById('input_VarisYeri').value = "";
+            document.getElementById('input_MesafeKm').value = "";
+            document.getElementById('input_OrtalamaMaliyet').value = "";
+            document.getElementById('input_SureKisisel').value = "";
+            document.getElementById('input_SureOtobus').value = "";
+            document.getElementById('input_SureUcak').value = "";
+            document.getElementById('input_SureVapur').value = "";
+            document.getElementById('input_SihirbazOnerisi').value = "";
+            document.getElementById('input_KritikUyari').value = "";
+
+            formBS.show();
+            document.getElementById('collapseCreateForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Düzenleme Moduna Geçiş (Karttaki verileri forma basar)
+        function prepareEditForm(id, kalkis, varis, mesafe, maliyet, kisisel, otobus, ucak, vapur, öneri, uyari) {
+            document.getElementById('rotaForm').action = '/Ulasim/Edit';
+            document.getElementById('formPanelTitle').innerText = '📝 Rotayı Düzenleme Paneli';
+            document.getElementById('btnSubmitForm').innerText = '🔄 Verileri Güncelle';
+            document.getElementById('btnSubmitForm').className = 'btn btn-warning text-dark px-4 rounded-3 fw-semibold';
+
+            // Verileri doldur
+            document.getElementById('input_Id').value = id;
+            document.getElementById('input_KalkisYeri').value = kalkis;
+            document.getElementById('input_VarisYeri').value = varis;
+            document.getElementById('input_MesafeKm').value = mesafe;
+            document.getElementById('input_OrtalamaMaliyet').value = maliyet;
+            document.getElementById('input_SureKisisel').value = kisisel;
+            document.getElementById('input_SureOtobus').value = otobus;
+            document.getElementById('input_SureUcak').value = ucak;
+            document.getElementById('input_SureVapur').value = vapur;
+            document.getElementById('input_SihirbazOnerisi').value = öneri;
+            document.getElementById('input_KritikUyari').value = uyari;
+
+            formBS.show();
+            document.getElementById('collapseCreateForm').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+}
