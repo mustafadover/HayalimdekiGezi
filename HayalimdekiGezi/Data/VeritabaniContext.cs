@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using HayalimdekiGezi.Models; 
 
 namespace HayalimdekiGezi.Data
 {
-    public class VeritabaniContext : DbContext
+    public class VeritabaniContext : IdentityDbContext
     {
         public VeritabaniContext(DbContextOptions<VeritabaniContext> options) : base(options) { }
                 

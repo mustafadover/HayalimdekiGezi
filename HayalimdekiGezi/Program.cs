@@ -1,6 +1,7 @@
 using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace HayalimdekiGezi
 {
@@ -10,7 +11,16 @@ namespace HayalimdekiGezi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+            .AddEntityFrameworkStores<VeritabaniContext>()
+            .AddDefaultTokenProviders();
+
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Hesap/GirisYap"; // Giriş yapmamış kullanıcı buraya şutlanacak
+                options.AccessDeniedPath = "/Hesap/YetkisizErisim"; // Yetkisi olmayan buraya gidecek
+            });
+                        
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<VeritabaniContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -26,6 +36,9 @@ namespace HayalimdekiGezi
 
             app.UseHttpsRedirection();
             app.UseRouting();
+
+            app.UseAuthentication(); // Kimlik Doğrulama (Ben kimim?)
+            app.UseAuthorization();  // Yetkilendirme (Buna yetkim var mı?)
 
             app.UseAuthorization();
 

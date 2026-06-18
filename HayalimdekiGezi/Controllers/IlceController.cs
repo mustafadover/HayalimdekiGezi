@@ -1,5 +1,6 @@
 ﻿using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ using System.Linq;
 
 namespace HayalimdekiGezi.Controllers
 {
+    [Authorize]
     public class IlceController : Controller
     {
         // Tek bir context referansı yeterli
