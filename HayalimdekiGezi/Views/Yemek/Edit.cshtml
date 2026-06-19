@@ -1,0 +1,51 @@
+﻿@model HayalimdekiGezi.Models.Yemek
+
+@{
+    ViewBag.Title = "Yemek Düzenle";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow rounded-4">
+                <div class="card-header bg-warning text-dark text-center py-3 rounded-top-4">
+                    <h3 class="mb-0 fw-bold"><i class="bi bi-pencil-square"></i> Lezzeti Düzenle</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ResimUrl" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Hangi Şehre Ait?</label>
+                            <select asp-for="SehirId" class="form-select rounded-3" asp-items="ViewBag.Sehirler" required>
+                                <option value="">-- Şehir Seçin --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Yemek Adı</label>
+                            <input asp-for="YemekAdi" class="form-control rounded-3" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Yemek Görseli Değiştir (İsteğe Bağlı)</label>
+                            <input type="file" name="yemekResmi" class="form-control rounded-3" accept="image/*" />
+                            <small class="text-muted">Değiştirmek istemiyorsanız boş bırakabilirsiniz.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Yemek Hakkında Açıklama</label>
+                            <textarea asp-for="Aciklama" class="form-control rounded-3" rows="4" required></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning rounded-3 fw-bold">Değişiklikleri Kaydet</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-3">İptal Et</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

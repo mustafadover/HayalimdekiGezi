@@ -142,6 +142,34 @@ namespace HayalimdekiGezi.Migrations
                     b.ToTable("Ulasim");
                 });
 
+            modelBuilder.Entity("HayalimdekiGezi.Models.Yemek", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResimUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SehirId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("YemekAdi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SehirId");
+
+                    b.ToTable("Yemekler");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -341,6 +369,17 @@ namespace HayalimdekiGezi.Migrations
                 });
 
             modelBuilder.Entity("HayalimdekiGezi.Models.Ilce", b =>
+                {
+                    b.HasOne("HayalimdekiGezi.Models.Sehir", "Sehir")
+                        .WithMany()
+                        .HasForeignKey("SehirId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Sehir");
+                });
+
+            modelBuilder.Entity("HayalimdekiGezi.Models.Yemek", b =>
                 {
                     b.HasOne("HayalimdekiGezi.Models.Sehir", "Sehir")
                         .WithMany()

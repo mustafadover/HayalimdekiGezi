@@ -12,6 +12,8 @@ namespace HayalimdekiGezi.Data
         public DbSet<Sehir> Sehirler { get; set; }
         public DbSet<Ilce> Ilceler { get; set; }
         public DbSet<Ulasim> Ulasimlar { get; set; }
+
         //public DbSet<Uye> Uyeler { get; set; }
+        public DbSet<Yemek> Yemekler { get; set; }
     }
 }

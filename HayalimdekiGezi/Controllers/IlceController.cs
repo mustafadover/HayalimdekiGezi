@@ -22,7 +22,8 @@ namespace HayalimdekiGezi.Controllers
 
         public IActionResult Index()
         {
-            return View(_db.Ilceler.ToList());
+            var ilceler = _db.Ilceler.Include(i => i.Sehir).ToList();
+            return View(ilceler);
         }
 
         public IActionResult Details(int id)

@@ -14,10 +14,9 @@
     <div class="card border-0 shadow-sm rounded-4 p-4">
         <table id="ilceTable" class="table table-hover align-middle">
             <thead class="table-light">
-                <tr>
-                    <th>Kod</th>
+                <tr>                   
+                    <th>Şehir Adı</th>
                     <th>İlçe Adı</th>
-                    <th>Şehir ID</th>
                     <th>Açıklama</th>
                     <th class="text-center">İşlemler</th>
                 </tr>
@@ -25,10 +24,11 @@
             <tbody>
                 @foreach (var item in Model)
                 {
-                    <tr>
-                        <td><span class="badge bg-light text-dark border">#@item.IlceKodu</span></td>
+                    <tr>                       
+                        <td>
+                            <span class="badge bg-primary px-3 py-2 rounded-pill">@item.Sehir?.Adi</span>
+                        </td>
                         <td class="fw-bold">@item.IlceAdi</td>
-                        <td><span class="badge bg-primary">@item.SehirId</span></td>
                         <td class="text-truncate" style="max-width: 250px;">
                             @(string.IsNullOrEmpty(item.Aciklama) ? "-" : item.Aciklama)
                         </td>

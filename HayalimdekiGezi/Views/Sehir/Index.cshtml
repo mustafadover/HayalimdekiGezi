@@ -39,9 +39,17 @@
                         <a asp-action="Details" asp-controller="Sehir" asp-route-id="@item.Id" class="btn btn-primary w-100 rounded-pill mt-2">
                             Detayları Gör
                         </a>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3 mt-2">
+                                <i class="bi bi-gear"></i> Düzenle
+                            </a>
+                        }
+
                     </div>
                 </div>
-            </div>
+            </div>            
         }
     </div>
 </div>

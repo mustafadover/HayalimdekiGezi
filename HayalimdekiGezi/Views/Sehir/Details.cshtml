@@ -9,77 +9,82 @@
         ← Şehirlere Geri Dön
     </a>
 
-    <div class="row g-5">
+    <div class="row g-5 mb-5">
         <div class="col-md-5">
             <div class="card border-0 shadow">
                 <img src="@(!string.IsNullOrEmpty(Model.ResimUrl) ? Model.ResimUrl : "/images/sehirler/varsayilan.jpg")"
                      class="img-fluid rounded shadow"
                      alt="@Model.Adi"
-                     style="max-height: 400px; object-fit: cover; width: 100%;">
+                     style="max-height: 350px; object-fit: cover; width: 100%;">
             </div>
         </div>
 
-        <div class="col-md-7">
+        <div class="col-md-7 d-flex flex-column justify-content-center">
             <div class="d-flex align-items-center mb-3">
                 <h1 class="text-primary fw-bold m-0 me-3">@Model.Adi</h1>
                 <span class="badge bg-secondary fs-5">@Model.PlakaKodu</span>
             </div>
+            <p class="text-muted fs-5 lh-base">Türkiye'nin eşsiz köşelerinden biri olan @Model.Adi şehrimizin tüm detaylarını, gezilecek yerlerini ve yöresel lezzetlerini sekmelerden keşfedebilirsiniz.</p>
+        </div>
+    </div>
 
-            <hr />
+    <ul class="nav nav-tabs nav-pills nav-fill mb-4 shadow-sm p-2 bg-white rounded-pill" id="cityTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill fw-bold" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">
+                <i class="bi bi-info-circle-fill"></i> Genel Bilgiler
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill fw-bold" id="food-tab" data-bs-toggle="tab" data-bs-target="#food" type="button" role="tab">
+                <i class="bi bi-egg-fried"></i> Ne Yenir? (@(ViewBag.Yemekler != null ? ((List<HayalimdekiGezi.Models.Yemek>)ViewBag.Yemekler).Count : 0))
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill fw-bold" id="location-tab" data-bs-toggle="tab" data-bs-target="#location" type="button" role="tab">
+                <i class="bi bi-geo-alt-fill"></i> Lokasyon Rehberi (@(ViewBag.Bolgeler != null ? ((List<HayalimdekiGezi.Models.Ilce>)ViewBag.Bolgeler).Count : 0))
+            </button>
+        </li>
+    </ul>
 
+    <div class="tab-content bg-white p-4 rounded-4 shadow-sm border" id="cityTabContent">
+
+        <div class="tab-pane fade show active" id="info" role="tabpanel">
             <div class="mb-4">
-                <h4 class="text-dark fw-bold">Şehir Hakkında</h4>
+                <h4 class="text-dark fw-bold"><i class="bi bi-file-text text-primary"></i> Şehir Hakkında</h4>
                 <p class="text-muted lh-base">
                     @(string.IsNullOrEmpty(Model.Aciklama) ? "Bu şehir hakkında henüz bir açıklama eklenmedi." : Model.Aciklama)
                 </p>
             </div>
-
-            <div class="mb-4">
-                <h4 class="text-dark fw-bold">Gezilecek Yerler</h4>
+            <hr />
+            <div class="mb-2">
+                <h4 class="text-dark fw-bold"><i class="bi bi-compass text-success"></i> Gezilecek Yerler</h4>
                 <p class="text-muted lh-base">
                     @(string.IsNullOrEmpty(Model.GezilecekYerler) ? "Gezilecek yerler rehberi henüz hazırlanmadı." : Model.GezilecekYerler)
                 </p>
             </div>
-
-            <div class="mb-4">
-                <h4 class="text-dark fw-bold">Ne Yenir?</h4>
-                <p class="text-muted lh-base">
-                    @(string.IsNullOrEmpty(Model.MeshurYemekleri) ? "Meşhur yemekler listesi henüz eklenmedi." : Model.MeshurYemekleri)
-                </p>
-            </div>
         </div>
-    </div>
 
-    <hr class="my-5" />
-
-    <div class="row">
-        <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h3 class="fw-bold text-dark mb-0">
-                    <i class="bi bi-geo-alt-fill text-danger"></i> @Model.Adi Bölge ve Lokasyon Rehberi
-                </h3>
-
-                <!-- Yeni Buton -->
-                <a asp-action="Create" asp-controller="Ilce" class="btn btn-primary shadow-sm">
-                    <i class="bi bi-plus-lg"></i> Yeni Bölge Ekle
-                </a>
-            </div>
-            <p class="text-muted mb-4">Sistemimize eklenen ve bu şehirde mutlaka ziyaret etmeniz gereken popüler alt bölgeler, ilçeler ve mekanlar:</p>
-
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                @if (ViewBag.Bolgeler != null && ((List<HayalimdekiGezi.Models.Ilce>)ViewBag.Bolgeler).Any())
+        <div class="tab-pane fade" id="food" role="tabpanel">
+            <h4 class="text-dark fw-bold mb-4"><i class="bi bi-egg-fried text-warning"></i> Şehrin Meşhur Lezzetleri</h4>
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                @if (ViewBag.Yemekler != null && ((List<HayalimdekiGezi.Models.Yemek>)ViewBag.Yemekler).Any())
                 {
-                    foreach (var bolge in (List<HayalimdekiGezi.Models.Ilce>)ViewBag.Bolgeler)
+                    foreach (var yemek in (List<HayalimdekiGezi.Models.Yemek>)ViewBag.Yemekler)
                     {
                         <div class="col">
-                            <div class="card h-100 shadow-sm border-0 border-start border-primary border-4 bg-light">
-                                <div class="card-body d-flex align-items-center justify-content-between py-3">
-                                    <div>
-                                        <h5 class="card-title mb-1 fw-bold text-dark">@bolge.IlceAdi</h5>
-                                        <small class="text-muted">Bölge Kodu: <code class="text-secondary">#@bolge.IlceKodu</code></small>
+                            <div class="card h-100 shadow-sm border-0 bg-light rounded-3 overflow-hidden">
+                                <div class="row g-0 h-100">
+                                    <div class="col-4">
+                                        <img src="@(!string.IsNullOrEmpty(yemek.ResimUrl) ? yemek.ResimUrl : "/images/yemekler/varsayilan.jpg")"
+                                             class="img-fluid h-100 w-100"
+                                             alt="@yemek.YemekAdi"
+                                             style="object-fit: cover; min-height: 120px;">
                                     </div>
-                                    <div class="text-primary fs-4 ms-2">
-                                        📌
+                                    <div class="col-8 d-flex align-items-center">
+                                        <div class="card-body py-2">
+                                            <h5 class="card-title fw-bold text-primary mb-1">@yemek.YemekAdi</h5>
+                                            <p class="card-text text-muted small mb-0 lh-sm">@yemek.Aciklama</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -89,12 +94,56 @@
                 else
                 {
                     <div class="col-12 w-100">
-                        <div class="alert alert-light border text-muted py-4 text-center">
+                        <div class="alert alert-light border text-muted py-4 text-center mb-0">
+                            🔍 Bu şehir için henüz sisteme girilmiş spesifik bir lezzet kaydı bulunamadı.
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="location" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold text-dark mb-0">
+                    <i class="bi bi-geo-alt-fill text-danger"></i> @Model.Adi Alt Lokasyon Rehberi
+                </h4>
+                <a asp-action="Create" asp-controller="Ilce" class="btn btn-primary btn-sm rounded-pill shadow-sm px-3">
+                    <i class="bi bi-plus-lg"></i> Yeni Bölge Ekle
+                </a>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @if (ViewBag.Bolgeler != null && ((List<HayalimdekiGezi.Models.Ilce>)ViewBag.Bolgeler).Any())
+                {
+                    foreach (var bolge in (List<HayalimdekiGezi.Models.Ilce>)ViewBag.Bolgeler)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm border-0 border-start border-primary border-4 bg-light">
+                                <div class="card-body d-flex flex-column justify-content-between py-3">
+                                    <div class="mb-3">
+                                        <h5 class="card-title mb-1 fw-bold text-dark">@bolge.IlceAdi</h5>
+                                        <small class="text-muted">Bölge Kodu: <code class="text-secondary">#@bolge.IlceKodu</code></small>
+                                    </div>
+                                    <div class="text-end">
+                                        <a asp-controller="Ilce" asp-action="Details" asp-route-id="@bolge.Id" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                            İncele <i class="bi bi-arrow-right-short"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 w-100">
+                        <div class="alert alert-light border text-muted py-4 text-center mb-0">
                             🔍 Bu şehir için henüz spesifik bir alt lokasyon veya turistik bölge kaydı eklenmemiş.
                         </div>
                     </div>
                 }
             </div>
         </div>
+
     </div>
 </div>
