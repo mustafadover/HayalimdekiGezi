@@ -54,6 +54,20 @@ namespace HayalimdekiGezi.Controllers
         public async Task<IActionResult> Edit(int id, Sehir sehir, IFormFile? sehirResmi)
         {
             if (id != sehir.Id) return NotFound();
+            if (sehirResmi != null && sehirResmi.Length > 0)
+            {
+                var uzanti = Path.GetExtension(sehirResmi.FileName).ToLowerInvariant();
+                var izinVerilenUzantilar = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
+                if (!izinVerilenUzantilar.Contains(uzanti))
+                {
+                    ModelState.AddModelError("sehirResmi", 
+                        "Yalnızca resim dosyaları (JPG, JPEG, PNG, GIF, WEBP) yüklenebilir.");                    
+                }
+                if (sehirResmi.Length > 500 * 1024)
+                {
+                    ModelState.AddModelError("sehirResmi", "Resim boyutu en fazla 500 KB olabilir");
+                }
+            }
 
             if (ModelState.IsValid)
             {
@@ -90,6 +104,9 @@ namespace HayalimdekiGezi.Controllers
                     }
 
                     _db.Update(sehir);
+                    _db.Entry(sehir)
+                     .Property(s => s.MeshurYemekleri)
+                     .IsModified = false; // MeshurYemekleri alanını güncelleme
                     await _db.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
                 }

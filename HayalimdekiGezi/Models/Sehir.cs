@@ -1,8 +1,11 @@
-﻿namespace HayalimdekiGezi.Models
+﻿using System.ComponentModel.DataAnnotations;
+namespace HayalimdekiGezi.Models
+
 {
     public class Sehir
     {
         public int Id { get; set; }
+        [Required(ErrorMessage = "Şehir adı boş geçilemez.")]
         public string? Adi { get; set; }
         public int PlakaKodu { get; set; }
         public string? ResimUrl { get; set; }

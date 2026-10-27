@@ -6,6 +6,8 @@ namespace HayalimdekiGezi.Models
     [Table("Ulasim")]
     public class Ulasim
     {
+        // KULLANILMAYAN VE HATAYA SEBEP OLAN DB_CONTEXT VE CONSTRUCTOR KALDIRILDI!
+
         [Key]
         public int Id { get; set; }
 
@@ -45,5 +47,11 @@ namespace HayalimdekiGezi.Models
 
         [Required]
         public bool IsActive { get; set; } = true;
+
+        [NotMapped]
+        public virtual ICollection<Ilce> Ilceler { get; set; } = new List<Ilce>();
+
+        [NotMapped]
+        public virtual ICollection<Yemek> Yemekler { get; set; } = new List<Yemek>();
     }
 }

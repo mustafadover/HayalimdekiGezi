@@ -20,6 +20,7 @@
                             <div class="col-md-8">
                                 <label class="form-label fw-bold">Şehir Adı</label>
                                 <input asp-for="Adi" class="form-control rounded-3" />
+                                <span asp-validation-for="Adi" class="text-danger"></span>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-bold">Plaka</label>
@@ -29,7 +30,8 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Şehir Görseli (Değiştirmek için dosya seçin)</label>
-                            <input type="file" name="sehirResmi" class="form-control rounded-3" accept="image/*" />
+                            <input type="file" name="sehirResmi" class="form-control rounded-3" accept=".jpg,.jpeg,.png,.gif,.webp" />
+                            @Html.ValidationMessage("sehirResmi", "", new { @class = "text-danger" })   
                         </div>
 
                         <div class="mb-3">
@@ -52,3 +54,8 @@
         </div>
     </div>
 </div>
+<cshtml>
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</cshtml>

@@ -1,55 +1,129 @@
 ﻿@{
-    ViewData["Title"] = "Anasayfa";
+    ViewBag.Title = "Hayalimdeki Gezi - Keşfetmeye Başla";
 }
 
-<div class="container my-5">
-    <div class="p-5 mb-5 rounded-4 shadow-sm border bg-light position-relative overflow-hidden">
-        <div class="position-absolute end-0 top-50 translate-middle-y opacity-10 d-none d-lg-block" style="font-size: 15rem; transform: rotate(15deg); pointer-events: none;">
-            <i class="bi bi-compass"></i>
-        </div>
+<!-- 1. BÖLÜM: KOMPAKT VE ŞIK KARŞILAMA ALANI (HERO SECTION) -->
+<div class="position-relative text-center text-white mb-4 rounded-4 overflow-hidden shadow" style="height: 320px;">
+    <!-- Arka plan seyahat görseli -->
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200&auto=format&fit=crop"
+         class="w-100 h-100 position-absolute top-0 start-0"
+         style="object-fit: cover; filter: brightness(45%); z-index: 1;" alt="Hayalimdeki Gezi">
 
-        <div class="row align-items-center position-relative" style="z-index: 1;">
-            <div class="col-lg-8">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold mb-3">
-                    🚀 Yapay Zeka Destekli Gezi Rehberi
+    <!-- İçerik Alanı (Daha kompakt paddingler ile) -->
+    <div class="position-relative d-flex flex-column justify-content-center align-items-center h-100 px-3" style="z-index: 2;">
+        <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 rounded-pill mb-2 shadow-sm" style="font-size: 0.85rem;">✨ Hayalini Planla</span>
+        <h2 class="fw-extrabold mb-2 text-white">Türkiye'yi Keşfetmeye Hazır Mısın?</h2>
+        <p class="text-white-50 mb-3 max-width-600 px-3 d-none d-md-block" style="font-size: 0.95rem;">
+            Şehirlerin tarihi mekanlarını, tescilli yöresel lezzetlerini ve en hızlı ulaşım rotalarını tek tıkla listele.
+        </p>
+
+        <!-- Daha Küçük ve Zarif Arama Çubuğu -->
+        <div class="w-100" style="max-width: 520px;">
+            <div class="input-group shadow rounded-pill overflow-hidden bg-white p-1">
+                <span class="input-group-text bg-transparent border-0 text-muted ps-3">
+                    🔍
                 </span>
-                <h1 class="display-4 fw-black text-dark mb-3">
-                    Gezi Planlama <span class="text-primary">Sihirbazı</span>
-                </h1>
-                <p class="fs-5 text-secondary lh-base mb-4" style="max-width: 650px;">
-                    Geziye çıkmak istiyorsunuz ve nerelere gidilir, nasıl gidilir, nerede kalınır, nerede yemek yenir gibi gezilerin olmazsa olmaz sorunlarına tek tıkla çözüm bulalım istedik. Hayalindeki rotayı seç, keşfetmeye hemen başla!
-                </p>
+                <input type="text" class="form-control border-0 py-2" placeholder="Şehir veya yemek adı yazın..." style="font-size: 1rem;">
+                <button class="btn btn-primary rounded-pill px-4 fw-bold" type="button" style="font-size: 0.95rem;">Keşfet</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-                <div class="d-flex flex-wrap gap-3">
-                    <a asp-controller="Sehir" asp-action="Index" class="btn btn-primary btn-lg px-4 py-3 rounded-3 shadow-sm fw-semibold d-flex align-items-center">
-                        <i class="bi bi-search me-2"></i> Şehirleri Keşfet
-                    </a>
-                    <a asp-controller="Ulasim" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-3 fw-semibold d-flex align-items-center">
-                        <i class="bi bi-geo-alt me-2"></i> Ulaşım Seçenekleri
-                    </a>
+<div class="container">
+    <!-- 2. BÖLÜM: POPÜLER GEZİ NOKTALARI -->
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-0">📍 Popüler Gezi Noktaları</h4>
+            <p class="text-muted small mb-0">En çok ziyaret edilen masalsı rotalar.</p>
+        </div>
+        <a asp-controller="Sehir" asp-action="Index" class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3">Tümünü Gör</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <!-- Kart 1: Nevşehir (Görsel kırılmasına karşı güvenli alternatif link) -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
+                <img src="https://cdnp.flypgs.com/files/Sehirler-long-tail/Nevsehir/nevsehir-balon.jpg" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="Nevşehir">
+                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                    <h5 class="fw-bold mb-1 text-white">Nevşehir / Kapadokya</h5>
+                    <p class="card-text small text-white-50 mb-0">Peri bacaları ve sıcak hava balonları.</p>
                 </div>
             </div>
-
-            <div class="col-lg-4 mt-4 mt-lg-0">
-                <div class="card border-0 shadow-sm bg-white p-4 rounded-4 border-start border-primary border-4">
-                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-lightning-charge-fill text-warning"></i> Hızlı İpuçları</h5>
-                    <ul class="list-unstyled p-0 m-0 small text-secondary">
-                        <li class="mb-2 d-flex align-items-start">
-                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                            <span>Şehirlerin detay sayfalarından alt turistik mekanlara ulaşabilirsiniz.</span>
-                        </li>
-                        <li class="mb-2 d-flex align-items-start">
-                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                            <span>Ulaşım sekmesinden hangi şehre nasıl gideceğinizi planlayın.</span>
-                        </li>
-                        <li class="d-flex align-items-start">
-                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                            <span>Sistem tamamen dinamik olup anlık güncellenmektedir.</span>
-                        </li>
-                    </ul>
+        </div>
+        <!-- Kart 2: İstanbul -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
+                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=500&auto=format&fit=crop" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="İstanbul">
+                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                    <h5 class="fw-bold mb-1 text-white">İstanbul</h5>
+                    <p class="card-text small text-white-50 mb-0">Asırlık saraylar ve boğaz manzarası.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Kart 3: Diyarbakır -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
+                <img src="https://media-cdn.tripadvisor.com/media/photo-s/15/8c/bd/47/dicle-koprusu-genel-gorunum.jpg" /><br />Bu Diyarbakır fotoğrafı Tripadvisor'ın izniyle kullanılmıştır" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="Diyarbakır">
+                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                    <h5 class="fw-bold mb-1 text-white">Diyarbakır</h5>
+                    <p class="card-text small text-white-50 mb-0">Tarihi surlar ve kültürel miras.</p>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- 3. BÖLÜM: LEZZET VİTRİNİ -->
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-0">🍲 Gurme Günlüğü</h4>
+            <p class="text-muted small mb-0">Coğrafi işaretli enfes yöresel yemekler.</p>
+        </div>
+        <a asp-controller="Yemek" asp-action="Index" class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3">Tüm Lezzetler</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
+                <div class="fs-2 text-warning me-3 ps-2">🍲</div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">Testi Kebabı</h6>
+                    <small class="text-muted small">Avanos çömleklerinde ağır ateşle pişen lezzet.</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
+                <div class="fs-2 text-danger me-3 ps-2">🔥</div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">Burma Kadayıfı</h6>
+                    <small class="text-muted small">Bol fıstıklı meşhur Diyarbakır tatlısı.</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
+                <div class="fs-2 text-success me-3 ps-2">🥩</div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">Akçaabat Köftesi</h6>
+                    <small class="text-muted small">Trabzon meşesi odununda pişen bol sarımsaklı köfte.</small>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    .max-width-600 {
+        max-width: 600px;
+    }
+
+    .hover-zoom {
+        transition: transform 0.25s ease;
+    }
+
+        .hover-zoom:hover {
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+</style>

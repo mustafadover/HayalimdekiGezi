@@ -45,9 +45,14 @@ namespace HayalimdekiGezi.Migrations
                     b.Property<int>("SehirId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UlasimId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("SehirId");
+
+                    b.HasIndex("UlasimId");
 
                     b.ToTable("Ilceler");
                 });
@@ -159,6 +164,9 @@ namespace HayalimdekiGezi.Migrations
                     b.Property<int>("SehirId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UlasimId")
+                        .HasColumnType("int");
+
                     b.Property<string>("YemekAdi")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -166,6 +174,8 @@ namespace HayalimdekiGezi.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SehirId");
+
+                    b.HasIndex("UlasimId");
 
                     b.ToTable("Yemekler");
                 });
@@ -376,6 +386,10 @@ namespace HayalimdekiGezi.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("HayalimdekiGezi.Models.Ulasim", null)
+                        .WithMany("Ilceler")
+                        .HasForeignKey("UlasimId");
+
                     b.Navigation("Sehir");
                 });
 
@@ -386,6 +400,10 @@ namespace HayalimdekiGezi.Migrations
                         .HasForeignKey("SehirId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("HayalimdekiGezi.Models.Ulasim", null)
+                        .WithMany("Yemekler")
+                        .HasForeignKey("UlasimId");
 
                     b.Navigation("Sehir");
                 });
@@ -439,6 +457,13 @@ namespace HayalimdekiGezi.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("HayalimdekiGezi.Models.Ulasim", b =>
+                {
+                    b.Navigation("Ilceler");
+
+                    b.Navigation("Yemekler");
                 });
 #pragma warning restore 612, 618
         }

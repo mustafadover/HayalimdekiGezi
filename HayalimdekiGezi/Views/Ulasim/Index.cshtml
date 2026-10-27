@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="collapse mb-5" id="collapseCreateForm">
+    <div class="collapse mb-5 @(ViewBag.DinamikPanelAcik == true ? "show" : "")" id="collapseCreateForm">
         <div class="card border-0 shadow rounded-4 p-4 bg-light-subtle border-top border-primary border-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
@@ -36,31 +36,37 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kalkış Noktası</label>
-                        <input name="KalkisYeri" id="input_KalkisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Antalya" required />
+                        <input name="KalkisYeri" id="input_KalkisYeri" value="@(Context.Request.HasFormContentType ? Context.Request.Form["KalkisYeri"].ToString() : "")" class="form-control form-control-lg bg-white" placeholder="Örn: Antalya" required />
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Varış Noktası</label>
-                        <input name="VarisYeri" id="input_VarisYeri" class="form-control form-control-lg bg-white" placeholder="Örn: Nevşehir" required />
+                        <div class="input-group">
+                            <input name="VarisYeri" id="input_VarisYeri" value="@(Context.Request.HasFormContentType ? Context.Request.Form["VarisYeri"].ToString() : "")" class="form-control form-control-lg bg-white" placeholder="Örn: Nevşehir" required />
+
+                            <button type="submit" name="formAksiyonu" value="MekanlariGetir" class="btn btn-warning fw-semibold px-3" formnovalidate>
+                                🔍 Mekanları Bul
+                            </button>
+                        </div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold small text-secondary">Toplam Mesafe (KM)</label>
-                        <input name="MesafeKm" id="input_MesafeKm" type="number" class="form-control bg-white" placeholder="Örn: 510" required />
+                        <input name="MesafeKm" id="input_MesafeKm" type="number" value="@(Context.Request.HasFormContentType ? Context.Request.Form["MesafeKm"].ToString() : "")" class="form-control bg-white" placeholder="Örn: 510" required />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold small text-secondary">Ortalama Bütçe Seviyesi</label>
                         <select name="OrtalamaMaliyet" id="input_OrtalamaMaliyet" class="form-select" required>
-                            <option value="1">1 - Düşük (Ekonomik)</option>
-                            <option value="2" selected>2 - Orta (Orta Seviye)</option>
-                            <option value="3">3 - Yüksek (Lüks Bütçe)</option>
+                            <option value="1" selected="@(Context.Request.HasFormContentType &&  Context.Request.Form["OrtalamaMaliyet"] == "1")">1 - Düşük (Ekonomik)</option>
+                            <option value="2" selected="@(!Context.Request.HasFormContentType || (Context.Request.HasFormContentType && Context.Request.Form["OrtalamaMaliyet"] == "2"))">2 - Orta (Orta Seviye)</option>
+                            <option value="3" selected="@(Context.Request.HasFormContentType && Context.Request.Form["OrtalamaMaliyet"] == "3")">3 - Yüksek (Lüks Bütçe)</option>
                         </select>
                     </div>
 
                     <div class="col-md-4 d-flex align-items-end mb-2">
                         <div class="form-check form-switch ps-5">
-                            <input type="checkbox" class="form-check-input" name="IsActive" id="input_IsActive" value="true" checked />
+                            <input type="checkbox" class="form-check-input" name="IsActive" id="input_IsActive" value="true" @(!Context.Request.HasFormContentType || (Context.Request.HasFormContentType && Context.Request.Form["IsActive"] == "true") ? "checked" : "") />
                             <input type="hidden" name="IsActive" value="false" />
                             <label class="form-check-input-label fw-semibold small text-dark ms-2">Rotayı Doğrudan Yayınla</label>
                         </div>
@@ -68,38 +74,79 @@
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚗 Kişisel Araç Süresi</label>
-                        <input name="SureKisisel" id="input_SureKisisel" class="form-control bg-white" placeholder="Örn: 5 saat 53 dk" required />
+                        <input name="SureKisisel" id="input_SureKisisel" value="@(Context.Request.HasFormContentType ? Context.Request.Form["SureKisisel"].ToString() : "")" class="form-control bg-white" placeholder="Örn: 5 saat 53 dk" required />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚌 Otobüs Süresi</label>
-                        <input name="SureOtobus" id="input_SureOtobus" class="form-control bg-white" placeholder="Örn: 10 saat 30 dk" required />
+                        <input name="SureOtobus" id="input_SureOtobus" value="@(Context.Request.HasFormContentType ? Context.Request.Form["SureOtobus"].ToString() : "")" class="form-control bg-white" placeholder="Örn: 10 saat 30 dk" required />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">✈️ Uçak Süresi (Opsiyonel)</label>
-                        <input name="SureUcak" id="input_SureUcak" class="form-control bg-white" placeholder="Örn: 1 saat 15 dk" />
+                        <input name="SureUcak" id="input_SureUcak" value="@(Context.Request.HasFormContentType ? Context.Request.Form["SureUcak"].ToString() : "")" class="form-control bg-white" placeholder="Örn: 1 saat 15 dk" />
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label class="form-label fw-semibold small text-secondary">🚢 Deniz Süresi (Opsiyonel)</label>
-                        <input name="SureVapur" id="input_SureVapur" class="form-control bg-white" placeholder="Mevcut Değil" />
+                        <input name="SureVapur" id="input_SureVapur" value="@(Context.Request.HasFormContentType ? Context.Request.Form["SureVapur"].ToString() : "")" class="form-control bg-white" placeholder="Mevcut Değil" />
                     </div>
+
+                    @if (ViewBag.DinamikPanelAcik == true)
+                    {
+                        <div class="col-12 mt-2">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <div class="row">
+                                    <div class="col-md-6 border-end">
+                                        <label class="form-label fw-bold text-primary small">🏛️ Rota Üzeri Gezilecek Yerler</label>
+                                        <div class="row g-2 ms-1">
+                                            @if (ViewBag.Ilceler != null)
+                                            {
+                                                foreach (var ilce in (List<HayalimdekiGezi.Models.Ilce>)ViewBag.Ilceler)
+                                                {
+                                                    <div class="form-check col-md-6">
+                                                        <input class="form-check-input" type="checkbox" name="SecilenIlceIds" value="@ilce.Id" id="c_ilce_@ilce.Id">
+                                                        <label class="form-check-label small" for="c_ilce_@ilce.Id">@ilce.IlceAdi</label>
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 ps-md-3">
+                                        <label class="form-label fw-bold text-success small">🍲 Denenecek Lezzetler</label>
+                                        <div class="row g-2 ms-1">
+                                            @if (ViewBag.Yemekler != null)
+                                            {
+                                                foreach (var yemek in (List<HayalimdekiGezi.Models.Yemek>)ViewBag.Yemekler)
+                                                {
+                                                    <div class="form-check col-md-6">
+                                                        <input class="form-check-input" type="checkbox" name="SecilenYemekIds" value="@yemek.Id" id="c_ymk_@yemek.Id">
+                                                        <label class="form-check-label small" for="c_ymk_@yemek.Id">@yemek.YemekAdi</label>
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
 
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">🪄 Sihirbazın Önerisi</label>
-                        <textarea name="SihirbazOnerisi" id="input_SihirbazOnerisi" class="form-control bg-white" rows="2" placeholder="Kullanıcıya seyahat kolaylığı sağlayacak akıllı ipuçları..."></textarea>
+                        <textarea name="SihirbazOnerisi" id="input_SihirbazOnerisi" class="form-control bg-white" rows="2" placeholder="Kullanıcıya seyahat kolaylığı sağlayacak akıllı ipuçları...">@(Context.Request.HasFormContentType ? Context.Request.Form["SihirbazOnerisi"].ToString() : "")</textarea>
                     </div>
 
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">⚠️ Kritik Yol / Hava Durumu Uyarısı</label>
-                        <textarea name="KritikUyari" id="input_KritikUyari" class="form-control bg-white" rows="2" placeholder="Uyarılar..."></textarea>
+                        <textarea name="KritikUyari" id="input_KritikUyari" class="form-control bg-white" rows="2" placeholder="Uyarılar...">@(Context.Request.HasFormContentType ? Context.Request.Form["KritikUyari"].ToString() : "")</textarea>
                     </div>
                 </div>
 
                 <div class="mt-4 pt-2 text-end">
                     <button type="button" class="btn btn-light border me-2 rounded-3" data-bs-toggle="collapse" data-bs-target="#collapseCreateForm">Kapat</button>
-                    <button type="submit" class="btn btn-success px-4 rounded-3 fw-semibold" id="btnSubmitForm">💾 Değişiklikleri Veritabanına Kaydet</button>
+                    <button type="submit" name="formAksiyonu" value="Kaydet" class="btn btn-success px-4 rounded-3 fw-semibold" id="btnSubmitForm">💾 Değişiklikleri Veritabanına Kaydet</button>
                 </div>
             </form>
         </div>

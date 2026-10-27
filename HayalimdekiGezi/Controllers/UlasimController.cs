@@ -1,6 +1,8 @@
 ﻿using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using System.Linq;
 
 namespace HayalimdekiGezi.Controllers
@@ -32,17 +34,62 @@ namespace HayalimdekiGezi.Controllers
         // POST: Ulasim/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Ulasim ulasim)
+        public async Task<IActionResult> Create(Ulasim ulasim, int[] SecilenIlceIds, int[] SecilenYemekIds, string formAksiyonu)
         {
+            // 1. ADIM: Sadece Şehir Seçildi ve "Mekanları Getir" butonuna basıldıysa
+            if (formAksiyonu == "MekanlariGetir")
+            {
+                if (!string.IsNullOrEmpty(ulasim.VarisYeri))
+                {
+                    // Seçilen şehre ait ID'yi buluyoruz
+                    var sehir = await _db.Sehirler.FirstOrDefaultAsync(s => s.Adi == ulasim.VarisYeri);
+                    if (sehir != null)
+                    {
+                        // Şehrin ilçelerini ve yemeklerini çekip ViewBag ile modal içine geri gönderiyoruz
+                        ViewBag.Ilceler = await _db.Ilceler.Where(i => i.SehirId == sehir.Id).ToListAsync();
+                        ViewBag.Yemekler = await _db.Yemekler.Where(y => y.SehirId == sehir.Id).ToListAsync();
+                        ViewBag.DinamikPanelAcik = true; // Ön yüzde paneli görünür yapmak için kılavuz
+                    }
+                }
+
+                // Şehirler dropdown listesini tekrar dolduruyoruz ki form sıfırlanmasın
+                ViewBag.Sehirler = new SelectList(await _db.Sehirler.OrderBy(s => s.Adi).ToListAsync(), "Adi", "Adi", ulasim.VarisYeri);
+                ViewBag.ModalıAcikTut = true; // Sayfa yenilendiğinde modalın otomatik açılması için ek bilgi
+
+                return View("Index", await _db.Ulasimlar.ToListAsync()); // Index sayfana geri döndürür
+            }
+
+            // 2. ADIM: Her şey seçildi ve "Değişiklikleri Veritabanına Kaydet" butonuna basıldıysa (Asıl Kayıt)
             if (ModelState.IsValid)
             {
-                _db.Ulasimlar.Add(ulasim);
-                _db.SaveChanges();
+                _db.Add(ulasim);
+                await _db.SaveChangesAsync(); // ulasim.Id oluştu
+
+                // İlçeleri ara tabloya yazma
+                if (SecilenIlceIds != null && SecilenIlceIds.Length > 0)
+                {
+                    foreach (var ilceId in SecilenIlceIds)
+                    {
+                        await _db.Database.ExecuteSqlRawAsync("INSERT INTO UlasimIlce (UlasimId, IlceId) VALUES ({0}, {1})", ulasim.Id, ilceId);
+                    }
+                }
+
+                // Yemekleri ara tabloya yazma
+                if (SecilenYemekIds != null && SecilenYemekIds.Length > 0)
+                {
+                    foreach (var yemekId in SecilenYemekIds)
+                    {
+                        await _db.Database.ExecuteSqlRawAsync("INSERT INTO UlasimYemek (UlasimId, YemekId) VALUES ({0}, {1})", ulasim.Id, yemekId);
+                    }
+                }
+
                 return RedirectToAction(nameof(Index));
             }
-            return View(ulasim);
-        }
 
+            // Model doğrulaması geçemediyse formu eski verilerle geri yükle
+            ViewBag.Sehirler = new SelectList(await _db.Sehirler.OrderBy(s => s.Adi).ToListAsync(), "Adi", "Adi", ulasim.VarisYeri);
+            return View("Index", await _db.Ulasimlar.ToListAsync());
+        }
         // GET: Ulasim/Edit/5
         public IActionResult Edit(int id)
         {
