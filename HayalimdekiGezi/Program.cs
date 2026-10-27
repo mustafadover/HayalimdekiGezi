@@ -7,7 +7,7 @@ namespace HayalimdekiGezi
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -20,11 +20,43 @@ namespace HayalimdekiGezi
                 options.LoginPath = "/Hesap/GirisYap"; // Giriş yapmamış kullanıcı buraya şutlanacak
                 options.AccessDeniedPath = "/Hesap/YetkisizErisim"; // Yetkisi olmayan buraya gidecek
             });
-                        
+
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<VeritabaniContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
+            if (app.Environment.IsDevelopment())
+            {
+                using var scope = app.Services.CreateScope();
+
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var admin = await userManager.FindByEmailAsync("admin@hayalimdekigezi.com");
+
+                if (admin == null)
+                {
+                    throw new InvalidOperationException("Admin hesabı bulunamadı.");
+                }
+
+                if (!await roleManager.RoleExistsAsync("Admin"))
+                {
+                    var sonuc = await roleManager.CreateAsync(new IdentityRole("Admin"));
+
+                    if (!sonuc.Succeeded)
+                    {
+                        throw new InvalidOperationException(string.Join(",", sonuc.Errors.Select(e => e.Description)));
+                    }
+                }
+
+                if (!await userManager.IsInRoleAsync(admin, "Admin"))
+                {
+                    var sonuc = await userManager.AddToRoleAsync(admin, "Admin");
+                    if (!sonuc.Succeeded)
+                    {
+                        throw new InvalidOperationException(string.Join(",", sonuc.Errors.Select(e => e.Description)));
+                    }
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -39,8 +71,6 @@ namespace HayalimdekiGezi
 
             app.UseAuthentication(); // Kimlik Doğrulama (Ben kimim?)
             app.UseAuthorization();  // Yetkilendirme (Buna yetkim var mı?)
-
-            app.UseAuthorization();
 
             app.MapStaticAssets();
             app.MapControllerRoute(

@@ -7,11 +7,13 @@ namespace HayalimdekiGezi.Controllers
     {
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly UserManager<IdentityUser> _userManager;
-                
-        public HesapController(SignInManager<IdentityUser> signInManager, UserManager<IdentityUser> userManager)
+        private readonly RoleManager<IdentityRole> _roleManager;
+
+        public HesapController(SignInManager<IdentityUser> signInManager, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             _signInManager = signInManager;
             _userManager = userManager;
+            _roleManager = roleManager;
         }
                         
         public IActionResult GirisYap(string? returnUrl = null)
@@ -45,7 +47,9 @@ namespace HayalimdekiGezi.Controllers
             ViewBag.ReturnUrl = returnUrl;
             return View();
         }
-                
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CikisYap()
         {
             await _signInManager.SignOutAsync();

@@ -39,7 +39,7 @@ namespace HayalimdekiGezi.Controllers
             return View(sehir);
         }
                 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var sehir = _db.Sehirler.Find(id);
@@ -50,7 +50,7 @@ namespace HayalimdekiGezi.Controllers
                
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, Sehir sehir, IFormFile? sehirResmi)
         {
             if (id != sehir.Id) return NotFound();
