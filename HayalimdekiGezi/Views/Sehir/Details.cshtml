@@ -107,9 +107,13 @@
                 <h4 class="fw-bold text-dark mb-0">
                     <i class="bi bi-geo-alt-fill text-danger"></i> @Model.Adi Alt Lokasyon Rehberi
                 </h4>
-                <a asp-action="Create" asp-controller="Ilce" class="btn btn-primary btn-sm rounded-pill shadow-sm px-3">
-                    <i class="bi bi-plus-lg"></i> Yeni Bölge Ekle
-                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Create" asp-controller="Ilce" class="btn btn-primary btn-sm rounded-pill shadow-sm px-3">
+                        <i class="bi bi-plus-lg"></i> Yeni Bölge Ekle
+                    </a>
+                }
+
             </div>
 
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">

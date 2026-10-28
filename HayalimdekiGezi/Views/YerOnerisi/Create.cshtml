@@ -1,0 +1,101 @@
+﻿@model HayalimdekiGezi.ViewModels.YerOnerisiOlusturViewModel
+
+@{
+    ViewBag.Title = "Yer Öner";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold text-primary">Yer Öner</h2>
+                    <p class="text-muted">
+                        Bildiğin bir gezi noktasını paylaş.
+                        Önerin incelendikten ve onaylandıktan sonra yayınlanacak.
+                    </p>
+
+                    @if (TempData["Basari"] is string mesaj)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @mesaj
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-controller="YerOnerisi" asp-action="Create"
+                          method="post" enctype="multipart/form-data">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="SehirId" class="form-label">Şehir</label>
+                            <select asp-for="SehirId" asp-items="ViewBag.Sehirler"
+                                    class="form-select">
+                                <option value="">Şehir seçin</option>
+                            </select>
+                            <span asp-validation-for="SehirId"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="YerAdi" class="form-label">Yer Adı</label>
+                            <input asp-for="YerAdi" class="form-control"
+                                   maxlength="100" />
+                            <span asp-validation-for="YerAdi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Aciklama" class="form-label">Açıklama</label>
+                            <textarea asp-for="Aciklama" class="form-control"
+                                      rows="5" maxlength="3000"></textarea>
+                            <span asp-validation-for="Aciklama"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Adres" class="form-label">
+                                Adres / Konum Tarifi (isteğe bağlı)
+                            </label>
+                            <textarea asp-for="Adres" class="form-control"
+                                      rows="2" maxlength="500"></textarea>
+                            <span asp-validation-for="Adres"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Resim" class="form-label">
+                                Fotoğraf (isteğe bağlı)
+                            </label>
+                            <input asp-for="Resim" type="file"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.gif,.webp" />
+                            <div class="form-text">
+                                JPG, JPEG, PNG, GIF veya WEBP. En fazla 500 KB.
+                            </div>
+                            <span asp-validation-for="Resim"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Ilce" asp-action="Index"
+                               class="btn btn-outline-secondary rounded-pill">
+                                İptal
+                            </a>
+                            <button type="submit"
+                                    class="btn btn-primary rounded-pill">
+                                Öneriyi Gönder
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

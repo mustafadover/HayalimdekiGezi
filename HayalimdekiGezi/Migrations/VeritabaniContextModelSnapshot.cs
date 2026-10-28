@@ -33,6 +33,9 @@ namespace HayalimdekiGezi.Migrations
                     b.Property<string>("Aciklama")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Adres")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("IlceAdi")
                         .HasColumnType("nvarchar(max)");
 
@@ -69,6 +72,7 @@ namespace HayalimdekiGezi.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Adi")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("GezilecekYerler")
@@ -178,6 +182,55 @@ namespace HayalimdekiGezi.Migrations
                     b.HasIndex("UlasimId");
 
                     b.ToTable("Yemekler");
+                });
+
+            modelBuilder.Entity("HayalimdekiGezi.Models.YerOnerisi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasMaxLength(3000)
+                        .HasColumnType("nvarchar(3000)");
+
+                    b.Property<string>("Adres")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
+
+                    b.Property<string>("KullaniciId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResimUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SehirId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("YerAdi")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("YoneticiNotu")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SehirId");
+
+                    b.ToTable("YerOnerileri");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -404,6 +457,17 @@ namespace HayalimdekiGezi.Migrations
                     b.HasOne("HayalimdekiGezi.Models.Ulasim", null)
                         .WithMany("Yemekler")
                         .HasForeignKey("UlasimId");
+
+                    b.Navigation("Sehir");
+                });
+
+            modelBuilder.Entity("HayalimdekiGezi.Models.YerOnerisi", b =>
+                {
+                    b.HasOne("HayalimdekiGezi.Models.Sehir", "Sehir")
+                        .WithMany()
+                        .HasForeignKey("SehirId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Sehir");
                 });

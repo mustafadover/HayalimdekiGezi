@@ -15,5 +15,7 @@ namespace HayalimdekiGezi.Data
 
         //public DbSet<Uye> Uyeler { get; set; }
         public DbSet<Yemek> Yemekler { get; set; }
+        public DbSet<YerOnerisi> YerOnerileri { get; set; }
+       
     }
 }

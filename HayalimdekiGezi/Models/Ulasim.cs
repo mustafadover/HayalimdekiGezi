@@ -47,11 +47,9 @@ namespace HayalimdekiGezi.Models
 
         [Required]
         public bool IsActive { get; set; } = true;
-
-        [NotMapped]
+               
         public virtual ICollection<Ilce> Ilceler { get; set; } = new List<Ilce>();
-
-        [NotMapped]
+                
         public virtual ICollection<Yemek> Yemekler { get; set; } = new List<Yemek>();
     }
 }

@@ -65,19 +65,36 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
-                    <ul class="navbar-nav gap-2">
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3 rounded-pill nav-hover" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Anasayfa</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3 rounded-pill nav-hover" asp-controller="Sehir" asp-action="Index"><i class="bi bi-building me-1"></i> Şehirler</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3 rounded-pill nav-hover" asp-controller="Ilce" asp-action="Index"><i class="bi bi-geo-alt me-1"></i> Bölgeler</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3 rounded-pill nav-hover" asp-controller="Ulasim" asp-action="Index"><i class="bi bi-car-front me-1"></i> Ulaşım</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-3 rounded-pill nav-hover" asp-controller="Yemek" asp-action="Index"><i class="bi bi-egg-fried"></i> Lezzetler</a></li>
+                    <ul class="navbar-nav gap-1 text-nowrap">
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Anasayfa</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Sehir" asp-action="Index"><i class="bi bi-building me-1"></i> Şehirler</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Ilce" asp-action="Index"><i class="bi bi-geo-alt me-1"></i> Bölgeler</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Ulasim" asp-action="Index"><i class="bi bi-car-front me-1"></i> Ulaşım</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Yemek" asp-action="Index"><i class="bi bi-egg-fried"></i> Lezzetler</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
+                               asp-controller="YerOnerisi" asp-action="Create">
+                                <i class="bi bi-plus-circle me-1"></i> Yer Öner
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
+                                   asp-controller="YerOnerisi" asp-action="Bekleyenler">
+                                    <i class="bi bi-hourglass-split me-1"></i> Bekleyenler
+                                </a>
+                            </li>
+                        }
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
                                 <form asp-controller="Hesap" asp-action="CikisYap"
                                       method="post" class="m-0">
                                     <button type="submit"
-                                            class="nav-link text-danger fw-semibold px-3 border-0 bg-transparent">
+                                            class="nav-link text-danger fw-semibold px-2 border-0 bg-transparent">
                                         <i class="bi bi-box-arrow-right me-1"></i> Çıkış Yap
                                     </button>
                                 </form>
@@ -87,7 +104,7 @@
                         {
                             <li class="nav-item">
                                 <a asp-controller="Hesap" asp-action="GirisYap"
-                                   class="nav-link text-primary fw-semibold px-3">
+                                   class="nav-link text-primary fw-semibold px-2">
                                     <i class="bi bi-box-arrow-in-right me-1"></i> Giriş Yap
                                 </a>
                             </li>

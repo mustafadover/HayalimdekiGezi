@@ -6,9 +6,13 @@
             <h2 class="fw-bold text-dark m-0"><i class="bi bi-geo-alt text-primary me-2"></i>Bölgeler / İlçeler</h2>
             <p class="text-secondary small mb-0">Sistemde kayıtlı tüm gezi bölgelerini buradan yönetebilirsiniz.</p>
         </div>
-        <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm">
-            <i class="bi bi-plus-circle me-1"></i> Yeni Bölge Ekle
-        </a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Yeni Bölge Ekle
+            </a>
+        }
+        
     </div>
 
     <div class="card border-0 shadow-sm rounded-4 p-4">
@@ -35,8 +39,11 @@
                         <td class="text-center">
                             <div class="btn-group btn-group-sm">
                                 <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info"><i class="bi bi-eye"></i></a>
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning"><i class="bi bi-pencil-square"></i></a>
-                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger"><i class="bi bi-trash"></i></a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning"><i class="bi bi-pencil-square"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger"><i class="bi bi-trash"></i></a>
+                                }
                             </div>
                         </td>
                     </tr>

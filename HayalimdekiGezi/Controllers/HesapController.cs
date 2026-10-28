@@ -55,36 +55,6 @@ namespace HayalimdekiGezi.Controllers
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
-
-        // Sadece tarayıcıdan /Hesap/IlkAdminiOlustur yazınca çalışacak gizli metot
-        public async Task<IActionResult> IlkAdminiOlustur()
-        {
-            // Veritabanında hiç kullanıcı var mı kontrol et
-            if (_userManager.Users.Any())
-            {
-                return Content("Sistemde zaten kayıtlı kullanıcılar var, bu işlem sadece ilk kurulum içindir!");
-            }
-
-            // Kendi bilgilerini buraya yazabilirsin Mustafa
-            var yeniAdmin = new IdentityUser
-            {
-                UserName = "admin@hayalimdekigezi.com",
-                Email = "admin@hayalimdekigezi.com",
-                EmailConfirmed = true
-            };
-           
-            string yoneticiSifresi = "Gezi.12345*";
-
-            var sonuc = await _userManager.CreateAsync(yeniAdmin, yoneticiSifresi);
-
-            if (sonuc.Succeeded)
-            {
-                return Content("İlk Admin başarıyla oluşturuldu! E-posta: admin@hayalimdekigezi.com - Şifre: Gezi.12345*");
-            }
-
-            return Content("Hata oluştu: " + string.Join(", ", sonuc.Errors.Select(x => x.Description)));
-        }
-
     }
 
 }

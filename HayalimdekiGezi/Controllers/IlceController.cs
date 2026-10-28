@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace HayalimdekiGezi.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class IlceController : Controller
     {
         // Tek bir context referansı yeterli
@@ -20,12 +20,14 @@ namespace HayalimdekiGezi.Controllers
             _db = db;
         }
 
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var ilceler = _db.Ilceler.Include(i => i.Sehir).ToList();
             return View(ilceler);
         }
 
+        [AllowAnonymous]
         public IActionResult Details(int id)
         {
             // .Include kullanarak ilçeyle birlikte şehir tablosunu da bağlıyoruz
