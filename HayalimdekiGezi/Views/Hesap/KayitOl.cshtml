@@ -1,0 +1,82 @@
+﻿@model HayalimdekiGezi.ViewModels.KayitOlViewModel
+
+@{
+    ViewBag.Title = "Kayıt Ol";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="text-primary fw-bold mb-3">Kayıt Ol</h2>
+                    <p class="text-muted">
+                        Hesabını oluştur, keşfettiğin yerleri öner.
+                    </p>
+
+                    <form asp-controller="Hesap" asp-action="KayitOl"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">
+                                E-posta Adresi
+                            </label>
+                            <input asp-for="Email" type="email"
+                                   class="form-control"
+                                   autocomplete="email" />
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Sifre" class="form-label">
+                                Şifre
+                            </label>
+                            <input asp-for="Sifre" class="form-control"
+                                   autocomplete="new-password"
+                                   maxlength="50" />
+
+                            <div class="form-text">
+                                Şifre 6–50 karakter olmalı; en az bir büyük harf (A–Z),
+                                küçük harf (a–z), rakam ve özel karakter (!, *, ? gibi) içermelidir.
+                            </div>
+
+                            <span asp-validation-for="Sifre"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="SifreTekrar" class="form-label">
+                                Şifre Tekrar
+                            </label>
+                            <input asp-for="SifreTekrar" class="form-control"
+                                   autocomplete="new-password"
+                                   maxlength="50" />
+                            <span asp-validation-for="SifreTekrar"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 rounded-pill">
+                            Hesap Oluştur
+                        </button>
+
+                        <p class="text-center mt-3 mb-0">
+                            Zaten hesabın var mı?
+                            <a asp-controller="Hesap" asp-action="GirisYap">
+                                Giriş Yap
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

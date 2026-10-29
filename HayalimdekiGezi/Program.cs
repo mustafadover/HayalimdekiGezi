@@ -1,3 +1,4 @@
+using HayalimdekiGezi.Helpers;
 using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,7 @@ namespace HayalimdekiGezi
 
             builder.Services.AddIdentity<IdentityUser, IdentityRole>()
             .AddEntityFrameworkStores<VeritabaniContext>()
+            .AddErrorDescriber<TurkceIdentityErrorDescriber>()
             .AddDefaultTokenProviders();
 
             builder.Services.ConfigureApplicationCookie(options =>

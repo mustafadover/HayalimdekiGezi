@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using HayalimdekiGezi.ViewModels;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HayalimdekiGezi.Controllers
@@ -23,6 +24,7 @@ namespace HayalimdekiGezi.Controllers
         }
                 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> GirisYap(string email, string sifre, string? returnUrl = null)
         {
             // Kullanıcıyı emaili ile buluyoruz
@@ -53,6 +55,59 @@ namespace HayalimdekiGezi.Controllers
         public async Task<IActionResult> CikisYap()
         {
             await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public IActionResult KayitOl()
+        {
+            return View(new KayitOlViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> KayitOl(KayitOlViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var email = model.Email.Trim();
+
+            var mevcutKullanici = await _userManager.FindByEmailAsync(email);
+
+            if (mevcutKullanici != null)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Email),
+                    "Bu e-posta adresiyle zaten bir hesap bulunuyor.");
+
+                return View(model);
+            }
+
+            var kullanici = new IdentityUser
+            {
+                UserName = email,
+                Email = email
+            };
+
+            var sonuc = await _userManager.CreateAsync(kullanici, model.Sifre);
+
+            if (sonuc.Succeeded)
+            {
+                return RedirectToAction(nameof(GirisYap));
+            }
+
+            foreach (var hata in sonuc.Errors)
+            {
+                ModelState.AddModelError(string.Empty, hata.Description);
+            }
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult YetkisizErisim()
+        {           
             return RedirectToAction("Index", "Home");
         }
     }

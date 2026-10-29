@@ -7,10 +7,10 @@
         <div class="col-md-4">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white text-center">
-                    <h4>Yönetici Girişi</h4>
+                    <h4>Giriş Yap</h4>
                 </div>
                 <div class="card-body">
-                    <form asp-action="GirisYap" method="post">
+                    <form asp-action="GirisYap" method="post">                       
                         <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
 
                         <div class="mb-3">
@@ -27,6 +27,13 @@
 
                         <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
                     </form>
+
+                    <p class="text-center mt-3 mb-0">
+                        Hesabın yok mu?
+                        <a asp-controller="Hesap" asp-action="KayitOl">
+                            Kayıt Ol
+                        </a>
+                    </p>
                 </div>
             </div>
         </div>
