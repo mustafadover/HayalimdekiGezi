@@ -19,7 +19,7 @@ namespace HayalimdekiGezi.Controllers
             return View(yemekler);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewBag.Sehirler = new SelectList(_db.Sehirler.OrderBy(s => s.Adi), "Id", "Adi");
@@ -27,7 +27,7 @@ namespace HayalimdekiGezi.Controllers
         }
 
         // POST: Yemek Ekleme ve Dosya Yükleme İşlemi
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Yemek yemek, IFormFile? yemekResmi)
@@ -79,7 +79,7 @@ namespace HayalimdekiGezi.Controllers
         // ========================================================
 
         // GET: Yemek/Edit/5
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var yemek = _db.Yemekler.Find(id);
@@ -94,7 +94,7 @@ namespace HayalimdekiGezi.Controllers
         }
 
         // POST: Yemek/Edit/5
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Yemek yemek, IFormFile? yemekResmi)
@@ -141,14 +141,14 @@ namespace HayalimdekiGezi.Controllers
                         // 5. Yeni resim yolunu modele ata
                         yemek.ResimUrl = "/images/yemekler/" + benzersizIsim;
                     }
-                    else
-                    {
-                        // Kullanıcı yeni resim SEÇMEDİYSE: Veritabanındaki mevcut resim yolunu koru
-                        // Bu işlem EF'in takip ettiği kayıtlarda ResimUrl'in ezilmesini önler
-                        _db.Entry(yemek).Property(x => x.ResimUrl).IsModified = false;
-                    }
 
                     _db.Yemekler.Update(yemek);
+
+                    if (yemekResmi == null || yemekResmi.Length == 0)
+                    {
+                        _db.Entry(yemek).Property(x => x.ResimUrl).IsModified = false;
+                    }
+                                        
                     await _db.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
                 }
@@ -169,16 +169,19 @@ namespace HayalimdekiGezi.Controllers
             return View(yemek);
         }
 
-        [Authorize]
-        public IActionResult Delete(int id)
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
         {
-            var yemek = _db.Yemekler.Find(id);
-            if (yemek != null)
-            {
-                // (İsteğe bağlı) Silinen yemeğin resmini wwwroot altından da fiziksel olarak silebiliriz.
-                _db.Yemekler.Remove(yemek);
-                _db.SaveChanges();
-            }
+            var yemek = await _db.Yemekler.FindAsync(id);
+
+            if (yemek == null)
+                return NotFound();
+
+            _db.Yemekler.Remove(yemek);
+            await _db.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
     }

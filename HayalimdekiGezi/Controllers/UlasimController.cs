@@ -1,4 +1,5 @@
-﻿using HayalimdekiGezi.Data;
+﻿using Microsoft.AspNetCore.Authorization;
+using HayalimdekiGezi.Data;
 using HayalimdekiGezi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -7,6 +8,7 @@ using System.Linq;
 
 namespace HayalimdekiGezi.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class UlasimController : Controller
     {
         // Merkezi Context'i kullanıyoruz
@@ -18,6 +20,7 @@ namespace HayalimdekiGezi.Controllers
         }
 
         // Rotaları Listeleme
+        [AllowAnonymous]
         public IActionResult Index()
         {
             // Sadece aktif olan rotaları getiriyoruz
@@ -112,16 +115,18 @@ namespace HayalimdekiGezi.Controllers
             return View(ulasim);
         }
 
-        // Soft Delete İşlemi
-        public IActionResult Delete(int id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
         {
-            var ulasim = _db.Ulasimlar.Find(id);
-            if (ulasim != null)
-            {
-                ulasim.IsActive = false; // Soft Delete
-                _db.Ulasimlar.Update(ulasim);
-                _db.SaveChanges();
-            }
+            var ulasim = await _db.Ulasimlar.FindAsync(id);
+
+            if (ulasim == null)
+                return NotFound();
+
+            ulasim.IsActive = false;
+            await _db.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
     }
