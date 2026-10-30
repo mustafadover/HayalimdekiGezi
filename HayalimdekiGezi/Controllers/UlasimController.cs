@@ -22,10 +22,15 @@ namespace HayalimdekiGezi.Controllers
         // Rotaları Listeleme
         [AllowAnonymous]
         public IActionResult Index()
-        {
-            // Sadece aktif olan rotaları getiriyoruz
-            var rotalar = _db.Ulasimlar.Where(x => x.IsActive).ToList();
-            return View(rotalar);
+        {            
+                var sorgu = _db.Ulasimlar.AsQueryable();
+
+                if (!User.IsInRole("Admin"))
+                {
+                    sorgu = sorgu.Where(x => x.IsActive);
+                }
+
+                return View(sorgu.ToList());            
         }
 
         // GET: Ulasim/Create

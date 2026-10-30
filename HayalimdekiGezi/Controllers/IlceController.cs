@@ -83,14 +83,36 @@ namespace HayalimdekiGezi.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, Ilce ilce)
         {
-            if (id != ilce.Id) return NotFound();
+            if (id != ilce.Id)
+                return NotFound();
+
+            var mevcut = _db.Ilceler.Find(id);
+
+            if (mevcut == null)
+                return NotFound();
+
+            if (ilce.Enlem.HasValue != ilce.Boylam.HasValue)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Konumu haritadan yeniden seçiniz.");
+            }
 
             if (ModelState.IsValid)
             {
-                _db.Ilceler.Update(ilce);
+                mevcut.IlceAdi = ilce.IlceAdi;
+                mevcut.Aciklama = ilce.Aciklama;
+                mevcut.Enlem = ilce.Enlem;
+                mevcut.Boylam = ilce.Boylam;
+
                 _db.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.Sehirler = new SelectList(
+                _db.Sehirler.OrderBy(s => s.Adi).ToList(),
+                "Id", "Adi", mevcut.SehirId);
+
             return View(ilce);
         }
 

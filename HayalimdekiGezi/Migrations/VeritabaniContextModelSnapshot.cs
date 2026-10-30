@@ -36,6 +36,12 @@ namespace HayalimdekiGezi.Migrations
                     b.Property<string>("Adres")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double?>("Boylam")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("Enlem")
+                        .HasColumnType("float");
+
                     b.Property<string>("IlceAdi")
                         .HasColumnType("nvarchar(max)");
 
