@@ -1,0 +1,841 @@
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<section id="rotaPlanlayici" class="rota-planlayici py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3">
+        <div>
+            <span class="badge text-bg-primary rounded-pill mb-2">Akıllı rota planlayıcı</span>
+            <h2 class="fw-bold text-dark mb-1">Rotanı planla</h2>
+            <p class="text-muted mb-0">Kalkış ve varış seç; yol üzerindeki gezilecek yerleri gör ve duraklarını ekle.</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="small" asp-controller="Rota" asp-action="Planlarim">Kayıtlı planlarım</a>
+            }
+        </div>
+    </div>
+
+    <p class="text-muted">
+        Kalkış ve varış için şehir, ilçe veya yer adı ara; sonuçlardan birini seç. Haritaya tıklayarak da seçim yapabilirsin.
+        İşaretçileri sürükleyerek konumları değiştirebilirsin.
+    </p>
+
+    <div class="card border-0 shadow-sm rounded-4 p-3 mb-3">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label for="kalkisArama" class="form-label fw-bold">Kalkış — şehir, ilçe veya yer ara</label>
+                <div class="input-group">
+                    <input id="kalkisArama" class="form-control" type="search" maxlength="120" autocomplete="off"
+                           placeholder="Örn. Kayseri" aria-describedby="kalkisAramaDurumu" />
+                    <button id="kalkisAra" type="button" class="btn btn-outline-primary" aria-label="Kalkış noktası ara">Ara</button>
+                </div>
+                <div id="kalkisAramaDurumu" class="small text-muted mt-1" role="status"></div>
+                <div id="kalkisAramaSonuclari" class="list-group mt-2" style="max-height:240px;overflow-y:auto" hidden></div>
+            </div>
+            <div class="col-md-6">
+                <label for="varisArama" class="form-label fw-bold">Varış — şehir, ilçe veya yer ara</label>
+                <div class="input-group">
+                    <input id="varisArama" class="form-control" type="search" maxlength="120" autocomplete="off"
+                           placeholder="Örn. Avanos" aria-describedby="varisAramaDurumu" />
+                    <button id="varisAra" type="button" class="btn btn-outline-primary" aria-label="Varış noktası ara">Ara</button>
+                </div>
+                <div id="varisAramaDurumu" class="small text-muted mt-1" role="status"></div>
+                <div id="varisAramaSonuclari" class="list-group mt-2" style="max-height:240px;overflow-y:auto" hidden></div>
+            </div>
+        </div>
+        <div class="small text-muted mb-3">Yer arama: openrouteservice / Pelias. Sonucu seçtikten sonra işaretçiyi sürükleyerek tam konumu düzeltebilirsin.</div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button type="button" id="kalkisSec"
+                    class="btn btn-primary">
+                Kalkış Seç
+            </button>
+
+            <button type="button" id="varisSec"
+                    class="btn btn-outline-primary">
+                Varış Seç
+            </button>
+
+            <button type="button" id="rotaHesapla" class="btn btn-success" disabled>
+                Rotayı Hesapla
+            </button>
+
+            <button type="button" id="temizle"
+                    class="btn btn-outline-secondary ms-auto">
+                Temizle
+            </button>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-6">
+                <strong>Kalkış:</strong>
+                <span id="kalkisBilgisi">Seçilmedi</span>
+            </div>
+            <div class="col-md-6">
+                <strong>Varış:</strong>
+                <span id="varisBilgisi">Seçilmedi</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="rotaOzeti" class="alert alert-primary" hidden>
+        <strong>Mesafe:</strong> <span id="mesafeBilgisi"></span>
+        <span class="ms-3"><strong>Tahmini sürüş:</strong> <span id="sureBilgisi"></span></span>
+        <div class="small mt-1">Mola süreleri dahil değildir. Yol ve trafik koşullarına göre değişebilir.</div>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div id="planKaydetPaneli" class="card border-primary p-3 mb-3" hidden>
+            <form id="planKaydetForm" class="d-flex flex-wrap align-items-end gap-2">
+                @Html.AntiForgeryToken()
+                <div class="flex-grow-1" style="min-width:220px">
+                    <label for="planBaslik" class="form-label fw-bold">Bu rotayı hesabına kaydet</label>
+                    <input id="planBaslik" name="Baslik" class="form-control" maxlength="100" required placeholder="Örn. Kapadokya hafta sonu" />
+                </div>
+                <button id="planKaydetButonu" type="submit" class="btn btn-primary">Planı Kaydet</button>
+                <a class="btn btn-outline-secondary" href="@Url.Action("Planlarim", "Rota")">Planlarım</a>
+                <span id="planKaydetDurumu" class="small" role="status"></span>
+            </form>
+            <div class="small text-muted mt-2">Planın varsayılan olarak yalnızca senin hesabında görünür. İstersen sonradan paylaşabilirsin.</div>
+        </div>
+    }
+
+    <div id="durakOzeti" class="alert alert-warning" role="status" hidden>
+        <strong id="durakBasligi"></strong>
+        <div id="durakKarsilastirma" class="mt-1"></div>
+        <div id="durakToplam" class="mt-1"></div>
+        <div class="small mt-2">Mavi çizgi ana rota, turuncu kesikli çizgi seçilen yerden geçen rotadır.
+            Gösterilen duraklar birlikte hesaplanır. Gezme, park ve yürüyüş süreleri dahil değildir.
+            Durak seçilince güzergâhın başka bölümleri de değişebilir.</div>
+        <button type="button" id="onizlemeyiKapat" class="btn btn-outline-dark btn-sm mt-2">Ana rotaya dön</button>
+    </div>
+
+    <div id="rotaHaritasi"
+         class="rounded-4 border"
+         style="height: 500px;"></div>
+
+    <section id="yakinYerlerPaneli" class="mt-4" hidden>
+        <h4>Rota çevresinde gezilecek yerler</h4>
+        <p class="text-muted small">Rotanın yaklaşık 20 km çevresindeki koordinatı kayıtlı yerlerden en yakın 20 tanesi gösterilir.
+            Mesafeler kuş uçuşudur; araçla sapma mesafesi veya ek sürüş süresi değildir.
+            Yerler kalkıştan varışa doğru sıralanır.</p>
+        <p id="yerSayisi" role="status"></p>
+        <div id="seciliDurakPaneli" class="card p-3 mb-3 border-success" hidden>
+            <h5>Rotamdaki duraklar</h5>
+            <p class="small text-muted">En fazla 5 durak seçebilir, yukarı/aşağı düğmeleriyle ziyaret sırasını değiştirebilirsin.</p>
+            <ol id="seciliDurakListesi" class="mb-3"></ol>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="seciliRotayiHesapla" class="btn btn-success">Seçili duraklarla hesapla</button>
+                <button type="button" id="duraklariKaldir" class="btn btn-outline-secondary">Durakları kaldır</button>
+            </div>
+            <p id="seciliRotaSonucu" class="small mt-2 mb-0" role="status"></p>
+        </div>
+        <div id="yakinYerlerListesi" class="row g-3"></div>
+    </section>
+
+    <p id="secimDurumu" class="text-muted mt-3" role="status">
+        Haritadan kalkış noktanı seç.
+    </p>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+        (() => {
+            const harita = L.map("rotaHaritasi").setView([39, 35], 6);
+
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(harita);
+
+            harita.attributionControl.addAttribution(
+                'Rota: <a href="https://openrouteservice.org/">openrouteservice</a> / HeiGIT'
+            );
+
+            const kalkisButonu = document.getElementById("kalkisSec");
+            const varisButonu = document.getElementById("varisSec");
+            const hesaplaButonu = document.getElementById("rotaHesapla");
+            const durum = document.getElementById("secimDurumu");
+            const ozet = document.getElementById("rotaOzeti");
+            const noktalar = { kalkis: null, varis: null };
+            const hesaplaAdresi = '@Url.Action("Hesapla", "Rota")';
+
+            const aramaAdresi = '@Url.Action("YerAra", "Rota")';
+            const seciliAdlar = { kalkis: null, varis: null };
+            const aramalar = {};
+            for (const tur of ["kalkis", "varis"]) {
+                const a = aramalar[tur] = {
+                    kutu: document.getElementById(tur + "Arama"),
+                    buton: document.getElementById(tur + "Ara"),
+                    durum: document.getElementById(tur + "AramaDurumu"),
+                    liste: document.getElementById(tur + "AramaSonuclari"),
+                    istek: null
+                };
+                a.buton.addEventListener("click", () => yerAra(tur));
+                a.kutu.addEventListener("keydown", e => {
+                    if (e.key === "Enter") { e.preventDefault(); yerAra(tur); }
+                    if (e.key === "Escape") aramayiKapat(tur);
+                });
+                a.kutu.addEventListener("input", () => {
+                    aramayiKapat(tur);
+                    a.durum.textContent = noktalar[tur]
+                        ? "Yeni yer için Ara'ya basıp sonuç seç. Seçilmiş harita noktası henüz değişmedi." : "Aramak için Ara'ya veya Enter'a bas.";
+                });
+            }
+
+            function aramayiKapat(tur) {
+                const a = aramalar[tur];
+                if (a.istek) a.istek.abort();
+                a.istek = null;
+                a.liste.replaceChildren();
+                a.liste.hidden = true;
+                a.buton.disabled = false;
+                a.buton.textContent = "Ara";
+                a.durum.textContent = "";
+            }
+
+            async function yerAra(tur) {
+                const a = aramalar[tur];
+                if (a.istek) return;
+                aramayiKapat(tur);
+                const q = a.kutu.value.trim();
+                if (q.length < 3 || q.length > 120) {
+                    a.durum.textContent = "En az 3 karakter yazınız.";
+                    return;
+                }
+                const istek = new AbortController();
+                a.istek = istek;
+                a.buton.disabled = true;
+                a.buton.textContent = "Aranıyor...";
+                a.durum.textContent = "Türkiye'deki eşleşmeler aranıyor...";
+                try {
+                    const cevap = await fetch(aramaAdresi + "?" + new URLSearchParams({ q }), {
+                        signal: istek.signal, headers: { Accept: "application/json" }, cache: "no-store"
+                    });
+                    if (!(cevap.headers.get("content-type") || "").includes("json"))
+                        throw new Error("Yer aramasından beklenen yanıt alınamadı (HTTP " + cevap.status + ").");
+                    const veri = await cevap.json();
+                    if (a.istek !== istek) return;
+                    if (!cevap.ok) throw new Error(veri.mesaj || "Yer araması yapılamadı.");
+                    if (!Array.isArray(veri.sonuclar)) throw new Error("Yer arama sonucu geçersiz.");
+                    const sonuclar = veri.sonuclar.filter(y => typeof y.ad === "string" &&
+                        Number.isFinite(y.enlem) && Math.abs(y.enlem) <= 90 &&
+                        Number.isFinite(y.boylam) && Math.abs(y.boylam) <= 180);
+                    a.durum.textContent = sonuclar.length ? "Konumu belirlemek için bir sonuç seç." :
+                        "Sonuç bulunamadı. İl adı ekleyerek tekrar ara veya haritadan seç.";
+                    a.liste.hidden = sonuclar.length === 0;
+                    for (const yer of sonuclar) {
+                        const buton = document.createElement("button");
+                        buton.type = "button";
+                        buton.className = "list-group-item list-group-item-action text-start";
+                        buton.textContent = yer.ad;
+                        buton.addEventListener("click", () => {
+                            noktaSec(tur, L.latLng(yer.enlem, yer.boylam), yer.ad);
+                            harita.setView([yer.enlem, yer.boylam], 12);
+                        });
+                        a.liste.append(buton);
+                    }
+                } catch (hata) {
+                    if (a.istek !== istek || hata.name === "AbortError") return;
+                    a.durum.textContent = hata instanceof TypeError ? "Bağlantı kurulamadı. Yeniden dene veya haritadan seç." : hata.message;
+                } finally {
+                    if (a.istek === istek) {
+                        a.istek = null;
+                        a.buton.disabled = false;
+                        a.buton.textContent = "Ara";
+                    }
+                }
+            }
+
+            const yerKatmani = L.layerGroup().addTo(harita);
+            const yerPaneli = document.getElementById("yakinYerlerPaneli");
+            const yerListesi = document.getElementById("yakinYerlerListesi");
+
+            function yerleriTemizle() {
+                secimButonlari.clear();
+                yerKatmani.clearLayers();
+                yerListesi.replaceChildren();
+                yerPaneli.hidden = true;
+            }
+
+            function yerleriGoster(yerler) {
+                yerleriTemizle();
+                yerPaneli.hidden = false;
+                document.getElementById("yerSayisi").textContent = yerler.length
+                    ? yerler.length + " yer bulundu. Mor işaretçilere tıklayabilirsin."
+                    : "Bu rota çevresinde koordinatı kayıtlı yer bulunamadı. Yeni yerlere konum ekledikçe burada görünecek.";
+                yerler.forEach((yer, index) => {
+                    yer.sira = index;
+                    const ad = yer.ad || "Gezilecek yer";
+                    const bilgi = (yer.sehir ? yer.sehir + " · " : "") +
+                        "Rotaya kuş uçuşu yaklaşık " + yer.yakinlikKm.toLocaleString("tr-TR") + " km";
+                    const ikon = L.divIcon({
+                        className: "",
+                        html: '<div style="width:28px;height:28px;border-radius:50%;background:#6f42c1;' +
+                            'color:white;border:2px solid white;text-align:center;line-height:24px;' +
+                            'font-weight:bold;box-shadow:0 2px 5px #555;">' + (index + 1) + '</div>',
+                        iconSize: [28, 28], iconAnchor: [14, 14]
+                    });
+                    const popup = document.createElement("div");
+                    const baslik = document.createElement("strong");
+                    baslik.textContent = ad;
+                    const aciklama = document.createElement("p");
+                    aciklama.textContent = bilgi;
+                    popup.append(baslik, aciklama);
+                    const detay = document.createElement("a");
+                    detay.textContent = "Yeri incele";
+                    // Yalnızca uygulamanın kendi detay bağlantısını kullan.
+                    if (yer.detayUrl) {
+                        const url = new URL(yer.detayUrl, location.origin);
+                        if (url.origin === location.origin) {
+                            detay.href = url.href;
+                            detay.target = "_blank";
+                            detay.rel = "noopener";
+                            popup.append(detay);
+                        }
+                    }
+                    const isaretci = L.marker([yer.enlem, yer.boylam], {
+                        icon: ikon, title: ad, bubblingMouseEvents: false
+                    }).addTo(yerKatmani).bindPopup(popup);
+                    const sutun = document.createElement("div");
+                    sutun.className = "col-md-6 col-lg-4";
+                    const kart = document.createElement("div");
+                    kart.className = "card h-100 p-3 shadow-sm";
+                    const isim = document.createElement("h5");
+                    isim.textContent = (index + 1) + ". " + ad;
+                    const metin = document.createElement("p");
+                    metin.className = "small text-muted";
+                    metin.textContent = bilgi;
+                    const buton = document.createElement("button");
+                    buton.type = "button";
+                    buton.className = "btn btn-outline-primary btn-sm";
+                    buton.textContent = "Haritada göster";
+                    buton.addEventListener("click", () => {
+                        harita.setView(isaretci.getLatLng(), 13);
+                        isaretci.openPopup();
+                        document.getElementById("rotaHaritasi").scrollIntoView({ behavior: "smooth", block: "center" });
+                    });
+                    const sapmaButonu = document.createElement("button");
+                    sapmaButonu.type = "button";
+                    sapmaButonu.className = "btn btn-warning btn-sm mt-2";
+                    sapmaButonu.dataset.durak = String(yer.id);
+                    sapmaButonu.textContent = "Uğrarsam ne kadar uzar?";
+                    const sonuc = document.createElement("p");
+                    sonuc.className = "small mt-2 mb-0";
+                    sonuc.setAttribute("role", "status");
+                    sonuc.setAttribute("data-durak-sonuc", "");
+                    sapmaButonu.addEventListener("click", () => duragiHesapla(yer, sonuc));
+                    const ekleButonu = document.createElement("button");
+                    ekleButonu.type = "button";
+                    ekleButonu.className = "btn btn-outline-success btn-sm mt-2";
+                    ekleButonu.textContent = "Rotama ekle";
+                    ekleButonu.setAttribute("aria-pressed", "false");
+                    ekleButonu.addEventListener("click", () => {
+                        if (seciliDuraklar.has(yer.id)) seciliDuraklar.delete(yer.id);
+                        else {
+                            if (seciliDuraklar.size >= 5) {
+                                mesajYaz("En fazla 5 durak seçebilirsin. Önce bir durağı kaldır.", true);
+                                return;
+                            }
+                            seciliDuraklar.set(yer.id, yer);
+                        }
+                        secimDegisti();
+                    });
+                    secimButonlari.set(yer.id, ekleButonu);
+                    kart.append(isim, metin, buton, sapmaButonu, sonuc, ekleButonu);
+                    if (detay.hasAttribute("href")) {
+                        const baglanti = detay.cloneNode(true);
+                        baglanti.className = "mt-2 small";
+                        kart.append(baglanti);
+                    }
+                    sutun.append(kart);
+                    yerListesi.append(sutun);
+                });
+            }
+
+            let secim = "kalkis";
+            let rotaKatmani = null;
+            let aktifIstek = null;
+            let surukleniyor = false;
+            let anaRota = null;
+            let durakIstegi = null;
+            let durakKatmani = null;
+            const durakOnbellegi = new Map();
+            const seciliDuraklar = new Map();
+            const secimButonlari = new Map();
+            const seciliPanel = document.getElementById("seciliDurakPaneli");
+            const seciliListe = document.getElementById("seciliDurakListesi");
+            const seciliHesapla = document.getElementById("seciliRotayiHesapla");
+            const seciliSonuc = document.getElementById("seciliRotaSonucu");
+
+            function siraliDuraklar() {
+                return [...seciliDuraklar.values()];
+            }
+
+            function durakSirasiniDegistir(id, fark) {
+                const liste = siraliDuraklar();
+                const kaynak = liste.findIndex(y => y.id === id);
+                const hedef = kaynak + fark;
+                if (kaynak < 0 || hedef < 0 || hedef >= liste.length) return;
+                [liste[kaynak], liste[hedef]] = [liste[hedef], liste[kaynak]];
+                seciliDuraklar.clear();
+                liste.forEach(y => seciliDuraklar.set(y.id, y));
+                secimDegisti();
+            }
+
+            function secimPaneliniGuncelle() {
+                seciliPanel.hidden = seciliDuraklar.size === 0;
+                seciliListe.replaceChildren();
+                for (const yer of siraliDuraklar()) {
+                    const li = document.createElement("li");
+                    li.className = "mb-2";
+                    const ad = document.createElement("span");
+                    ad.textContent = yer.ad || "Gezilecek yer";
+                    const yukari = document.createElement("button");
+                    yukari.type = "button";
+                    yukari.className = "btn btn-outline-secondary btn-sm ms-2";
+                    yukari.textContent = "Yukarı";
+                    yukari.disabled = siraliDuraklar().findIndex(y => y.id === yer.id) === 0;
+                    yukari.addEventListener("click", () => durakSirasiniDegistir(yer.id, -1));
+                    const asagi = document.createElement("button");
+                    asagi.type = "button";
+                    asagi.className = "btn btn-outline-secondary btn-sm ms-1";
+                    asagi.textContent = "Aşağı";
+                    asagi.disabled = siraliDuraklar().findIndex(y => y.id === yer.id) === seciliDuraklar.size - 1;
+                    asagi.addEventListener("click", () => durakSirasiniDegistir(yer.id, 1));
+                    const kaldir = document.createElement("button");
+                    kaldir.type = "button";
+                    kaldir.className = "btn btn-outline-danger btn-sm ms-2";
+                    kaldir.textContent = "Kaldır";
+                    kaldir.setAttribute("aria-label", (yer.ad || "Durak") + " rotadan kaldır");
+                    kaldir.addEventListener("click", () => {
+                        seciliDuraklar.delete(yer.id);
+                        secimDegisti();
+                    });
+                    li.append(ad, yukari, asagi, kaldir);
+                    seciliListe.append(li);
+                }
+                for (const [id, buton] of secimButonlari) {
+                    const secili = seciliDuraklar.has(id);
+                    buton.textContent = secili ? "Rotamdan çıkar" : "Rotama ekle";
+                    buton.className = secili ? "btn btn-success btn-sm mt-2" : "btn btn-outline-success btn-sm mt-2";
+                    buton.setAttribute("aria-pressed", String(secili));
+                }
+                durakButonlariniGuncelle();
+            }
+
+            function secimDegisti() {
+                if (durakIstegi) durakIstegi.abort();
+                durakIstegi = null;
+                onizlemeyiTemizle();
+                yerListesi.querySelectorAll("[data-durak-sonuc]").forEach(e => {
+                    if (e.textContent.includes("hesaplanıyor")) e.textContent = "Hesaplama iptal edildi.";
+                });
+                seciliSonuc.className = "small mt-2 mb-0 text-muted";
+                seciliSonuc.textContent = "Duraklar değişti. Toplamı görmek için seçili duraklarla hesapla.";
+                secimPaneliniGuncelle();
+            }
+
+            seciliHesapla.addEventListener("click", () => duraklariHesapla(siraliDuraklar(), seciliSonuc));
+            document.getElementById("duraklariKaldir").addEventListener("click", () => {
+                seciliDuraklar.clear();
+                secimDegisti();
+            });
+            const durakOzeti = document.getElementById("durakOzeti");
+
+            function onizlemeyiTemizle() {
+                if (durakKatmani) harita.removeLayer(durakKatmani);
+                durakKatmani = null;
+                durakOzeti.hidden = true;
+                if (rotaKatmani) rotaKatmani.setStyle({ opacity: 0.85 });
+            }
+
+            function durakButonlariniGuncelle() {
+                seciliHesapla.disabled = durakIstegi !== null || anaRota === null || seciliDuraklar.size === 0;
+                yerListesi.querySelectorAll("button[data-durak]").forEach(b => {
+                    b.disabled = durakIstegi !== null || anaRota === null;
+                });
+            }
+
+            function kmYaz(km) {
+                return km.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " km";
+            }
+
+            function farkYaz(fark, birim) {
+                const miktar = Math.abs(fark);
+                if (miktar < (birim === "dk" ? 1 : 0.1)) return birim === "dk" ? "1 dk'dan az fark" : "0,1 km'den az fark";
+                return miktar.toLocaleString("tr-TR", { maximumFractionDigits: birim === "dk" ? 0 : 1 }) +
+                    " " + birim + (fark >= 0 ? " daha fazla" : " daha az");
+            }
+
+            function durakSonucunuGoster(yerler, veri, sonuc) {
+                const karsilastirma = "Ana rotaya göre: " +
+                    farkYaz(veri.sureDakika - anaRota.sureDakika, "dk") + " sürüş · " +
+                    farkYaz(veri.mesafeKm - anaRota.mesafeKm, "km") + " yol";
+                onizlemeyiTemizle();
+                durakKatmani = L.geoJSON(veri.geometri, {
+                    style: { color: "#d65a00", weight: 5, dashArray: "10 8", opacity: 1 },
+                    interactive: false
+                }).addTo(harita);
+                rotaKatmani.setStyle({ opacity: 0.55 });
+                const sinirlar = rotaKatmani.getBounds();
+                sinirlar.extend(durakKatmani.getBounds());
+                yerler.forEach(yer => sinirlar.extend([yer.enlem, yer.boylam]));
+                harita.fitBounds(sinirlar, { padding: [35, 35], maxZoom: 15 });
+                document.getElementById("durakBasligi").textContent = yerler.map(yer => yer.ad || "Seçilen yer").join(" → ") + " üzerinden yolculuk";
+                document.getElementById("durakKarsilastirma").textContent = karsilastirma;
+                const dakika = Math.max(1, Math.round(veri.sureDakika));
+                document.getElementById("durakToplam").textContent = "Toplam: " + kmYaz(veri.mesafeKm) +
+                    " · " + Math.floor(dakika / 60) + " saat " + (dakika % 60) + " dakika sürüş";
+                durakOzeti.hidden = false;
+                sonuc.className = "small mt-2 mb-0 text-success";
+                sonuc.textContent = karsilastirma + ". Gezme süresi hariç.";
+                durakOzeti.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            function duragiHesapla(yer, sonuc) {
+                return duraklariHesapla([yer], sonuc);
+            }
+
+            async function duraklariHesapla(yerler, sonuc) {
+                if (yerler.length === 0 || yerler.length > 5) return;
+                const ids = yerler.map(yer => yer.id);
+                const anahtar = ids.join(",");
+                if (!anaRota || durakIstegi || aktifIstek || surukleniyor) return;
+                if (durakOnbellegi.has(anahtar)) {
+                    durakSonucunuGoster(yerler, durakOnbellegi.get(anahtar), sonuc);
+                    return;
+                }
+                onizlemeyiTemizle();
+                const istek = new AbortController();
+                durakIstegi = istek;
+                durakButonlariniGuncelle();
+                sonuc.className = "small mt-2 mb-0 text-muted";
+                sonuc.textContent = "Seçilen duraklardan geçen araç rotası hesaplanıyor...";
+                const parametreler = new URLSearchParams(anaRota.parametreler);
+                ids.forEach(id => parametreler.append("durakIds", String(id)));
+                try {
+                    const cevap = await fetch(hesaplaAdresi + "?" + parametreler, {
+                        signal: istek.signal, cache: "no-store", headers: { Accept: "application/json" }
+                    });
+                    if (!(cevap.headers.get("content-type") || "").includes("json"))
+                        throw new Error("Durak hesabından beklenen yanıt alınamadı (HTTP " + cevap.status + ").");
+                    const veri = await cevap.json();
+                    if (durakIstegi !== istek || !anaRota) return;
+                    if (!cevap.ok) throw new Error(veri.mesaj || "Durak rotası hesaplanamadı.");
+                    if (!Array.isArray(veri.durakIds) || veri.durakIds.join(",") !== anahtar || !Number.isFinite(veri.mesafeKm) || veri.mesafeKm < 0 ||
+                        !Number.isFinite(veri.sureDakika) || veri.sureDakika < 0 ||
+                        !veri.geometri || veri.geometri.type !== "LineString" ||
+                        !Array.isArray(veri.geometri.coordinates) || veri.geometri.coordinates.length < 2 ||
+                        !veri.geometri.coordinates.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])))
+                        throw new Error("Durak rotası eksik veya geçersiz.");
+                    durakOnbellegi.set(anahtar, veri);
+                    durakSonucunuGoster(yerler, veri, sonuc);
+                } catch (hata) {
+                    if (durakIstegi !== istek || hata.name === "AbortError") return;
+                    onizlemeyiTemizle();
+                    sonuc.className = "small mt-2 mb-0 text-danger";
+                    sonuc.textContent = hata instanceof TypeError ? "Bağlantı kurulamadı. Tekrar deneyebilirsin." : hata.message;
+                } finally {
+                    if (durakIstegi === istek) {
+                        durakIstegi = null;
+                        durakButonlariniGuncelle();
+                    }
+                }
+            }
+
+            document.getElementById("onizlemeyiKapat").addEventListener("click", () => {
+                onizlemeyiTemizle();
+                if (rotaKatmani) harita.fitBounds(rotaKatmani.getBounds(), { padding: [35, 35], maxZoom: 15 });
+            });
+
+            function mesajYaz(mesaj, hata = false) {
+                durum.textContent = mesaj;
+                durum.className = hata ? "text-danger mt-3" : "text-muted mt-3";
+            }
+
+            function butonuGuncelle() {
+                hesaplaButonu.disabled = !noktalar.kalkis || !noktalar.varis ||
+                    aktifIstek !== null || surukleniyor;
+                hesaplaButonu.textContent = aktifIstek
+                    ? "Rota hesaplanıyor..." : "Rotayı Hesapla";
+            }
+
+            function rotayiTemizle() {
+                if (durakIstegi) durakIstegi.abort();
+                durakIstegi = null;
+                anaRota = null;
+                durakOnbellegi.clear();
+                seciliDuraklar.clear();
+                seciliListe.replaceChildren();
+                seciliPanel.hidden = true;
+                const kaydetPaneli = document.getElementById("planKaydetPaneli");
+                if (kaydetPaneli) kaydetPaneli.hidden = true;
+                seciliSonuc.textContent = "";
+                onizlemeyiTemizle();
+                yerleriTemizle();
+                if (aktifIstek) {
+                    aktifIstek.abort();
+                    aktifIstek = null;
+                }
+                if (rotaKatmani) {
+                    harita.removeLayer(rotaKatmani);
+                    rotaKatmani = null;
+                }
+                ozet.hidden = true;
+                butonuGuncelle();
+            }
+
+            function secimModu(tur) {
+                secim = tur;
+                kalkisButonu.className = tur === "kalkis"
+                    ? "btn btn-primary" : "btn btn-outline-primary";
+                varisButonu.className = tur === "varis"
+                    ? "btn btn-primary" : "btn btn-outline-primary";
+                kalkisButonu.setAttribute("aria-pressed", String(tur === "kalkis"));
+                varisButonu.setAttribute("aria-pressed", String(tur === "varis"));
+                mesajYaz(tur === "kalkis"
+                    ? "Haritadan kalkış noktanı seç."
+                    : "Haritadan varış noktanı seç.");
+            }
+
+            function bilgiyiGuncelle(tur) {
+                const konum = noktalar[tur].getLatLng();
+                document.getElementById(tur + "Bilgisi").textContent =
+                    (seciliAdlar[tur] ? seciliAdlar[tur] + " — " : "") +
+                    konum.lat.toFixed(6) + ", " + konum.lng.toFixed(6);
+            }
+
+            function hazirlikDurumu() {
+                butonuGuncelle();
+                if (noktalar.kalkis && noktalar.varis) {
+                    mesajYaz("İki nokta seçildi. Rotayı Hesapla butonuna basabilirsin.");
+                }
+            }
+
+            function ikonOlustur(tur) {
+                const renk = tur === "kalkis" ? "#dc3545" : "#198754";
+                return L.divIcon({
+                    className: "",
+                    html: '<div style="width:26px;height:26px;box-sizing:border-box;' +
+                        'background:' + renk + ';border:3px solid white;border-radius:50%;' +
+                        'box-shadow:0 2px 6px rgba(0,0,0,.4);"></div>',
+                    iconSize: [26, 26],
+                    iconAnchor: [13, 13],
+                    tooltipAnchor: [0, -16]
+                });
+            }
+
+            function noktaSec(tur, konum, ad = null) {
+                if (surukleniyor) return;
+                aramayiKapat(tur);
+                aramalar[tur].kutu.value = ad || "";
+                aramalar[tur].durum.textContent = ad ? "Seçildi: " + ad : "Haritadan konum seçildi.";
+                seciliAdlar[tur] = ad;
+                rotayiTemizle();
+                if (noktalar[tur]) {
+                    noktalar[tur].setLatLng(konum);
+                } else {
+                    noktalar[tur] = L.marker(konum, {
+                        draggable: true,
+                        icon: ikonOlustur(tur),
+                        title: tur === "kalkis" ? "Kalkış" : "Varış"
+                    }).addTo(harita);
+
+                    noktalar[tur].bindTooltip(
+                        tur === "kalkis" ? "Kalkış" : "Varış",
+                        { permanent: true, direction: "top" }
+                    );
+                    noktalar[tur].on("dragstart", function () {
+                        surukleniyor = true;
+                        aramayiKapat(tur);
+                        seciliAdlar[tur] = null;
+                        aramalar[tur].kutu.value = "";
+                        aramalar[tur].durum.textContent = "Konum haritada elle değiştirildi.";
+                        rotayiTemizle();
+                        mesajYaz("Konumu değiştirdikten sonra rotayı yeniden hesapla.");
+                    });
+                    noktalar[tur].on("dragend", function () {
+                        surukleniyor = false;
+                        bilgiyiGuncelle(tur);
+                        hazirlikDurumu();
+                    });
+                }
+
+                bilgiyiGuncelle(tur);
+                if (tur === "kalkis" && !noktalar.varis) secimModu("varis");
+                hazirlikDurumu();
+            }
+
+            harita.on("click", olay => noktaSec(secim, olay.latlng));
+
+            hesaplaButonu.addEventListener("click", async function () {
+                if (!noktalar.kalkis || !noktalar.varis || aktifIstek || surukleniyor) return;
+
+                rotayiTemizle();
+                const kalkis = noktalar.kalkis.getLatLng();
+                const varis = noktalar.varis.getLatLng();
+                if (kalkis.distanceTo(varis) < 1) {
+                    mesajYaz("Kalkış ve varış için farklı noktalar seçiniz.", true);
+                    return;
+                }
+
+                const istek = new AbortController();
+                aktifIstek = istek;
+                butonuGuncelle();
+                mesajYaz("Araç rotası hesaplanıyor...");
+
+                const parametreler = new URLSearchParams({
+                    kalkisEnlem: String(kalkis.lat),
+                    kalkisBoylam: String(kalkis.lng),
+                    varisEnlem: String(varis.lat),
+                    varisBoylam: String(varis.lng)
+                });
+
+                try {
+                    const cevap = await fetch(hesaplaAdresi + "?" + parametreler, {
+                        signal: istek.signal,
+                        cache: "no-store",
+                        headers: { Accept: "application/json" }
+                    });
+                    const icerikTuru = cevap.headers.get("content-type") || "";
+                    if (!icerikTuru.includes("json")) {
+                        throw new Error("Uygulamadan beklenen yanıt alınamadı (HTTP " +
+                            cevap.status + ").");
+                    }
+
+                    const veri = await cevap.json();
+                    if (aktifIstek !== istek) return;
+                    if (!cevap.ok) {
+                        throw new Error(veri.mesaj || "Rota hesaplanamadı.");
+                    }
+
+                    if (!veri.geometri || veri.geometri.type !== "LineString" ||
+                        !Array.isArray(veri.geometri.coordinates) ||
+                        veri.geometri.coordinates.length < 2 ||
+                        !veri.geometri.coordinates.every(p =>
+                            Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])) ||
+                        !Number.isFinite(veri.mesafeKm) || veri.mesafeKm < 0 ||
+                        !Number.isFinite(veri.sureDakika) || veri.sureDakika < 0) {
+                        throw new Error("Rota verisi eksik veya geçersiz.");
+                    }
+
+                    // GeoJSON boylam/enlem sırasını Leaflet kendisi dönüştürür.
+                    rotaKatmani = L.geoJSON(veri.geometri, {
+                        style: { color: "#0d6efd", weight: 5, opacity: 0.85 },
+                        interactive: false
+                    }).addTo(harita);
+
+                    const sinirlar = rotaKatmani.getBounds();
+                    sinirlar.extend(kalkis);
+                    sinirlar.extend(varis);
+                    harita.fitBounds(sinirlar, { padding: [35, 35], maxZoom: 15 });
+
+                    document.getElementById("mesafeBilgisi").textContent =
+                        veri.mesafeKm.toLocaleString("tr-TR", {
+                            maximumFractionDigits: 1
+                        }) + " km";
+
+                    const dakika = Math.max(1, Math.round(veri.sureDakika));
+                    const saat = Math.floor(dakika / 60);
+                    const kalan = dakika % 60;
+                    document.getElementById("sureBilgisi").textContent = saat > 0
+                        ? saat + " saat" + (kalan > 0 ? " " + kalan + " dakika" : "")
+                        : dakika + " dakika";
+
+                    anaRota = {
+                        mesafeKm: veri.mesafeKm,
+                        sureDakika: veri.sureDakika,
+                        parametreler: parametreler.toString()
+                    };
+                    yerleriGoster(Array.isArray(veri.yakinYerler) ? veri.yakinYerler : []);
+                    const kaydetPaneli = document.getElementById("planKaydetPaneli");
+                    if (kaydetPaneli) kaydetPaneli.hidden = false;
+                    durakButonlariniGuncelle();
+                    ozet.hidden = false;
+                    mesajYaz("Rota hazır. Konumları değiştirirsen yeniden hesaplayabilirsin.");
+                } catch (hata) {
+                    if (aktifIstek !== istek || hata.name === "AbortError") return;
+                    if (rotaKatmani) {
+                        harita.removeLayer(rotaKatmani);
+                        rotaKatmani = null;
+                    }
+                    ozet.hidden = true;
+                    yerleriTemizle();
+                    mesajYaz(hata instanceof TypeError
+                        ? "Bağlantı kurulamadı. Uygulamanın çalıştığını kontrol edip tekrar deneyiniz."
+                        : hata.message, true);
+                } finally {
+                    if (aktifIstek === istek) {
+                        aktifIstek = null;
+                        butonuGuncelle();
+                    }
+                }
+            });
+
+            const planFormu = document.getElementById("planKaydetForm");
+            if (planFormu) {
+                planFormu.addEventListener("submit", async olay => {
+                    olay.preventDefault();
+                    if (!noktalar.kalkis || !noktalar.varis || !anaRota) return;
+                    const durumAlani = document.getElementById("planKaydetDurumu");
+                    const kaydetButonu = document.getElementById("planKaydetButonu");
+                    const kalkis = noktalar.kalkis.getLatLng();
+                    const varis = noktalar.varis.getLatLng();
+                    const alanlar = new URLSearchParams(new FormData(planFormu));
+                    alanlar.set("KalkisAdi", seciliAdlar.kalkis || "Kalkış noktası");
+                    alanlar.set("KalkisEnlem", String(kalkis.lat));
+                    alanlar.set("KalkisBoylam", String(kalkis.lng));
+                    alanlar.set("VarisAdi", seciliAdlar.varis || "Varış noktası");
+                    alanlar.set("VarisEnlem", String(varis.lat));
+                    alanlar.set("VarisBoylam", String(varis.lng));
+                    siraliDuraklar().forEach(y => alanlar.append("DurakIds", String(y.id)));
+                    kaydetButonu.disabled = true;
+                    durumAlani.className = "small text-muted";
+                    durumAlani.textContent = "Plan kaydediliyor...";
+                    try {
+                        const cevap = await fetch('@Url.Action("Kaydet", "Rota")', {
+                            method: "POST", body: alanlar,
+                            headers: { Accept: "application/json" }, cache: "no-store"
+                        });
+                        const yanitMetni = await cevap.text();
+                        let veri;
+                        try { veri = JSON.parse(yanitMetni); }
+                        catch { throw new Error("Sunucu beklenmeyen yanıt döndürdü (HTTP " + cevap.status + ")."); }
+                        if (!cevap.ok) throw new Error(veri.mesaj || "Plan kaydedilemedi.");
+                        durumAlani.className = "small text-success";
+                        durumAlani.textContent = veri.mesaj || "Plan kaydedildi.";
+                        planFormu.reset();
+                    } catch (hata) {
+                        durumAlani.className = "small text-danger";
+                        durumAlani.textContent = hata.message || "Plan kaydedilemedi.";
+                    } finally {
+                        kaydetButonu.disabled = false;
+                    }
+                });
+            }
+
+            kalkisButonu.addEventListener("click", () => secimModu("kalkis"));
+            varisButonu.addEventListener("click", () => secimModu("varis"));
+
+            document.getElementById("temizle").addEventListener("click", () => {
+                rotayiTemizle();
+                surukleniyor = false;
+                for (const tur of ["kalkis", "varis"]) {
+                    aramayiKapat(tur);
+                    aramalar[tur].kutu.value = "";
+                    seciliAdlar[tur] = null;
+                    if (noktalar[tur]) {
+                        harita.removeLayer(noktalar[tur]);
+                        noktalar[tur] = null;
+                    }
+                    document.getElementById(tur + "Bilgisi").textContent = "Seçilmedi";
+                }
+                secimModu("kalkis");
+                butonuGuncelle();
+            });
+
+            secimModu("kalkis");
+            butonuGuncelle();
+        })();
+</script>

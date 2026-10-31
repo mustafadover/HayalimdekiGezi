@@ -5,6 +5,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Globalization;
+using HayalimdekiGezi.Models;
+using HayalimdekiGezi.ViewModels;
 
 namespace HayalimdekiGezi.Controllers
 {
@@ -153,8 +158,7 @@ namespace HayalimdekiGezi.Controllers
                 var geometri = rota.GetProperty("geometry");
                 // Durak önizlemesinde yalnızca yeni güzergâh ve özeti gerekir.
                 if (seciliIds.Length > 0)
-                    return Json(new
-                    {
+                    return Json(new {
                         durakId,
                         durakIds = seciliIds,
                         mesafeKm = ozet.GetProperty("distance").GetDouble() / 1000,
@@ -169,10 +173,7 @@ namespace HayalimdekiGezi.Controllers
                 var yerler = await _db.Ilceler.AsNoTracking()
                     .Where(i => i.Enlem != null && i.Boylam != null)
                     .Select(i => new {
-                        i.Id,
-                        i.IlceAdi,
-                        i.Enlem,
-                        i.Boylam,
+                        i.Id, i.IlceAdi, i.Enlem, i.Boylam,
                         SehirAdi = i.Sehir != null ? i.Sehir.Adi : ""
                     }).ToListAsync(cancellationToken);
 
@@ -229,6 +230,186 @@ namespace HayalimdekiGezi.Controllers
             }
         }
 
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> Planlarim(CancellationToken cancellationToken)
+        {
+            var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(kullaniciId)) return Challenge();
+
+            var planlar = await _db.RotaPlanlari.AsNoTracking()
+                .Where(p => p.KullaniciId == kullaniciId)
+                .OrderByDescending(p => p.GuncellenmeTarihi)
+                .ToListAsync(cancellationToken);
+
+            var tumDurakIds = planlar
+                .SelectMany(p => JsonSerializer.Deserialize<int[]>(p.DurakIdleriJson) ?? Array.Empty<int>())
+                .Distinct().ToArray();
+            var durakAdlari = await _db.Ilceler.AsNoTracking()
+                .Where(i => tumDurakIds.Contains(i.Id))
+                .ToDictionaryAsync(i => i.Id, i => i.IlceAdi ?? "Gezilecek yer", cancellationToken);
+
+            var satirlar = planlar.Select(p => new RotaPlanSatiriVm
+            {
+                Id = p.Id,
+                Baslik = p.Baslik,
+                KalkisAdi = p.KalkisAdi,
+                VarisAdi = p.VarisAdi,
+                DurakAdlari = (JsonSerializer.Deserialize<int[]>(p.DurakIdleriJson) ?? Array.Empty<int>())
+                    .Select(id => durakAdlari.TryGetValue(id, out var ad) ? ad : "Kayıtlı yer bulunamadı")
+                    .ToList(),
+                PaylasimaAcik = p.PaylasimaAcik,
+                PaylasimUrl = p.PaylasimaAcik && !string.IsNullOrWhiteSpace(p.PaylasimKodu)
+                    ? Url.Action(nameof(Paylasim), "Rota", new { kod = p.PaylasimKodu }, Request.Scheme)
+                    : null,
+                DetayUrl = Url.Action(nameof(PlanDetay), "Rota", new { id = p.Id }) ?? "#",
+                GuncellenmeTarihi = p.GuncellenmeTarihi
+            }).ToList();
+
+            return View(satirlar);
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Kaydet([FromForm] RotaPlanKaydetVm model, CancellationToken cancellationToken)
+        {
+            var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(kullaniciId)) return Unauthorized(new { mesaj = "Oturum açmanız gerekiyor." });
+            if (!ModelState.IsValid ||
+                !double.TryParse(model.KalkisEnlem, NumberStyles.Float, CultureInfo.InvariantCulture, out var kalkisEnlem) ||
+                !double.TryParse(model.KalkisBoylam, NumberStyles.Float, CultureInfo.InvariantCulture, out var kalkisBoylam) ||
+                !double.TryParse(model.VarisEnlem, NumberStyles.Float, CultureInfo.InvariantCulture, out var varisEnlem) ||
+                !double.TryParse(model.VarisBoylam, NumberStyles.Float, CultureInfo.InvariantCulture, out var varisBoylam) ||
+                !KonumGecerli(kalkisEnlem, kalkisBoylam) || !KonumGecerli(varisEnlem, varisBoylam))
+                return BadRequest(new { mesaj = "Plan bilgileri veya konumlar geçersiz." });
+
+            var ids = model.DurakIds ?? Array.Empty<int>();
+            if (ids.Length > 5 || ids.Any(id => id <= 0) || ids.Distinct().Count() != ids.Length)
+                return BadRequest(new { mesaj = "En fazla 5 farklı durak kaydedilebilir." });
+
+            if (ids.Length > 0)
+            {
+                var bulunanlar = await _db.Ilceler.AsNoTracking().Where(i => ids.Contains(i.Id))
+                    .Select(i => new { i.Id, i.Enlem, i.Boylam }).ToDictionaryAsync(i => i.Id, cancellationToken);
+                if (bulunanlar.Count != ids.Length || ids.Any(id =>
+                    !bulunanlar.TryGetValue(id, out var yer) || !KonumGecerli(yer.Enlem, yer.Boylam)))
+                    return BadRequest(new { mesaj = "Duraklardan birinin geçerli kayıtlı koordinatı yok." });
+            }
+
+            var baslik = model.Baslik.Trim();
+            if (string.IsNullOrWhiteSpace(baslik)) return BadRequest(new { mesaj = "Plan adı boş olamaz." });
+            var simdi = DateTime.UtcNow;
+            var plan = new RotaPlani
+            {
+                KullaniciId = kullaniciId,
+                Baslik = baslik,
+                KalkisAdi = model.KalkisAdi.Trim(),
+                KalkisEnlem = kalkisEnlem,
+                KalkisBoylam = kalkisBoylam,
+                VarisAdi = model.VarisAdi.Trim(),
+                VarisEnlem = varisEnlem,
+                VarisBoylam = varisBoylam,
+                DurakIdleriJson = JsonSerializer.Serialize(ids),
+                PaylasimaAcik = false,
+                OlusturulmaTarihi = simdi,
+                GuncellenmeTarihi = simdi
+            };
+            _db.RotaPlanlari.Add(plan);
+            await _db.SaveChangesAsync(cancellationToken);
+            return Json(new { mesaj = "Planın hesabına özel olarak kaydedildi.", url = Url.Action(nameof(Planlarim), "Rota") });
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Paylas(int id, bool paylas, CancellationToken cancellationToken)
+        {
+            var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var plan = await _db.RotaPlanlari.FirstOrDefaultAsync(
+                p => p.Id == id && p.KullaniciId == kullaniciId, cancellationToken);
+            if (plan == null) return NotFound();
+
+            plan.PaylasimaAcik = paylas;
+            plan.PaylasimKodu = paylas
+                ? (plan.PaylasimKodu ?? Convert.ToHexString(RandomNumberGenerator.GetBytes(24)).ToLowerInvariant())
+                : null;
+            plan.GuncellenmeTarihi = DateTime.UtcNow;
+            await _db.SaveChangesAsync(cancellationToken);
+            return RedirectToAction(nameof(Planlarim));
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Sil(int id, CancellationToken cancellationToken)
+        {
+            var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var plan = await _db.RotaPlanlari.FirstOrDefaultAsync(
+                p => p.Id == id && p.KullaniciId == kullaniciId, cancellationToken);
+            if (plan == null) return NotFound();
+            _db.RotaPlanlari.Remove(plan);
+            await _db.SaveChangesAsync(cancellationToken);
+            return RedirectToAction(nameof(Planlarim));
+        }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> PlanDetay(int id, CancellationToken cancellationToken)
+        {
+            var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var plan = await _db.RotaPlanlari.AsNoTracking().FirstOrDefaultAsync(
+                p => p.Id == id && p.KullaniciId == kullaniciId, cancellationToken);
+            if (plan == null) return NotFound();
+            var ids = JsonSerializer.Deserialize<int[]>(plan.DurakIdleriJson) ?? Array.Empty<int>();
+            var adlar = await _db.Ilceler.AsNoTracking().Where(i => ids.Contains(i.Id))
+                .ToDictionaryAsync(i => i.Id, i => i.IlceAdi ?? "Gezilecek yer", cancellationToken);
+            return View("Paylasim", new PaylasilanRotaVm
+            {
+                Baslik = plan.Baslik,
+                KalkisAdi = plan.KalkisAdi,
+                VarisAdi = plan.VarisAdi,
+                DurakAdlari = ids.Select(id => adlar.TryGetValue(id, out var ad) ? ad : "Kayıtlı yer bulunamadı").ToList(),
+                DurakIds = ids,
+                Paylasilan = false,
+                KalkisEnlem = plan.KalkisEnlem,
+                KalkisBoylam = plan.KalkisBoylam,
+                VarisEnlem = plan.VarisEnlem,
+                VarisBoylam = plan.VarisBoylam
+            });
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> Paylasim(string kod, CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(kod) || kod.Length != 48) return NotFound();
+            var plan = await _db.RotaPlanlari.AsNoTracking().FirstOrDefaultAsync(
+                p => p.PaylasimaAcik && p.PaylasimKodu == kod, cancellationToken);
+            if (plan == null) return NotFound();
+            Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+
+            var ids = JsonSerializer.Deserialize<int[]>(plan.DurakIdleriJson) ?? Array.Empty<int>();
+            var adlar = await _db.Ilceler.AsNoTracking().Where(i => ids.Contains(i.Id))
+                .ToDictionaryAsync(i => i.Id, i => i.IlceAdi ?? "Gezilecek yer", cancellationToken);
+            var model = new PaylasilanRotaVm
+            {
+                Baslik = plan.Baslik,
+                KalkisAdi = plan.KalkisAdi,
+                VarisAdi = plan.VarisAdi,
+                DurakAdlari = ids.Select(id => adlar.TryGetValue(id, out var ad) ? ad : "Kayıtlı yer bulunamadı").ToList(),
+                DurakIds = ids,
+                Paylasilan = true,
+                KalkisEnlem = plan.KalkisEnlem,
+                KalkisBoylam = plan.KalkisBoylam,
+                VarisEnlem = plan.VarisEnlem,
+                VarisBoylam = plan.VarisBoylam
+            };
+            return View(model);
+        }
+
         private static readonly MemoryCache AramaOnbellegi = new(new MemoryCacheOptions { SizeLimit = 256 });
         private sealed record YerAramaSonucu(string Ad, double Enlem, double Boylam);
 
@@ -261,15 +442,12 @@ namespace HayalimdekiGezi.Controllers
                 if (!cevap.IsSuccessStatusCode)
                 {
                     int kod = (int)cevap.StatusCode;
-                    return StatusCode(kod == 429 ? 429 : 502, new
-                    {
-                        mesaj = kod switch
-                        {
+                    return StatusCode(kod == 429 ? 429 : 502, new {
+                        mesaj = kod switch {
                             401 or 403 => "API anahtarının yer arama (Geocoding) erişimi doğrulanamadı. Haritadan konum seçebilirsin.",
                             429 => "Yer arama sınırına ulaşıldı. Biraz bekleyip tekrar deneyiniz.",
                             _ => "Yer arama servisine ulaşılamadı. Haritadan konum seçebilir veya tekrar deneyebilirsin."
-                        },
-                        servisDurumKodu = kod
+                        }, servisDurumKodu = kod
                     });
                 }
                 using var akis = await cevap.Content.ReadAsStreamAsync(cancellationToken);
@@ -291,10 +469,8 @@ namespace HayalimdekiGezi.Controllers
                     if (!string.IsNullOrWhiteSpace(ad)) sonuclar.Add(new YerAramaSonucu(ad, enlem, boylam));
                 }
                 var sonuc = sonuclar.Distinct().Take(6).ToArray();
-                AramaOnbellegi.Set(sorgu, sonuc, new MemoryCacheEntryOptions
-                {
-                    Size = 1,
-                    AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
+                AramaOnbellegi.Set(sorgu, sonuc, new MemoryCacheEntryOptions {
+                    Size = 1, AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
                 });
                 return Json(new { sonuclar = sonuc });
             }

@@ -66,6 +66,68 @@ namespace HayalimdekiGezi.Migrations
                     b.ToTable("Ilceler");
                 });
 
+            modelBuilder.Entity("HayalimdekiGezi.Models.RotaPlani", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("DurakIdleriJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("GuncellenmeTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("KalkisAdi")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<double>("KalkisBoylam")
+                        .HasColumnType("float");
+
+                    b.Property<double>("KalkisEnlem")
+                        .HasColumnType("float");
+
+                    b.Property<string>("KullaniciId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("OlusturulmaTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PaylasimKodu")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<bool>("PaylasimaAcik")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("VarisAdi")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<double>("VarisBoylam")
+                        .HasColumnType("float");
+
+                    b.Property<double>("VarisEnlem")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RotaPlanlari");
+                });
+
             modelBuilder.Entity("HayalimdekiGezi.Models.Sehir", b =>
                 {
                     b.Property<int>("Id")

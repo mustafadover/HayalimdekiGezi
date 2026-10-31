@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" class="h-100">
 <head>
     <meta charset="utf-8" />
@@ -69,7 +69,7 @@
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Anasayfa</a></li>
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Sehir" asp-action="Index"><i class="bi bi-building me-1"></i> Şehirler</a></li>
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Ilce" asp-action="Index"><i class="bi bi-geo-alt me-1"></i> Bölgeler</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Ulasim" asp-action="Index"><i class="bi bi-car-front me-1"></i> Ulaşım</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Ulasim" asp-action="Index" asp-fragment="rotaPlanlayici"><i class="bi bi-car-front me-1"></i> Ulaşım ve Rota</a></li>
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Yemek" asp-action="Index"><i class="bi bi-egg-fried"></i> Lezzetler</a></li>
                         <li class="nav-item">
                             <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
@@ -129,7 +129,7 @@
                 </div>
                 <div class="d-flex gap-4">
                     <a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">Anasayfa</a>
-                    <a asp-controller="Ulasim" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">Ulaşım Rehberi</a>
+                    <a asp-controller="Ulasim" asp-action="Index" asp-fragment="rotaPlanlayici" class="text-secondary text-decoration-none hover-text-primary">Ulaşım ve Rota</a>
                 </div>
             </div>
         </div>

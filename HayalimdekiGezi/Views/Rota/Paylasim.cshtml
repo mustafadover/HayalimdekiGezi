@@ -1,0 +1,66 @@
+@using System.Text.Json
+@model HayalimdekiGezi.ViewModels.PaylasilanRotaVm
+@{
+    ViewData["Title"] = "Paylaşılan rota";
+}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<div class="container py-5" style="max-width:900px">
+    <span class="badge text-bg-primary rounded-pill mb-2">@(Model.Paylasilan ? "Paylaşılan gezi planı" : "Kayıtlı gezi planın")</span>
+    <h1 class="h2">@Model.Baslik</h1>
+    <p class="lead"><strong>@Model.KalkisAdi</strong> <span class="text-primary">→</span> <strong>@Model.VarisAdi</strong></p>
+    <div class="card shadow-sm border-0 mt-4 mb-3">
+        <div class="card-body">
+            <h2 class="h5">Ziyaret sırası</h2>
+            <ol class="mb-0">
+                <li>@Model.KalkisAdi</li>
+                @foreach (var durak in Model.DurakAdlari)
+                {
+                    <li>@durak</li>
+                }
+                <li>@Model.VarisAdi</li>
+            </ol>
+        </div>
+    </div>
+    <div id="paylasimHaritasi" class="rounded-4 border" style="height:460px"></div>
+    <p id="rotaDurumu" class="small text-muted mt-2" role="status">Yol rotası hesaplanıyor...</p>
+    <p class="small text-muted mt-3">Sürüş süresi tahminidir; trafik ve molalar dahil değildir. Kayıtlı ara durakların koordinatları güncel veritabanından alınır.</p>
+    @if (Model.Paylasilan)
+    {
+        <a class="btn btn-outline-primary mt-2" asp-controller="Rota" asp-action="Index">Kendi rotanı planla</a>
+    }
+    else
+    {
+        <a class="btn btn-outline-secondary mt-2" asp-controller="Rota" asp-action="Planlarim">Planlarıma dön</a>
+    }
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+    const map = L.map("paylasimHaritasi").setView([39, 35], 6);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    const start = { lat: @Model.KalkisEnlem.ToString(System.Globalization.CultureInfo.InvariantCulture), lng: @Model.KalkisBoylam.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+    const end = { lat: @Model.VarisEnlem.ToString(System.Globalization.CultureInfo.InvariantCulture), lng: @Model.VarisBoylam.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+    const stopIds = @Html.Raw(JsonSerializer.Serialize(Model.DurakIds));
+    const status = document.getElementById("rotaDurumu");
+    const query = new URLSearchParams({
+        kalkisEnlem: String(start.lat), kalkisBoylam: String(start.lng),
+        varisEnlem: String(end.lat), varisBoylam: String(end.lng)
+    });
+    stopIds.forEach(id => query.append("durakIds", String(id)));
+    fetch('@Url.Action("Hesapla", "Rota")' + "?" + query, { cache: "no-store", headers: { Accept: "application/json" } })
+        .then(async response => {
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.mesaj || "Rota şu anda gösterilemiyor.");
+            const route = L.geoJSON(data.geometri, { style: { color: "#0d6efd", weight: 5 } }).addTo(map);
+            const bounds = route.getBounds();
+            bounds.extend([start.lat, start.lng]); bounds.extend([end.lat, end.lng]);
+            map.fitBounds(bounds, { padding: [30, 30] });
+            L.marker([start.lat, start.lng]).addTo(map).bindPopup("Kalkış: @Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.KalkisAdi))");
+            L.marker([end.lat, end.lng]).addTo(map).bindPopup("Varış: @Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.VarisAdi))");
+            status.textContent = "Mesafe: " + data.mesafeKm.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " km · Tahmini sürüş: " + Math.round(data.sureDakika) + " dakika";
+        })
+        .catch(error => { status.className = "small text-danger mt-2"; status.textContent = error.message; });
+})();
+</script>

@@ -21,12 +21,11 @@ else
         <div class="col-md-6">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div class="card-header bg-primary text-white p-3 px-4 d-flex align-items-center justify-content-between">
-                    <h5 class="mb-0 fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Bölge Detayları</h5>
-                    <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold">Kod: @Model.IlceKodu</span>
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Bölge Detayları</h5>                    
                 </div>
                 <div class="card-body p-4 bg-white">
                     <div class="mb-3 pb-3 border-bottom d-flex justify-content-between align-items-center">
-                        <span class="text-secondary fw-semibold">Şehir Kimliği (ID):</span>
+                        <span class="text-secondary fw-semibold">Şehir :</span>
                         <span class="fs-5 fw-bold text-dark">@Model.Sehir?.Adi</span>
                     </div>
                     <div class="mb-3 pb-3 border-bottom d-flex justify-content-between align-items-center">
@@ -41,9 +40,13 @@ else
                     </div>
 
                     <div class="d-flex gap-2 pt-2 justify-content-end border-top">
-                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-warning rounded-pill px-4 text-white">
-                            <i class="bi bi-pencil-square me-1"></i> Düzenle
-                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-warning rounded-pill px-4 text-white">
+                                <i class="bi bi-pencil-square me-1"></i> Düzenle
+                            </a>
+                        }
+                        
                         <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-4">
                             <i class="bi bi-arrow-left-short me-1"></i> Listeye Dön
                         </a>

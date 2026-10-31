@@ -1,0 +1,431 @@
+Id      Yer Adı               | Şehir | 	Enlem    	Boylam     |Kontrol
+
+5	Adana Merkez Park			Adana		36.993133	35.331573 
+4	Anavarza Antik Kenti			Adana		37.247999 	35.898308
+6	Kapıkaya Kanyonu			Adana		37.243077	34.977670
+2	Sabancı Merkez Camii			Adana		36.991677	35.334194
+1	Tarihi Taş Köprü			Adana		36.984132	35.332446
+3	Varda (Alman) Köprüsü			Adana		37.242973	34.976789
+11	Arsemia Ören Yeri			Adıyaman	37.942914	38.656964
+8	Cendere Köprüsü				Adıyaman	37.933100	38.608511
+10	Karakuş Tümülüsü			Adıyaman	37.869321	38.587905
+7	Nemrut Dağı Tümülüsü			Adıyaman	37.981696	38.741082
+9	Perre Antik Kenti			Adıyaman	37.792362	38.304023
+12	Afyonkarahisar Kalesi			Afyonkarahisar	38.755180	30.530151
+16	Afyonkarahisar Mevlevihanesi		Afyonkarahisar	38.753782	30.533528
+14	Başkomutan Tarihi Milli Parkı		Afyonkarahisar	38.655934	30.468611
+13	Frig Vadisi Ayazini Köyü		Afyonkarahisar	39.097318	30.477418
+15	Sandıklı Kaplıcaları			Afyonkarahisar	38.434216	30.183555
+19	Ağrı Dağı Milli Parkı			Ağrı		39.731002	44.243896
+21	Diyadin Kaplıcaları			Ağrı		39.526424	43.671323
+17	İshak Paşa Sarayı			Ağrı		39.520277	44.129738
+20	Meteor Çukuru				Ağrı		39.742113	44.255550
+18	Nuh'un Gemisi İzi			Ağrı		39.443123	44.233332
+364	Eğri Minare (Kızıl Minare)		Aksaray		38.376572	34.028947
+367	Hasandağı Volkanik Zirvesi		Aksaray		38.129180	34.166860
+362	Ihlara Vadisi				Aksaray		38.253898	34.301945
+363	Selime Katedrali			Aksaray		38.300616	34.260370
+366	Somuncu Baba Türbesi ve Külliyesi	Aksaray		38.574341	37.490357
+365	Sultanhanı Kervansarayı			Aksaray		38.248173	33.547140
+24	Amasya Kalesi (Harşena)	Amasya	NULL	NULL
+26	Boraboy Gölü Tabiat Parkı	Amasya	NULL	NULL
+25	Ferhat ile Şirin Aşıklar Müzesi	Amasya	NULL	NULL
+22	Kral Kaya Mezarları	Amasya	NULL	NULL
+23	Yalıboyu Evleri	Amasya	NULL	NULL
+29	Anadolu Medeniyetleri Müzesi	Ankara	NULL	NULL
+27	Anıtkabir	Ankara	NULL	NULL
+28	Ankara Kalesi	Ankara	NULL	NULL
+32	Eymir Gölü	Ankara	NULL	NULL
+30	Hamamönü Tarihi Semti	Ankara	NULL	NULL
+31	Mogan Gölü (Gölbaşı)	Ankara	NULL	NULL
+1433	Adrasan	Antalya	NULL	NULL
+35	Aspendos Antik Tiyatrosu	Antalya	NULL	NULL
+34	Düden Şelalesi	Antalya	NULL	NULL
+38	Konyaaltı Plajı	Antalya	NULL	NULL
+37	Köprülü Kanyon Milli Parkı	Antalya	NULL	NULL
+36	Olimpos Antik Kenti ve Çıralı	Antalya	NULL	NULL
+398	Ardahan Kalesi	Ardahan	NULL	NULL
+402	Atatürk Silüeti (Damal)	Ardahan	NULL	NULL
+401	Bülbülan Yaylası	Ardahan	NULL	NULL
+400	Çıldır Gölü Ardahan Kıyısı	Ardahan	NULL	NULL
+399	Şeytan Kalesi	Ardahan	NULL	NULL
+43	Atatepe	Artvin	NULL	NULL
+39	Borçka Karagöl	Artvin	NULL	NULL
+42	Hatila Vadisi Milli Parkı	Artvin	NULL	NULL
+40	Mençuna Şelalesi	Artvin	NULL	NULL
+41	Şavşat Karagöl	Artvin	NULL	NULL
+45	Afrodisias Antik Kenti	Aydın	NULL	NULL
+44	Apollon Tapınağı	Aydın	NULL	NULL
+47	Dilek Yarımadası Milli Parkı	Aydın	NULL	NULL
+46	Kuşadası Güvercinada Kalesi	Aydın	NULL	NULL
+2433	Mastaura	Aydın	NULL	NULL
+48	Milet Antik Kenti	Aydın	NULL	NULL
+53	Avşa Adası	Balıkesir	NULL	NULL
+49	Cunda Adası (Alibey)	Balıkesir	NULL	NULL
+51	Kazdağları Milli Parkı	Balıkesir	NULL	NULL
+52	Manyas Kuş Cenneti	Balıkesir	NULL	NULL
+50	Şeytan Sofrası	Balıkesir	NULL	NULL
+395	Amasra Çekiciler Çarşısı	Bartın	NULL	NULL
+393	Amasra Kalesi	Bartın	NULL	NULL
+397	Güzelcehisar Lav Sütunları	Bartın	NULL	NULL
+396	İnkumu Plajı	Bartın	NULL	NULL
+394	Küre Dağları Milli Parkı	Bartın	NULL	NULL
+386	Malabadi Köprüsü Batman Yakası	Batman	NULL	NULL
+387	Mereto Dağı Zirvesi	Batman	NULL	NULL
+385	Mor Kuryakos Manastırı	Batman	NULL	NULL
+383	Tarihi Hasankeyf Ören Yeri	Batman	NULL	NULL
+384	Zeynel Bey Türbesi	Batman	NULL	NULL
+369	Aydıntepe Yeraltı Şehri	Bayburt	NULL	NULL
+368	Baksı Müzesi	Bayburt	NULL	NULL
+370	Bayburt Kalesi	Bayburt	NULL	NULL
+371	Dede Korkut Türbesi	Bayburt	NULL	NULL
+372	Sirkayalar Şelalesi	Bayburt	NULL	NULL
+54	Ertuğrul Gazi Türbesi	Bilecik	NULL	NULL
+58	Harmankaya Kanyonu	Bilecik	NULL	NULL
+57	Kınık Köyü Çömlek Atölyeleri	Bilecik	NULL	NULL
+56	Pelitözü Göleti	Bilecik	NULL	NULL
+55	Şeyh Edebali Türbesi	Bilecik	NULL	NULL
+60	Buban Bacaları	Bingöl	NULL	NULL
+62	Çır Şelalesi	Bingöl	NULL	NULL
+61	Hesarek Kayak Merkezi	Bingöl	NULL	NULL
+63	Kanlıca (Kös) Kaplıcaları	Bingöl	NULL	NULL
+59	Yüzen Adalar	Bingöl	NULL	NULL
+64	Ahlat Selçuklu Mezarlığı	Bitlis	NULL	NULL
+68	El-Aman Kervansarayı	Bitlis	NULL	NULL
+65	Nemrut Krater Gölü	Bitlis	NULL	NULL
+66	Tarihi Bitlis Kalesi	Bitlis	NULL	NULL
+67	Tatvan Sahili	Bitlis	NULL	NULL
+69	Abant Gölü Tabiat Parkı	Bolu	NULL	NULL
+71	Gölcük Tabiat Parkı	Bolu	NULL	NULL
+72	Göyük Tarihi Evleri	Bolu	NULL	NULL
+73	Kartalkaya Kayak Merkezi	Bolu	NULL	NULL
+70	Yedi Göller Milli Parkı	Bolu	NULL	NULL
+78	Burdur Arkeoloji Müzesi	Burdur	NULL	NULL
+76	İnsuyu Mağarası	Burdur	NULL	NULL
+77	Kibyra Antik Kenti	Burdur	NULL	NULL
+75	Sagalassos Antik Kenti	Burdur	NULL	NULL
+74	Salda Gölü	Burdur	NULL	NULL
+81	Cumalıkızık Köyü	Bursa	NULL	NULL
+83	Gölyazı (Apolyont)	Bursa	NULL	NULL
+84	İznik Antik Kenti ve Gölü	Bursa	NULL	NULL
+80	Tarihi Kozahan	Bursa	NULL	NULL
+79	Ulu Camii	Bursa	NULL	NULL
+82	Uludağ Milli Parkı	Bursa	NULL	NULL
+89	Assos Antik Kenti (Behramkale)	Çanakkale	NULL	NULL
+90	Aynalı Çarşı	Çanakkale	NULL	NULL
+87	Bozcaada (Tenedos)	Çanakkale	NULL	NULL
+88	Gökçeada (Imbros)	Çanakkale	NULL	NULL
+86	Şehitler Abidesi	Çanakkale	NULL	NULL
+85	Troya Antik Kenti ve Müzesi	Çanakkale	NULL	NULL
+93	Çankırı Kalesi	Çankırı	NULL	NULL
+92	Ilgaz Dağı Milli Parkı	Çankırı	NULL	NULL
+95	Sakaeli Kaya Mezarları	Çankırı	NULL	NULL
+91	Tarihi Tuz Mağarası	Çankırı	NULL	NULL
+94	Taşmescit	Çankırı	NULL	NULL
+97	Alacahöyük Antik Kenti	Çorum	NULL	NULL
+96	Hattuşa Ören Yeri	Çorum	NULL	NULL
+99	İncesu Kanyonu	Çorum	NULL	NULL
+100	Tarihi Çorum Saat Kulesi	Çorum	NULL	NULL
+98	Yazılıkaya Açık Hava Tapınağı	Çorum	NULL	NULL
+104	Denizli Teleferik ve Bağbaşı Yaylası	Denizli	NULL	NULL
+102	Hierapolis Antik Kenti	Denizli	NULL	NULL
+106	Honaz Dağı Milli Parkı	Denizli	NULL	NULL
+105	Kaklık Mağarası	Denizli	NULL	NULL
+103	Laodikeia Antik Kenti	Denizli	NULL	NULL
+101	Pamukkale Travertenleri	Denizli	NULL	NULL
+107	Diyarbakır Surları ve Hevsel Bahçeleri	Diyarbakır	NULL	NULL
+109	Diyarbakır Ulu Camii	Diyarbakır	NULL	NULL
+112	Eğil Peygamberler Türbesi	Diyarbakır	NULL	NULL
+110	Tarihi Hasan Paşa Hanı	Diyarbakır	NULL	NULL
+108	Tarihi Malabadi Köprüsü	Diyarbakır	NULL	NULL
+111	Zerzevan Kalesi	Diyarbakır	NULL	NULL
+432	Akçakoca Ceneviz Kalesi ve Plajı	Düzce	NULL	NULL
+430	Aydınpınar Şelaleleri	Düzce	NULL	NULL
+431	Efteni Gölü Kuş Cenneti	Düzce	NULL	NULL
+428	Güzeldere Şelalesi	Düzce	NULL	NULL
+429	Prusias ad Hypium Antik Kenti	Düzce	NULL	NULL
+118	Enez Sahili ve Gala Gölü	Edirne	NULL	NULL
+115	II. Bayezid Külliyesi Sağlık Müzesi	Edirne	NULL	NULL
+117	Karaağaç Tren İstasyonu	Edirne	NULL	NULL
+116	Meriç Köprüsü (Mecidiye)	Edirne	NULL	NULL
+113	Selimiye Camii	Edirne	NULL	NULL
+114	Tarihi Kırkpınar Meydanı	Edirne	NULL	NULL
+122	Buzluk Mağarası	Elazığ	NULL	NULL
+120	Hazar Gölü ve Batık Şehir	Elazığ	NULL	NULL
+123	Hazarbaba Kayak Merkezi	Elazığ	NULL	NULL
+121	Keban Baraj Gölü	Elazığ	NULL	NULL
+119	Tarihi Harput Kenti	Elazığ	NULL	NULL
+128	Ekşisu Mesire Alanı	Erzincan	NULL	NULL
+127	Ergan Dağı Kayak Merkezi	Erzincan	NULL	NULL
+125	Girlevik Şelalesi	Erzincan	NULL	NULL
+124	Karanlık Kanyon	Erzincan	NULL	NULL
+126	Kemaliye (Eğin) Evleri	Erzincan	NULL	NULL
+129	Çifte Minareli Medrese	Erzurum	NULL	NULL
+133	Narman Peri Bacaları	Erzurum	NULL	NULL
+131	Palandöken Kayak Merkezi	Erzurum	NULL	NULL
+130	Tortum Şelalesi	Erzurum	NULL	NULL
+134	Üç Kümbetler	Erzurum	NULL	NULL
+132	Yakutiye Medrese	Erzurum	NULL	NULL
+140	Kurşunlu Külliyesi	Eskişehir	NULL	NULL
+136	Porsuk Çayı ve Adalar	Eskişehir	NULL	NULL
+137	Sazova Bilim Kültür ve Sanat Parkı	Eskişehir	NULL	NULL
+135	Tarihi Odunpazarı Evleri	Eskişehir	NULL	NULL
+139	Yazılıkaya Midas Anıtı	Eskişehir	NULL	NULL
+138	Yılmaz Büyükerşen Balmumu Heykeller Müzesi	Eskişehir	NULL	NULL
+146	Almacı Pazarı	Gaziantep	NULL	NULL
+143	Gaziantep Kalesi	Gaziantep	NULL	NULL
+144	Rumkale	Gaziantep	NULL	NULL
+145	Tahmis Kahvesi	Gaziantep	NULL	NULL
+142	Tarihi Bakırcılar Çarşısı	Gaziantep	NULL	NULL
+141	Zeugma Mozaik Müzesi	Gaziantep	NULL	NULL
+150	Giresun Kalesi	Giresun	NULL	NULL
+149	Kümbet Yaylası	Giresun	NULL	NULL
+147	Mavi Göl (Kuzalan)	Giresun	NULL	NULL
+148	Tarihi Giresun Adası	Giresun	NULL	NULL
+151	Zeytinlik Tarihi Semti	Giresun	NULL	NULL
+152	Karaca Mağarası	Gümüşhane	NULL	NULL
+154	Kromni Vadisi Antik Yerleşimi	Gümüşhane	NULL	NULL
+153	Limni Gölü Tabiat Parkı	Gümüşhane	NULL	NULL
+156	Santa Harabeleri	Gümüşhane	NULL	NULL
+155	Tomara Şelalesi	Gümüşhane	NULL	NULL
+157	Cilo Dağları ve Sat Buzul Gölleri	Hakkari	NULL	NULL
+160	Merga Butan Kayak Merkezi	Hakkari	NULL	NULL
+158	Meydan Medresesi	Hakkari	NULL	NULL
+159	Ore Şelalesi	Hakkari	NULL	NULL
+161	Taş Köprü (Şemdinli)	Hakkari	NULL	NULL
+165	Habib-i Neccar Camii	Hatay	NULL	NULL
+166	Harbiye Şelaleleri	Hatay	NULL	NULL
+164	Hatay Arkeoloji Müzesi	Hatay	NULL	NULL
+162	Saint Pierre Kilisesi	Hatay	NULL	NULL
+163	Titus Tüneli ve Beşikli Mağara	Hatay	NULL	NULL
+167	Vakıflı Köyü	Hatay	NULL	NULL
+407	Ahura (Yenidoğan) Vadisi	Iğdır	NULL	NULL
+406	Aras Nehri Kuş Cenneti	Iğdır	NULL	NULL
+405	Iğdır Soykırım Anıtı ve Müzesi	Iğdır	NULL	NULL
+404	Koç Başlı Mezar Taşları	Iğdır	NULL	NULL
+403	Tuzluca Tuz Mağaraları	Iğdır	NULL	NULL
+171	Davraz Dağı Kış Sporları Merkezi	Isparta	NULL	NULL
+169	Eğirdir Gölü ve Can Ada	Isparta	NULL	NULL
+172	Isparta Gül Bahçeleri	Isparta	NULL	NULL
+168	Kuyucak Lavanta Köyü	Isparta	NULL	NULL
+170	Yazılı Kanyon Tabiat Parkı	Isparta	NULL	NULL
+179	Ayasofya-i Kebir Camii	İstanbul	NULL	NULL
+184	Sultanahmet Camii	İstanbul	NULL	NULL
+181	Tarihi Galata Kulesi	İstanbul	NULL	NULL
+183	Tarihi Kapalıçarşı	İstanbul	NULL	NULL
+180	Topkapı Sarayı	İstanbul	NULL	NULL
+182	Yerebatan Sarnıcı	İstanbul	NULL	NULL
+187	Alaçatı Taş Evleri	İzmir	NULL	NULL
+185	Efes Antik Kenti	İzmir	NULL	NULL
+190	Kemeraltı Çarşısı	İzmir	NULL	NULL
+188	Şirince Köyü	İzmir	NULL	NULL
+189	Tarihi Asansör	İzmir	NULL	NULL
+186	Tarihi Saat Kulesi	İzmir	NULL	NULL
+245	Başkonuş Yaylası	Kahramanmaraş	NULL	NULL
+247	Döngel Mağaraları ve Şelalesi	Kahramanmaraş	NULL	NULL
+244	Eshab-ı Kehf Külliyesi	Kahramanmaraş	NULL	NULL
+246	Kahramanmaraş Kalesi	Kahramanmaraş	NULL	NULL
+248	Menzelet Barajı ve Ali Kayası	Kahramanmaraş	NULL	NULL
+243	Tarihi Maraş Çarşıları	Kahramanmaraş	NULL	NULL
+416	Hadrianapolis Antik Kenti	Karabük	NULL	NULL
+413	Safranbolu Tarihi Evleri	Karabük	NULL	NULL
+417	Safranbolu Tarihi Saat Kulesi ve Kent Tarihi Müzesi	Karabük	NULL	NULL
+414	Tokatlı Kanyonu Kristal Teras	Karabük	NULL	NULL
+415	Yenice Ormanları	Karabük	NULL	NULL
+376	Hatuniye Medresesi	Karaman	NULL	NULL
+374	İncesu Mağarası	Karaman	NULL	NULL
+375	Karaman Kalesi	Karaman	NULL	NULL
+377	Manazan Mağaraları	Karaman	NULL	NULL
+373	Taşkale Tahıl Ambarları	Karaman	NULL	NULL
+191	Ani Harabeleri	Kars	NULL	NULL
+192	Çıldır Gölü	Kars	NULL	NULL
+195	Kars Baltık Mimarisi Binaları	Kars	NULL	NULL
+193	Kars Kalesi	Kars	NULL	NULL
+194	Sarıkamış Kayak Merkezi	Kars	NULL	NULL
+199	Gideros Koyu	Kastamonu	NULL	NULL
+198	Horma Kanyonu	Kastamonu	NULL	NULL
+197	Kastamonu Kalesi	Kastamonu	NULL	NULL
+200	Tarihi Nasrullah Camii	Kastamonu	NULL	NULL
+196	Valla Kanyonu	Kastamonu	NULL	NULL
+201	Erciyes Dağı Kayak Merkezi	Kayseri	NULL	NULL
+206	Gesi Bağları ve Güvercinlikleri	Kayseri	NULL	NULL
+202	Kapuzbaşı Şelaleleri	Kayseri	NULL	NULL
+205	Kültepe Kaniş Karum Ören Yeri	Kayseri	NULL	NULL
+203	Sultan Sazlığı Milli Parkı	Kayseri	NULL	NULL
+381	Hasandede Camii ve Türbesi	Kırıkkale	NULL	NULL
+380	Karaahmetli Tabiat Parkı	Kırıkkale	NULL	NULL
+379	Silah Sanayi Müzesi	Kırıkkale	NULL	NULL
+382	Sulu Mağara	Kırıkkale	NULL	NULL
+378	Tarihi Çeşnigir Köprüsü	Kırıkkale	NULL	NULL
+210	Aya Nikola Manastırı	Kırklareli	NULL	NULL
+208	Dupnisa Mağarası	Kırklareli	NULL	NULL
+207	İğneada Longoz Ormanları	Kırklareli	NULL	NULL
+209	Kıyıköy Sahili	Kırklareli	NULL	NULL
+211	Tarihi Aşağı Pınar Höyüğü	Kırklareli	NULL	NULL
+214	Ahi Evran Camii ve Türbesi	Kırşehir	NULL	NULL
+212	Cacabey Medresesi	Kırşehir	NULL	NULL
+215	Kaman Japon Bahçesi	Kırşehir	NULL	NULL
+213	Seyfe Gölü Kuş Cenneti	Kırşehir	NULL	NULL
+216	Yeraltı Şehirleri (Mucur ve Keçi Kalesi)	Kırşehir	NULL	NULL
+422	Hisar Çamlığı Tabiat Parkı	Kilis	NULL	NULL
+420	Oylum Höyük	Kilis	NULL	NULL
+418	Ravanda Kalesi	Kilis	NULL	NULL
+421	Tarihi Kilis Mevlevihanesi	Kilis	NULL	NULL
+419	Tarihi Salih Efendi Sokağı	Kilis	NULL	NULL
+221	Gayret Gemi Müzesi	Kocaeli	NULL	NULL
+219	Kartepe Kayak Merkezi	Kocaeli	NULL	NULL
+218	Kerpe Pembe Kayalıklar	Kocaeli	NULL	NULL
+220	Maşukiye Şelaleleri ve Vadisi	Kocaeli	NULL	NULL
+217	Ormanya Doğal Yaşam Parkı	Kocaeli	NULL	NULL
+227	Beyşehir Gölü Milli Parkı ve Eşrefoğlu Camii	Konya	NULL	NULL
+223	Çatalhöyük Neolitik Kenti	Konya	NULL	NULL
+226	Karapınar Meke Krater Gölü	Konya	NULL	NULL
+225	Konya Tropikal Kelebek Bahçesi	Konya	NULL	NULL
+222	Mevlana Müzesi ve Dergahı	Konya	NULL	NULL
+224	Sille Tarihi Köyü	Konya	NULL	NULL
+228	Aizanoi Antik Kenti	Kütahya	NULL	NULL
+232	Dumlupınar Şehitliği	Kütahya	NULL	NULL
+231	Frig Vadisi Yenice Çiftliği	Kütahya	NULL	NULL
+230	Kütahya Kalesi	Kütahya	NULL	NULL
+229	Tarihi Çiniciler Çarşısı	Kütahya	NULL	NULL
+233	Arslantepe Höyüğü	Malatya	NULL	NULL
+237	Eski Malatya (Battalgazi) Ulu Camii	Malatya	NULL	NULL
+236	Levent Vadisi Seyir Terası	Malatya	NULL	NULL
+234	Somuncu Baba Külliyesi	Malatya	NULL	NULL
+235	Tohma Kanyonu ve Kudret Havuzu	Malatya	NULL	NULL
+239	Kula Volkanik Jeoparkı	Manisa	NULL	NULL
+242	Manisa Akhisar Tepe Mezarlığı	Manisa	NULL	NULL
+241	Muradiye Camii ve Külliyesi	Manisa	NULL	NULL
+238	Sardes Antik Kenti	Manisa	NULL	NULL
+240	Spil Dağı Milli Parkı	Manisa	NULL	NULL
+252	Dara Gözene Antik Kenti	Mardin	NULL	NULL
+250	Deyrulzafaran Manastırı	Mardin	NULL	NULL
+249	Eski Mardin Sokakları	Mardin	NULL	NULL
+253	Mardin Ulu Camii	Mardin	NULL	NULL
+254	Mor Gabriel Manastırı (Deyrulumur)	Mardin	NULL	NULL
+251	Tarihi Kasiymiye Medrese	Mardin	NULL	NULL
+178	Anemurium Antik Kenti	Mersin	NULL	NULL
+173	Cennet ve Cehennem Obrukları	Mersin	NULL	NULL
+175	Kanlıdivane Antik Kenti	Mersin	NULL	NULL
+177	Silifke Astım Mağarası	Mersin	NULL	NULL
+174	Tarihi Kızkalesi	Mersin	NULL	NULL
+176	Tarsus Eshab-ı Kehf Mağarası	Mersin	NULL	NULL
+260	Akyaka Azmak Nehri	Muğla	NULL	NULL
+256	Bodrum Kalesi	Muğla	NULL	NULL
+258	Dalyan Kral Kaya Mezarları	Muğla	NULL	NULL
+257	Kelebekler Vadisi	Muğla	NULL	NULL
+255	Ölüdeniz Plajı	Muğla	NULL	NULL
+259	Saklıkent Kanyonu	Muğla	NULL	NULL
+262	Muş Ovası Lale Tarlaları	Muş	NULL	NULL
+264	Muş Ulu Camii	Muş	NULL	NULL
+261	Tarihi Malazgirt Kalesi	Muş	NULL	NULL
+263	Tarihi Murat Köprüsü	Muş	NULL	NULL
+265	Yıldız Han	Muş	NULL	NULL
+269	Avanos Sallanan Köprü	Nevşehir	NULL	NULL
+271	Kaymaklı Yeraltı Şehri	Nevşehir	NULL	NULL
+270	Paşabağları (Rahipler Vadisi)	Nevşehir	NULL	NULL
+273	Aladağlar Demirkazık Zirvesi	Niğde	NULL	NULL
+272	Gümüşler Manastırı	Niğde	NULL	NULL
+276	Narlıgöl Krater Gölü	Niğde	NULL	NULL
+274	Niğde Kalesi ve Alaaddin Camii	Niğde	NULL	NULL
+275	Tyana Antik Kenti ve Su Kemerleri	Niğde	NULL	NULL
+277	Boztepe Seyir Terası	Ordu	NULL	NULL
+279	Çambaşı Yaylası	Ordu	NULL	NULL
+280	Gaga Gölü	Ordu	NULL	NULL
+281	Ulugöl Tabiat Parkı	Ordu	NULL	NULL
+278	Yason Burnu ve Deniz Feneri	Ordu	NULL	NULL
+427	Karaçay Şelalesi ve Mesire Alanı	Osmaniye	NULL	NULL
+423	Karatepe-Aslantaş Açık Hava Müzesi	Osmaniye	NULL	NULL
+425	Kastabala Antik Kenti	Osmaniye	NULL	NULL
+424	Toprakkale Kalesi	Osmaniye	NULL	NULL
+426	Zorkun Yaylası	Osmaniye	NULL	NULL
+286	Anzer (Ballıköy) Yaylası	Rize	NULL	NULL
+283	Ayder Yaylası	Rize	NULL	NULL
+284	Fırtına Deresi ve Tarihi Taş Köprüler	Rize	NULL	NULL
+287	Palovit Şelalesi	Rize	NULL	NULL
+285	Pokut Yaylası	Rize	NULL	NULL
+282	Tarihi Zil Kale	Rize	NULL	NULL
+289	Acarlar Longozu	Sakarya	NULL	NULL
+292	Justinianus Köprüsü (Beşköprü)	Sakarya	NULL	NULL
+291	Karasu Sahili ve Maden Deresi	Sakarya	NULL	NULL
+288	Sapanca Gölü Sahili	Sakarya	NULL	NULL
+290	Tarihi Taraklı Evleri	Sakarya	NULL	NULL
+296	Amisos Tepesi ve Kral Mezarları	Samsun	NULL	NULL
+297	Atatürk Anıtı (Onur Anıtı)	Samsun	NULL	NULL
+293	Bandırma Gemi Müzesi	Samsun	NULL	NULL
+295	Kızılırmak Deltası Kuş Cenneti	Samsun	NULL	NULL
+294	Şahinkaya Kanyonu	Samsun	NULL	NULL
+301	Botan Vadisi Milli Parkı	Siirt	NULL	NULL
+299	Rasıl Hacar (Delikli Taş)	Siirt	NULL	NULL
+302	Tarihi Ulu Camii	Siirt	NULL	NULL
+298	Tillo Işık Hadisesi Türbesi	Siirt	NULL	NULL
+300	Veysel Karani Türbesi	Siirt	NULL	NULL
+304	Erfelek Tatlıca Şelaleleri	Sinop	NULL	NULL
+305	Hamsilos Koyu (Fiyort)	Sinop	NULL	NULL
+306	İnceburun Deniz Feneri	Sinop	NULL	NULL
+307	Sinop Kalesi ve Tarihi Liman	Sinop	NULL	NULL
+303	Tarihi Sinop Cezaevi	Sinop	NULL	NULL
+308	Divriği Ulu Camii ve Darüşşifası	Sivas	NULL	NULL
+311	Gök Medrese ve Çifte Minareli Medrese	Sivas	NULL	NULL
+309	Gökpınar Gölü	Sivas	NULL	NULL
+312	Kangal Balıklı Kaplıcası	Sivas	NULL	NULL
+310	Sivas Kongre Binası (Atatürk Kongre Müzesi)	Sivas	NULL	NULL
+313	Tarihi Taşhan ve Eğri Köprü	Sivas	NULL	NULL
+335	Balıklıgöl (Halil-ür Rahman)	Şanlıurfa	NULL	NULL
+336	Göbeklitepe Tapınak Alanı	Şanlıurfa	NULL	NULL
+338	Halfeti Batık Şehir	Şanlıurfa	NULL	NULL
+340	Karahantepe Ören Yeri	Şanlıurfa	NULL	NULL
+337	Tarihi Harran Evleri	Şanlıurfa	NULL	NULL
+339	Tarihi Şanlıurfa Çarşıları ve Gümrük Hanı	Şanlıurfa	NULL	NULL
+390	Cudi Dağı ve Sefine Zirvesi	Şırnak	NULL	NULL
+392	İsmail Ebul-İz El Cezeri Türbesi	Şırnak	NULL	NULL
+391	Kasrik Kanyonu (Boğazı)	Şırnak	NULL	NULL
+389	Kırmızı Medrese	Şırnak	NULL	NULL
+388	Nuh Peygamber Türbesi	Şırnak	NULL	NULL
+315	Namık Kemal Evi Müzesi	Tekirdağ	NULL	NULL
+317	Rakoszi Müzesi	Tekirdağ	NULL	NULL
+316	Şarköy Sahili ve Üzüm Bağları	Tekirdağ	NULL	NULL
+318	Tekirdağ Arkeoloji ve Etnografya Müzesi	Tekirdağ	NULL	NULL
+314	Uçmakdere Köyü	Tekirdağ	NULL	NULL
+319	Ballıca Mağarası	Tokat	NULL	NULL
+323	Sulusokak Tarihi Semti	Tokat	NULL	NULL
+320	Tarihi Taşhan	Tokat	NULL	NULL
+321	Tokat Kalesi	Tokat	NULL	NULL
+322	Zile Kalesi	Tokat	NULL	NULL
+326	Atatürk Köşkü Müzesi	Trabzon	NULL	NULL
+329	Çal Mağarası	Trabzon	NULL	NULL
+328	Hıdırnebi Yaylası	Trabzon	NULL	NULL
+324	Sümela Manastırı	Trabzon	NULL	NULL
+327	Trabzon Ayasofya Müzesi	Trabzon	NULL	NULL
+325	Uzungöl	Trabzon	NULL	NULL
+334	Kutu Deresi	Tunceli	NULL	NULL
+332	Munzur Gözeleri	Tunceli	NULL	NULL
+330	Munzur Vadisi Milli Parkı	Tunceli	NULL	NULL
+331	Pertek Kalesi	Tunceli	NULL	NULL
+333	Pülümür Kanyonu ve Ağlayan Kayalar	Tunceli	NULL	NULL
+342	Blaundus Antik Kenti	Uşak	NULL	NULL
+344	Clandras Köprüsü ve Şelalesi	Uşak	NULL	NULL
+345	Taşyaran Kanyonu Tabiat Parkı	Uşak	NULL	NULL
+341	Ulubey Kanyonu	Uşak	NULL	NULL
+343	Uşak Arkeoloji Müzesi (Karun Hazineleri)	Uşak	NULL	NULL
+346	Akdamar Adası ve Kilisesi	Van	NULL	NULL
+350	Hoşap Kalesi	Van	NULL	NULL
+348	Muradiye Şelalesi	Van	NULL	NULL
+351	Van Gölü Sahili ve Edremit	Van	NULL	NULL
+347	Van Kalesi	Van	NULL	NULL
+349	Van Kedi Villası	Van	NULL	NULL
+412	Erikli Yaylası ve Çifte Şelaleler	Yalova	NULL	NULL
+410	Karaca Arboretumu	Yalova	NULL	NULL
+409	Sudüşen Şelalesi	Yalova	NULL	NULL
+408	Yalova Termal Atatürk Köşkü	Yalova	NULL	NULL
+411	Yürüyen Köşk	Yalova	NULL	NULL
+355	Çapanoğlu Camii	Yozgat	NULL	NULL
+356	Kerkenes Dağı Antik Kenti (Pteria)	Yozgat	NULL	NULL
+352	Sarıkaya Roma Hamamı	Yozgat	NULL	NULL
+354	Tarihi Yozgat Saat Kulesi	Yozgat	NULL	NULL
+353	Yozgat Çamlığı Milli Parkı	Yozgat	NULL	NULL
+360	Cehennemağzı Mağaraları	Zonguldak	NULL	NULL
+358	Filyos Antik Kenti (Tios)	Zonguldak	NULL	NULL
+357	Gökgöl Mağarası	Zonguldak	NULL	NULL
+361	Kapuz Plajı	Zonguldak	NULL	NULL
+359	Zonguldak Maden Müzesi	Zonguldak	NULL	NULL

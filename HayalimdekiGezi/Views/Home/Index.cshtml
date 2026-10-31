@@ -1,13 +1,18 @@
-﻿@{
+@using System
+@using System.Collections.Generic
+@using HayalimdekiGezi.Models
+@{
     ViewBag.Title = "Hayalimdeki Gezi - Keşfetmeye Başla";
+    var anasayfaSehirleri = ViewBag.AnasayfaSehirleri as List<Sehir> ?? new List<Sehir>();
+    var anasayfaYemekleri = ViewBag.AnasayfaYemekleri as List<Yemek> ?? new List<Yemek>();
 }
 
 <!-- 1. BÖLÜM: KOMPAKT VE ŞIK KARŞILAMA ALANI (HERO SECTION) -->
 <div class="position-relative text-center text-white mb-4 rounded-4 overflow-hidden shadow" style="height: 320px;">
     <!-- Arka plan seyahat görseli -->
-    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200&auto=format&fit=crop"
+    <img src="https://images.unsplash.com/photo-1689130033348-1ebe2612a3d8?auto=format&amp;fit=crop&amp;crop=entropy&amp;w=1800&amp;q=85"
          class="w-100 h-100 position-absolute top-0 start-0"
-         style="object-fit: cover; filter: brightness(45%); z-index: 1;" alt="Hayalimdeki Gezi">
+         style="object-fit: cover; filter: brightness(45%); z-index: 1;" alt="Kaş, Antalya kıyı manzarası">
 
     <!-- İçerik Alanı (Daha kompakt paddingler ile) -->
     <div class="position-relative d-flex flex-column justify-content-center align-items-center h-100 px-3" style="z-index: 2;">
@@ -17,16 +22,10 @@
             Şehirlerin tarihi mekanlarını, tescilli yöresel lezzetlerini ve en hızlı ulaşım rotalarını tek tıkla listele.
         </p>
 
-        <!-- Daha Küçük ve Zarif Arama Çubuğu -->
-        <div class="w-100" style="max-width: 520px;">
-            <div class="input-group shadow rounded-pill overflow-hidden bg-white p-1">
-                <span class="input-group-text bg-transparent border-0 text-muted ps-3">
-                    🔍
-                </span>
-                <input type="text" class="form-control border-0 py-2" placeholder="Şehir veya yemek adı yazın..." style="font-size: 1rem;">
-                <button class="btn btn-primary rounded-pill px-4 fw-bold" type="button" style="font-size: 0.95rem;">Keşfet</button>
-            </div>
-        </div>
+        <a asp-controller="Ulasim" asp-action="Index" asp-fragment="rotaPlanlayici"
+           class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+            <i class="bi bi-signpost-split me-2"></i>Rotanı Planla
+        </a>
     </div>
 </div>
 
@@ -34,82 +33,64 @@
     <!-- 2. BÖLÜM: POPÜLER GEZİ NOKTALARI -->
     <div class="d-flex justify-content-between align-items-end mb-3">
         <div>
-            <h4 class="fw-bold text-dark mb-0">📍 Popüler Gezi Noktaları</h4>
-            <p class="text-muted small mb-0">En çok ziyaret edilen masalsı rotalar.</p>
+            <h4 class="fw-bold text-dark mb-0">📍 Şehirlerden Seçtiklerimiz</h4>
+            <p class="text-muted small mb-0">Her ziyarette farklı şehirler keşfet.</p>
         </div>
         <a asp-controller="Sehir" asp-action="Index" class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3">Tümünü Gör</a>
     </div>
 
     <div class="row g-3 mb-4">
-        <!-- Kart 1: Nevşehir (Görsel kırılmasına karşı güvenli alternatif link) -->
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
-                <img src="https://cdnp.flypgs.com/files/Sehirler-long-tail/Nevsehir/nevsehir-balon.jpg" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="Nevşehir">
-                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                    <h5 class="fw-bold mb-1 text-white">Nevşehir / Kapadokya</h5>
-                    <p class="card-text small text-white-50 mb-0">Peri bacaları ve sıcak hava balonları.</p>
+        @if (anasayfaSehirleri.Count > 0)
+        {
+            @foreach (var sehir in anasayfaSehirleri)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
+                        <img src="@(string.IsNullOrWhiteSpace(sehir.ResimUrl) ? "/images/sehirler/varsayilan.jpg" : sehir.ResimUrl)"
+                             class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="@sehir.Adi">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                            <h5 class="fw-bold mb-1 text-white">@sehir.Adi</h5>
+                            <p class="card-text small text-white-50 mb-0">@(string.IsNullOrWhiteSpace(sehir.Aciklama) ? "Şehri ve gezilecek yerlerini keşfet." : sehir.Aciklama)</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <!-- Kart 2: İstanbul -->
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
-                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=500&auto=format&fit=crop" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="İstanbul">
-                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                    <h5 class="fw-bold mb-1 text-white">İstanbul</h5>
-                    <p class="card-text small text-white-50 mb-0">Asırlık saraylar ve boğaz manzarası.</p>
-                </div>
-            </div>
-        </div>
-        <!-- Kart 3: Diyarbakır -->
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-zoom position-relative bg-dark text-white" style="height: 180px !important;">
-                <img src="https://media-cdn.tripadvisor.com/media/photo-s/15/8c/bd/47/dicle-koprusu-genel-gorunum.jpg" /><br />Bu Diyarbakır fotoğrafı Tripadvisor'ın izniyle kullanılmıştır" class="card-img w-100 h-100" style="object-fit: cover; opacity: 0.75;" alt="Diyarbakır">
-                <div class="card-img-overlay d-flex flex-column justify-content-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
-                    <h5 class="fw-bold mb-1 text-white">Diyarbakır</h5>
-                    <p class="card-text small text-white-50 mb-0">Tarihi surlar ve kültürel miras.</p>
-                </div>
-            </div>
-        </div>
+            }
+        }
+        else
+        {
+            <div class="col-12"><p class="text-muted">Henüz şehir kaydı eklenmemiş.</p></div>
+        }
     </div>
 
     <!-- 3. BÖLÜM: LEZZET VİTRİNİ -->
     <div class="d-flex justify-content-between align-items-end mb-3">
         <div>
             <h4 class="fw-bold text-dark mb-0">🍲 Gurme Günlüğü</h4>
-            <p class="text-muted small mb-0">Coğrafi işaretli enfes yöresel yemekler.</p>
+            <p class="text-muted small mb-0">Türkiye'nin yöresel lezzetlerinden rastgele seçtiklerimiz.</p>
         </div>
         <a asp-controller="Yemek" asp-action="Index" class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3">Tüm Lezzetler</a>
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
-                <div class="fs-2 text-warning me-3 ps-2">🍲</div>
-                <div>
-                    <h6 class="fw-bold mb-0 text-dark">Testi Kebabı</h6>
-                    <small class="text-muted small">Avanos çömleklerinde ağır ateşle pişen lezzet.</small>
+        @if (anasayfaYemekleri.Count > 0)
+        {
+            @foreach (var yemek in anasayfaYemekleri)
+            {
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-2 h-100 d-flex flex-row align-items-center bg-light">
+                        <div class="fs-2 text-warning me-3 ps-2">🍽️</div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-dark">@yemek.YemekAdi</h6>
+                            <small class="text-muted">@(string.IsNullOrWhiteSpace(yemek.Aciklama) ? "Yöresel bir lezzet." : yemek.Aciklama)</small>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
-                <div class="fs-2 text-danger me-3 ps-2">🔥</div>
-                <div>
-                    <h6 class="fw-bold mb-0 text-dark">Burma Kadayıfı</h6>
-                    <small class="text-muted small">Bol fıstıklı meşhur Diyarbakır tatlısı.</small>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-2.5 h-100 d-flex flex-row align-items-center bg-light">
-                <div class="fs-2 text-success me-3 ps-2">🥩</div>
-                <div>
-                    <h6 class="fw-bold mb-0 text-dark">Akçaabat Köftesi</h6>
-                    <small class="text-muted small">Trabzon meşesi odununda pişen bol sarımsaklı köfte.</small>
-                </div>
-            </div>
-        </div>
+            }
+        }
+        else
+        {
+            <div class="col-12"><p class="text-muted">Henüz yemek kaydı eklenmemiş.</p></div>
+        }
     </div>
 </div>
 
