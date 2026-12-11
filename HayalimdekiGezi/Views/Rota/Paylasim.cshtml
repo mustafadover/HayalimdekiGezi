@@ -57,8 +57,12 @@
             const bounds = route.getBounds();
             bounds.extend([start.lat, start.lng]); bounds.extend([end.lat, end.lng]);
             map.fitBounds(bounds, { padding: [30, 30] });
-            L.marker([start.lat, start.lng]).addTo(map).bindPopup("Kalkış: @Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.KalkisAdi))");
-            L.marker([end.lat, end.lng]).addTo(map).bindPopup("Varış: @Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.VarisAdi))");
+            const kalkisAdi = @Html.Raw(JsonSerializer.Serialize(Model.KalkisAdi));
+            const varisAdi = @Html.Raw(JsonSerializer.Serialize(Model.VarisAdi));
+            // Kullanıcının yazdığı adlar düz yazı olarak gösterilir (HTML olarak çalıştırılmaz).
+            const duzYazi = metin => { const el = document.createElement("span"); el.textContent = metin; return el; };
+            L.marker([start.lat, start.lng]).addTo(map).bindPopup(duzYazi("Kalkış: " + kalkisAdi));
+            L.marker([end.lat, end.lng]).addTo(map).bindPopup(duzYazi("Varış: " + varisAdi));
             status.textContent = "Mesafe: " + data.mesafeKm.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " km · Tahmini sürüş: " + Math.round(data.sureDakika) + " dakika";
         })
         .catch(error => { status.className = "small text-danger mt-2"; status.textContent = error.message; });

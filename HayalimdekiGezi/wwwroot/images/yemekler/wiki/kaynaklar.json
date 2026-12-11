@@ -1,0 +1,942 @@
+[
+    {
+        "yemek":  "Adana Kebabı",
+        "sehir":  "Adana",
+        "resim":  "/images/yemekler/wiki/adana-kebabi.jpg",
+        "dosya":  "Adana Kebap.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Adana_Kebap.jpg",
+        "yazar":  "Garrett Ziegler",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Şırdan Dolması",
+        "sehir":  "Adana",
+        "resim":  "/images/yemekler/wiki/sirdan-dolmasi.jpg",
+        "dosya":  "Shirdan-Home made.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Shirdan-Home_made.jpg",
+        "yazar":  "Mmojtabaa",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Analı Kızlı Çorbası",
+        "sehir":  "Adana",
+        "resim":  "/images/yemekler/wiki/anali-kizli-corbasi.jpg",
+        "dosya":  "Analı Kızlı Köfte.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Anal%C4%B1_K%C4%B1zl%C4%B1_K%C3%B6fte.jpg",
+        "yazar":  "Yemekta",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Afyon Sucuğu",
+        "sehir":  "Afyonkarahisar",
+        "resim":  "/images/yemekler/wiki/afyon-sucugu.jpg",
+        "dosya":  "Sucuk-2.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sucuk-2.jpg",
+        "yazar":  "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Afyon Kaymağı",
+        "sehir":  "Afyonkarahisar",
+        "resim":  "/images/yemekler/wiki/afyon-kaymagi.jpg",
+        "dosya":  "Kaymak in Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kaymak_in_Turkey.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Abdigör Köftesi",
+        "sehir":  "Ağrı",
+        "resim":  "/images/yemekler/wiki/abdigor-koftesi.jpg",
+        "dosya":  "Abdigör.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Abdig%C3%B6r.jpg",
+        "yazar":  "Muhammed Bulut",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Ankara Tavası",
+        "sehir":  "Ankara",
+        "resim":  "/images/yemekler/wiki/ankara-tavasi.jpg",
+        "dosya":  "Ankara tava (dill on the rice).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ankara_tava_(dill_on_the_rice).jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ankara Simidi",
+        "sehir":  "Ankara",
+        "resim":  "/images/yemekler/wiki/ankara-simidi.jpg",
+        "dosya":  "Ankara simidi in Çankaya district.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ankara_simidi_in_%C3%87ankaya_district.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Beypazarı Kurusu",
+        "sehir":  "Ankara",
+        "resim":  "/images/yemekler/wiki/beypazari-kurusu.jpg",
+        "dosya":  "Beypazarı-kurusu-firinda.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Beypazar%C4%B1-kurusu-firinda.jpg",
+        "yazar":  "Geziorum",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Antalya Piyazı",
+        "sehir":  "Antalya",
+        "resim":  "/images/yemekler/wiki/antalya-piyazi.jpg",
+        "dosya":  "20240907 Tahinli Antalya Piyazı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:20240907_Tahinli_Antalya_Piyaz%C4%B1.jpg",
+        "yazar":  "Basak",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Şiş Köfte",
+        "sehir":  "Antalya",
+        "resim":  "/images/yemekler/wiki/sis-kofte.jpg",
+        "dosya":  "Şiş köfte platter.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9F_k%C3%B6fte_platter.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ayvalık Tostu",
+        "sehir":  "Balıkesir",
+        "resim":  "/images/yemekler/wiki/ayvalik-tostu.jpg",
+        "dosya":  "Ayvalık tostu in Ankara.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ayval%C4%B1k_tostu_in_Ankara.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Höşmerim Tatlısı",
+        "sehir":  "Balıkesir",
+        "resim":  "/images/yemekler/wiki/hosmerim-tatlisi-balikesir.jpg",
+        "dosya":  "Höşmerim from Balıkesir.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:H%C3%B6%C5%9Fmerim_from_Bal%C4%B1kesir.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İskender Kebap",
+        "sehir":  "Bursa",
+        "resim":  "/images/yemekler/wiki/iskender-kebap.jpg",
+        "dosya":  "İskender kebap.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C4%B0skender_kebap.JPG",
+        "yazar":  "Adriao",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "İnegöl Köfte",
+        "sehir":  "Bursa",
+        "resim":  "/images/yemekler/wiki/inegol-kofte.jpg",
+        "dosya":  "İnegöl köfte.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C4%B0neg%C3%B6l_k%C3%B6fte.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kemalpaşa Tatlısı",
+        "sehir":  "Bursa",
+        "resim":  "/images/yemekler/wiki/kemalpasa-tatlisi.jpg",
+        "dosya":  "Kemalpaşa.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kemalpa%C5%9Fa.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ezine Peyniri",
+        "sehir":  "Çanakkale",
+        "resim":  "/images/yemekler/wiki/ezine-peyniri.jpg",
+        "dosya":  "Ezine peyniri.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ezine_peyniri.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Peynir Helvası",
+        "sehir":  "Çanakkale",
+        "resim":  "/images/yemekler/wiki/peynir-helvasi.jpg",
+        "dosya":  "Peynir helvası, Ankara.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Peynir_helvas%C4%B1,_Ankara.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Çankırı Küpecik Peyniri",
+        "sehir":  "Çankırı",
+        "resim":  "/images/yemekler/wiki/cankiri-kupecik-peyniri.jpg",
+        "dosya":  "Çömlek peyniri or Turkish pot cheese.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C3%87%C3%B6mlek_peyniri_or_Turkish_pot_cheese.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Çorum Leblebisi",
+        "sehir":  "Çorum",
+        "resim":  "/images/yemekler/wiki/corum-leblebisi.jpg",
+        "dosya":  "Leblebi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Leblebi.jpg",
+        "yazar":  "Physicistjedi",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Analı Kızlı (Malatya Usulü)",
+        "sehir":  "Malatya",
+        "resim":  "/images/yemekler/wiki/anali-kizli-malatya-usulu.jpg",
+        "dosya":  "Analı Kızlı Köfte.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Anal%C4%B1_K%C4%B1zl%C4%B1_K%C3%B6fte.jpg",
+        "yazar":  "Yemekta",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İskilip Dolması",
+        "sehir":  "Çorum",
+        "resim":  "/images/yemekler/wiki/iskilip-dolmasi.jpg",
+        "dosya":  "Iskilip dolmasi - Corum.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Iskilip_dolmasi_-_Corum.jpg",
+        "yazar":  "Okutan5",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Denizli Tandır Kebabı",
+        "sehir":  "Denizli",
+        "resim":  "/images/yemekler/wiki/denizli-tandir-kebabi.jpg",
+        "dosya":  "Kuzu-kuyu.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kuzu-kuyu.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Diyarbakır Burma Kadayıfı",
+        "sehir":  "Diyarbakır",
+        "resim":  "/images/yemekler/wiki/diyarbakir-burma-kadayifi.jpg",
+        "dosya":  "Cevizli Çubuk Burma Kadayıf.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Cevizli_%C3%87ubuk_Burma_Kaday%C4%B1f.jpg",
+        "yazar":  "Mehmetabdukaya",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Edirne Tava Ciğeri",
+        "sehir":  "Edirne",
+        "resim":  "/images/yemekler/wiki/edirne-tava-cigeri.jpg",
+        "dosya":  "Edirne Tava Ciğeri.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Edirne_Tava_Ci%C4%9Feri.jpg",
+        "yazar":  "Fred Cherrygarden",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Badem Ezmesi",
+        "sehir":  "Edirne",
+        "resim":  "/images/yemekler/wiki/badem-ezmesi.jpg",
+        "dosya":  "Badem ezmesi 2.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Badem_ezmesi_2.JPG",
+        "yazar":  "Vikiçizer",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Cağ Kebabı",
+        "sehir":  "Erzurum",
+        "resim":  "/images/yemekler/wiki/cag-kebabi.jpg",
+        "dosya":  "Cağkebabı5.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ca%C4%9Fkebab%C4%B15.jpg",
+        "yazar":  "Eaeeae",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Kadayıf Dolması",
+        "sehir":  "Erzurum",
+        "resim":  "/images/yemekler/wiki/kadayif-dolmasi.jpg",
+        "dosya":  "Kadayıf Dolması porsiyon.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kaday%C4%B1f_Dolmas%C4%B1_porsiyon.jpg",
+        "yazar":  "Eğitmen Mahmut",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Çibörek",
+        "sehir":  "Eskişehir",
+        "resim":  "/images/yemekler/wiki/ciborek.jpg",
+        "dosya":  "Чебуреки. Очень вкусно.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D0%B1%D1%83%D1%80%D0%B5%D0%BA%D0%B8._%D0%9E%D1%87%D0%B5%D0%BD%D1%8C_%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE.jpg",
+        "yazar":  "Niko Pamplona",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Balaban Köfte",
+        "sehir":  "Eskişehir",
+        "resim":  "/images/yemekler/wiki/balaban-kofte.jpg",
+        "dosya":  "Abdüsselam Balaban - Balaban Kebabı - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Abd%C3%BCsselam_Balaban_-_Balaban_Kebab%C4%B1_-_panoramio.jpg",
+        "yazar":  "halil.gamsizkan",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Antep Baklavası",
+        "sehir":  "Gaziantep",
+        "resim":  "/images/yemekler/wiki/antep-baklavasi.jpg",
+        "dosya":  "Havuç dilimi baklava.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Havu%C3%A7_dilimi_baklava.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Beyran Çorbası",
+        "sehir":  "Gaziantep",
+        "resim":  "/images/yemekler/wiki/beyran-corbasi.jpg",
+        "dosya":  "Beyran (details).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Beyran_(details).jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ali Nazik Kebabı",
+        "sehir":  "Gaziantep",
+        "resim":  "/images/yemekler/wiki/ali-nazik-kebabi.jpg",
+        "dosya":  "Alinazik.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Alinazik.jpg",
+        "yazar":  "Karaahmet",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Giresun Tombul Fındığı",
+        "sehir":  "Giresun",
+        "resim":  "/images/yemekler/wiki/giresun-tombul-findigi.jpg",
+        "dosya":  "Corylus avellana - Hazelnut 08.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Corylus_avellana_-_Hazelnut_08.jpg",
+        "yazar":  "Zeynel Cebeci",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Gümüşhane Pestili",
+        "sehir":  "Gümüşhane",
+        "resim":  "/images/yemekler/wiki/gumushane-pestili.jpg",
+        "dosya":  "Pestil.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Pestil.jpg",
+        "yazar":  "Artvinorganikurunleri",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kömbe (Gümüşhane Usulü)",
+        "sehir":  "Gümüşhane",
+        "resim":  "/images/yemekler/wiki/kombe-gumushane-usulu.webp",
+        "dosya":  "Kömbe Tatlısı.webp",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:K%C3%B6mbe_Tatl%C4%B1s%C4%B1.webp",
+        "yazar":  "İrfanekincioglu",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Antakya Künefesi",
+        "sehir":  "Hatay",
+        "resim":  "/images/yemekler/wiki/antakya-kunefesi.jpg",
+        "dosya":  "Antakya künefesi (certified).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Antakya_k%C3%BCnefesi_(certified).jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Tepsi Kebabı (La Ham Bi Sini)",
+        "sehir":  "Hatay",
+        "resim":  "/images/yemekler/wiki/tepsi-kebabi-la-ham-bi-sini.jpg",
+        "dosya":  "Tepsi kebap.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tepsi_kebap.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Oruk (İçli Köfte)",
+        "sehir":  "Hatay",
+        "resim":  "/images/yemekler/wiki/oruk-icli-kofte.jpg",
+        "dosya":  "Oruk and lemon.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Oruk_and_lemon.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Isparta Fırın Kebabı",
+        "sehir":  "Isparta",
+        "resim":  "/images/yemekler/wiki/isparta-firin-kebabi.jpg",
+        "dosya":  "Fırın Kebabı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:F%C4%B1r%C4%B1n_Kebab%C4%B1.jpg",
+        "yazar":  "Muratkkara",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Mersin Tantunisi",
+        "sehir":  "Mersin",
+        "resim":  "/images/yemekler/wiki/mersin-tantunisi.jpg",
+        "dosya":  "Tantuni sokak yemeği.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tantuni_sokak_yeme%C4%9Fi.jpg",
+        "yazar":  "Joquee",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kerebiç",
+        "sehir":  "Mersin",
+        "resim":  "/images/yemekler/wiki/kerebic.jpg",
+        "dosya":  "Kerebiç 20250206.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kerebi%C3%A7_20250206.jpg",
+        "yazar":  "Basak",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Sultanahmet Köftesi",
+        "sehir":  "İstanbul",
+        "resim":  "/images/yemekler/wiki/sultanahmet-koftesi.jpg",
+        "dosya":  "Sultanahmet Köftesi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sultanahmet_K%C3%B6ftesi.jpg",
+        "yazar":  "Tarihi Sultanahmet Köftecisi",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kanlıca Yoğurdu",
+        "sehir":  "İstanbul",
+        "resim":  "/images/yemekler/wiki/kanlica-yogurdu.jpg",
+        "dosya":  "KanlıcaYogurt.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kanl%C4%B1caYogurt.jpg",
+        "yazar":  "CeeGee",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İzmir Boyozu",
+        "sehir":  "İzmir",
+        "resim":  "/images/yemekler/wiki/izmir-boyozu.jpg",
+        "dosya":  "Boyoz gösterim.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Boyoz_g%C3%B6sterim.jpg",
+        "yazar":  "Originally created and uploaded to the Turkish Wikipedia by tr:User:ZorCoCuK",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "İzmir Kumrusu",
+        "sehir":  "İzmir",
+        "resim":  "/images/yemekler/wiki/izmir-kumrusu.jpg",
+        "dosya":  "Kumru in Çeşme.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kumru_in_%C3%87e%C5%9Fme.jpg",
+        "yazar":  "BSRF",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Şevketi Bostan",
+        "sehir":  "İzmir",
+        "resim":  "/images/yemekler/wiki/sevketi-bostan.jpg",
+        "dosya":  "Kuzu etli şevketibostan.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kuzu_etli_%C5%9Fevketibostan.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İzmir Köfte",
+        "sehir":  "İzmir",
+        "resim":  "/images/yemekler/wiki/izmir-kofte.jpg",
+        "dosya":  "Izmir köfte (meatballs).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Izmir_k%C3%B6fte_(meatballs).jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kayseri Yağlaması (Şebit)",
+        "sehir":  "Kayseri",
+        "resim":  "/images/yemekler/wiki/kayseri-yaglamasi-sebit.jpg",
+        "dosya":  "Kayseri yağlaması in Ankara.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kayseri_ya%C4%9Flamas%C4%B1_in_Ankara.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kayseri Pastırması",
+        "sehir":  "Kayseri",
+        "resim":  "/images/yemekler/wiki/kayseri-pastirmasi.jpg",
+        "dosya":  "Kayseri Pastırması (6345053444).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kayseri_Past%C4%B1rmas%C4%B1_(6345053444).jpg",
+        "yazar":  "William Neuheisel from DC, US",
+        "lisans":  "CC BY 2.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+        "yemek":  "Kayseri Mantısı",
+        "sehir":  "Kayseri",
+        "resim":  "/images/yemekler/wiki/kayseri-mantisi.jpg",
+        "dosya":  "Turkish mantı in Ankara.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Turkish_mant%C4%B1_in_Ankara.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Yağlama (Şebit)",
+        "sehir":  "Kayseri",
+        "resim":  "/images/yemekler/wiki/yaglama-sebit.jpg",
+        "dosya":  "Kayseri yağlaması.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kayseri_ya%C4%9Flamas%C4%B1.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Hardaliye",
+        "sehir":  "Kırklareli",
+        "resim":  "/images/yemekler/wiki/hardaliye.jpg",
+        "dosya":  "Hardaliye.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Hardaliye.jpg",
+        "yazar":  "Basak",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Madımak Yemeği",
+        "sehir":  "Kırşehir",
+        "resim":  "/images/yemekler/wiki/madimak-yemegi.jpg",
+        "dosya":  "Polygonum cognatum kz01.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Polygonum_cognatum_kz01.jpg",
+        "yazar":  "Krzysztof Ziarnek, Kenraiz",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İzmit Pişmaniyesi",
+        "sehir":  "Kocaeli",
+        "resim":  "/images/yemekler/wiki/izmit-pismaniyesi.jpg",
+        "dosya":  "Pismaniye 1 (Piotr Kuczynski).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Pismaniye_1_(Piotr_Kuczynski).jpg",
+        "yazar":  "Pkuczynski",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Etli Ekmek",
+        "sehir":  "Konya",
+        "resim":  "/images/yemekler/wiki/etli-ekmek.jpg",
+        "dosya":  "Etliekmek.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Etliekmek.jpg",
+        "yazar":  "Intension",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Fırın Kebabı",
+        "sehir":  "Konya",
+        "resim":  "/images/yemekler/wiki/firin-kebabi.jpg",
+        "dosya":  "Fırın Kebabı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:F%C4%B1r%C4%B1n_Kebab%C4%B1.jpg",
+        "yazar":  "Muratkkara",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Höşmerim Tatlısı",
+        "sehir":  "Konya",
+        "resim":  "/images/yemekler/wiki/hosmerim-tatlisi-konya.jpg",
+        "dosya":  "Sivrihisar höşmerim tabağı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sivrihisar_h%C3%B6%C5%9Fmerim_taba%C4%9F%C4%B1.jpg",
+        "yazar":  "Basak",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Malatya Kayısısı",
+        "sehir":  "Malatya",
+        "resim":  "/images/yemekler/wiki/malatya-kayisisi.jpg",
+        "dosya":  "Malatya Kayısısı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Malatya_Kay%C4%B1s%C4%B1s%C4%B1.jpg",
+        "yazar":  "Burhanerşahin",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Manisa Kebabı",
+        "sehir":  "Manisa",
+        "resim":  "/images/yemekler/wiki/manisa-kebabi.jpg",
+        "dosya":  "Manisa kebap.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Manisa_kebap.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kaburga Dolması",
+        "sehir":  "Mardin",
+        "resim":  "/images/yemekler/wiki/kaburga-dolmasi.jpg",
+        "dosya":  "Kaburga dolma.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kaburga_dolma.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Çökertme Kebabı",
+        "sehir":  "Muğla",
+        "resim":  "/images/yemekler/wiki/cokertme-kebabi.jpg",
+        "dosya":  "Çökertme kebabı (cropped).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C3%87%C3%B6kertme_kebab%C4%B1_(cropped).jpg",
+        "yazar":  "Jwslubbock",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Rize Kavurması",
+        "sehir":  "Rize",
+        "resim":  "/images/yemekler/wiki/rize-kavurmasi.jpg",
+        "dosya":  "Rize kavurmasi - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Rize_kavurmasi_-_panoramio.jpg",
+        "yazar":  "kardeşler karadeniz …",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kabak Tatlısı (Adapazarı)",
+        "sehir":  "Sakarya",
+        "resim":  "/images/yemekler/wiki/kabak-tatlisi-adapazari.jpg",
+        "dosya":  "Kabak and kaymak.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kabak_and_kaymak.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Sinop Mantısı",
+        "sehir":  "Sinop",
+        "resim":  "/images/yemekler/wiki/sinop-mantisi.jpg",
+        "dosya":  "Sinop manti.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sinop_manti.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Sivas Köftesi",
+        "sehir":  "Sivas",
+        "resim":  "/images/yemekler/wiki/sivas-koftesi.jpg",
+        "dosya":  "Sivas Şehir Müzesi Preparing köfte 1640.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sivas_%C5%9Eehir_M%C3%BCzesi_Preparing_k%C3%B6fte_1640.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Sivas Katmeri",
+        "sehir":  "Sivas",
+        "resim":  "/images/yemekler/wiki/sivas-katmeri.jpg",
+        "dosya":  "Katmer - Sivas.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Katmer_-_Sivas.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Tekirdağ Köftesi",
+        "sehir":  "Tekirdağ",
+        "resim":  "/images/yemekler/wiki/tekirdag-koftesi.jpg",
+        "dosya":  "TekirdağKofte.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tekirda%C4%9FKofte.JPG",
+        "yazar":  "CeeGee",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Tokat Kebabı",
+        "sehir":  "Tokat",
+        "resim":  "/images/yemekler/wiki/tokat-kebabi.jpg",
+        "dosya":  "Tokat kebap.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tokat_kebap.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kuymak (Muhlama)",
+        "sehir":  "Trabzon",
+        "resim":  "/images/yemekler/wiki/kuymak-muhlama.jpg",
+        "dosya":  "Çamlıhemşin -- Muhlama (5019844858).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1hem%C5%9Fin_--_Muhlama_(5019844858).jpg",
+        "yazar":  "tomislav medak",
+        "lisans":  "CC BY 2.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+        "yemek":  "Akçaabat Köftesi",
+        "sehir":  "Trabzon",
+        "resim":  "/images/yemekler/wiki/akcaabat-koftesi.jpg",
+        "dosya":  "Akcaabatkofte.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Akcaabatkofte.jpg",
+        "yazar":  "Original uploader was Cemertem at tr.wikipedia",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Urfa Çiğ Köftesi",
+        "sehir":  "Şanlıurfa",
+        "resim":  "/images/yemekler/wiki/urfa-cig-koftesi.jpg",
+        "dosya":  "Turkish çiğ köfte.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Turkish_%C3%A7i%C4%9F_k%C3%B6fte.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Urfa Tepsi Kebabı",
+        "sehir":  "Şanlıurfa",
+        "resim":  "/images/yemekler/wiki/urfa-tepsi-kebabi.jpg",
+        "dosya":  "Şanlıurfa tray kebab served with flatbread, ayran and bostana salad.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C5%9Eanl%C4%B1urfa_tray_kebab_served_with_flatbread,_ayran_and_bostana_salad.jpg",
+        "yazar":  "Kutlusafa",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Uşak Tarhanası",
+        "sehir":  "Uşak",
+        "resim":  "/images/yemekler/wiki/usak-tarhanasi.jpg",
+        "dosya":  "Two kinds of tarhana.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Two_kinds_of_tarhana.JPG",
+        "yazar":  "Badseed",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Van Otlu Peyniri",
+        "sehir":  "Van",
+        "resim":  "/images/yemekler/wiki/van-otlu-peyniri.jpg",
+        "dosya":  "Otlu peynir.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Otlu_peynir.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Van Keledoşu",
+        "sehir":  "Van",
+        "resim":  "/images/yemekler/wiki/van-keledosu.jpg",
+        "dosya":  "Keledoş 02.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Keledo%C5%9F_02.jpg",
+        "yazar":  "Amir Hosein Nasooti",
+        "lisans":  "CC BY 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+        "yemek":  "Yozgat Testi Kebabı",
+        "sehir":  "Yozgat",
+        "resim":  "/images/yemekler/wiki/yozgat-testi-kebabi.jpg",
+        "dosya":  "TestiKebabGoreme.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:TestiKebabGoreme.jpg",
+        "yazar":  "Niels Elgaard Larsen",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Yozgat Arabaşı Çorbası",
+        "sehir":  "Yozgat",
+        "resim":  "/images/yemekler/wiki/yozgat-arabasi-corbasi.jpg",
+        "dosya":  "Arabaşı soup.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Araba%C5%9F%C4%B1_soup.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kastamonu Siyez Ekmeği",
+        "sehir":  "Kastamonu",
+        "resim":  "/images/yemekler/wiki/kastamonu-siyez-ekmegi.jpg",
+        "dosya":  "Triticum monococcum MHNT.BOT.2015.2.37.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Triticum_monococcum_MHNT.BOT.2015.2.37.jpg",
+        "yazar":  "Roger Culos",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Mesir Macunu",
+        "sehir":  "Manisa",
+        "resim":  "/images/yemekler/wiki/mesir-macunu.jpg",
+        "dosya":  "Manisa Mesir Macunu.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Manisa_Mesir_Macunu.jpg",
+        "yazar":  "Antti Kivivalli",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Islama Köfte",
+        "sehir":  "Sakarya",
+        "resim":  "/images/yemekler/wiki/islama-kofte.jpg",
+        "dosya":  "Islama köfte in Kadıköy.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Islama_k%C3%B6fte_in_Kad%C4%B1k%C3%B6y.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Afyon Keşkeği",
+        "sehir":  "Afyonkarahisar",
+        "resim":  "/images/yemekler/wiki/afyon-keskegi.jpg",
+        "dosya":  "Tokat keshkek.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tokat_keshkek.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kars Kaşarı",
+        "sehir":  "Kars",
+        "resim":  "/images/yemekler/wiki/kars-kasari.jpg",
+        "dosya":  "Kaşar peyniri.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ka%C5%9Far_peyniri.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Tokat Yaprağı",
+        "sehir":  "Tokat",
+        "resim":  "/images/yemekler/wiki/tokat-yapragi.jpg",
+        "dosya":  "Etli yaprak sarma in Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Etli_yaprak_sarma_in_Turkey.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Bayburt Kara Pancar Yemeği",
+        "sehir":  "Bayburt",
+        "resim":  "/images/yemekler/wiki/bayburt-kara-pancar-yemegi.jpg",
+        "dosya":  "Pancar soup.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Pancar_soup.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ardahan Çiçek Balı",
+        "sehir":  "Ardahan",
+        "resim":  "/images/yemekler/wiki/ardahan-cicek-bali.jpg",
+        "dosya":  "Honey comb.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Honey_comb.jpg",
+        "yazar":  "Merdal at Turkish Wikipedia",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Amasya Çöreği",
+        "sehir":  "Amasya",
+        "resim":  "/images/yemekler/wiki/amasya-coregi.jpg",
+        "dosya":  "Çörek from Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C3%87%C3%B6rek_from_Turkey.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Aydın İnciri",
+        "sehir":  "Aydın",
+        "resim":  "/images/yemekler/wiki/aydin-inciri.jpg",
+        "dosya":  "Figs.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Figs.jpg",
+        "yazar":  "Eric Hunt",
+        "lisans":  "CC BY-SA 2.5",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    {
+        "yemek":  "Kuru Patlıcan Dolması",
+        "sehir":  "Gaziantep",
+        "resim":  "/images/yemekler/wiki/kuru-patlican-dolmasi.jpg",
+        "dosya":  "Kuru dolma.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kuru_dolma.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kandırı Yoğurdu",
+        "sehir":  "Kocaeli",
+        "resim":  "/images/yemekler/wiki/kandiri-yogurdu.jpg",
+        "dosya":  "Joghurt.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Joghurt.jpg",
+        "yazar":  "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Ordu Pidesi",
+        "sehir":  "Ordu",
+        "resim":  "/images/yemekler/wiki/ordu-pidesi.jpg",
+        "dosya":  "Karadeniz pide - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Karadeniz_pide_-_panoramio.jpg",
+        "yazar":  "kardeşler karadeniz …",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Trabzon Pidesi",
+        "sehir":  "Trabzon",
+        "resim":  "/images/yemekler/wiki/trabzon-pidesi.jpg",
+        "dosya":  "Turkish pide from the Black Sea Region.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Turkish_pide_from_the_Black_Sea_Region.jpg",
+        "yazar":  "E4024",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Yalova Sütlüsü",
+        "sehir":  "Yalova",
+        "resim":  "/images/yemekler/wiki/yalova-sutlusu.jpg",
+        "dosya":  "Hamsiköy sütlacı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Hamsik%C3%B6y_s%C3%BCtlac%C4%B1.jpg",
+        "yazar":  "Ahmet6155",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Safranbolu Bükmesi",
+        "sehir":  "Karabük",
+        "resim":  "/images/yemekler/wiki/safranbolu-bukmesi.jpg",
+        "dosya":  "Bükme.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:B%C3%BCkme.JPG",
+        "yazar":  "Maderibeyza",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+]

@@ -1,0 +1,82 @@
+﻿@using System.Text.Json
+@inject IWebHostEnvironment Env
+@{
+    ViewData["Title"] = "Görsel Kaynakları";
+
+    List<JsonElement> Oku(params string[] parcalar)
+    {
+        var yol = System.IO.Path.Combine(new[] { Env.WebRootPath }.Concat(parcalar).ToArray());
+        if (!System.IO.File.Exists(yol)) return new List<JsonElement>();
+        using var belge = JsonDocument.Parse(System.IO.File.ReadAllText(yol));
+        return belge.RootElement.ValueKind == JsonValueKind.Array
+            ? belge.RootElement.EnumerateArray().Select(e => e.Clone()).ToList()
+            : new List<JsonElement> { belge.RootElement.Clone() };
+    }
+    string Al(JsonElement e, string ad) => e.TryGetProperty(ad, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
+
+    var bolumler = new[]
+    {
+        (Baslik: "Şehir fotoğrafları", Sutun: "Şehir", Liste: Oku("images", "sehirler", "wiki", "kaynaklar.json")),
+        (Baslik: "Yemek fotoğrafları", Sutun: "Yemek", Liste: Oku("images", "yemekler", "wiki", "kaynaklar.json"))
+    };
+}
+
+<div class="container py-5" style="max-width: 1000px;">
+    <h1 class="fw-bold mb-3">Görsel Kaynakları</h1>
+    <p class="text-muted mb-4">
+        Sitedeki şehir ve yöresel yemek fotoğraflarının çoğu <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>'tan,
+        özgür lisanslarla alınmıştır. Fotoğrafları çeken kişiler ve lisansları aşağıda listelenmiştir.
+        Görseller küçültülerek kullanılmıştır.
+    </p>
+
+    @foreach (var bolum in bolumler)
+    {
+        <h2 class="h4 fw-bold mt-5 mb-3">@bolum.Baslik <span class="text-muted fs-6 fw-normal">(@bolum.Liste.Count)</span></h2>
+        @if (!bolum.Liste.Any())
+        {
+            <div class="alert alert-light border">Henüz kaynak bilgisi eklenmemiş.</div>
+            continue;
+        }
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th style="width:90px"></th>
+                        <th>@bolum.Sutun</th>
+                        <th>Fotoğraf</th>
+                        <th>Yazar</th>
+                        <th>Lisans</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var k in bolum.Liste.OrderBy(x => Al(x, "sehir")).ThenBy(x => Al(x, "yemek")))
+                    {
+                        var lisansUrl = Al(k, "lisansUrl");
+                        <tr>
+                            <td><img src="@Al(k, "resim")" alt="" loading="lazy" style="width:80px;height:54px;object-fit:cover" class="rounded" /></td>
+                            <td>
+                                <strong>@Al(k, "yemek")</strong>
+                                @if (!string.IsNullOrEmpty(Al(k, "sehir")))
+                                {
+                                    <br /><small class="text-muted">@Al(k, "sehir")</small>
+                                }
+                            </td>
+                            <td><a href="@Al(k, "sayfa")" target="_blank" rel="noopener" class="small">@Al(k, "dosya")</a></td>
+                            <td class="small">@(string.IsNullOrWhiteSpace(Al(k, "yazar")) ? "Belirtilmemiş" : Al(k, "yazar"))</td>
+                            <td class="small">
+                                @if (!string.IsNullOrEmpty(lisansUrl))
+                                {
+                                    <a href="@lisansUrl" target="_blank" rel="noopener">@Al(k, "lisans")</a>
+                                }
+                                else
+                                {
+                                    @Al(k, "lisans")
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

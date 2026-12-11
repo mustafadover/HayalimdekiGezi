@@ -99,11 +99,10 @@ namespace HayalimdekiGezi.Controllers
             return View("Index", await _db.Ulasimlar.ToListAsync());
         }
         // GET: Ulasim/Edit/5
+        // Ayrı bir düzenleme sayfası yok; düzenleme listedeki panelden yapılır.
         public IActionResult Edit(int id)
         {
-            var ulasim = _db.Ulasimlar.Find(id);
-            if (ulasim == null) return NotFound();
-            return View(ulasim);
+            return RedirectToAction(nameof(Index));
         }
 
         // POST: Ulasim/Edit/5
@@ -117,7 +116,11 @@ namespace HayalimdekiGezi.Controllers
                 _db.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(ulasim);
+
+            // Doğrulama hatası: olmayan Edit sayfası yerine listeye dön ve hatayı göster
+            TempData["UlasimHata"] = "Rota güncellenemedi: " + string.Join(" ",
+                ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
@@ -130,6 +133,22 @@ namespace HayalimdekiGezi.Controllers
                 return NotFound();
 
             ulasim.IsActive = false;
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // Pasife alınmış (silinmiş) rotayı yeniden ziyaretçilere açar
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Yayinla(int id)
+        {
+            var ulasim = await _db.Ulasimlar.FindAsync(id);
+
+            if (ulasim == null)
+                return NotFound();
+
+            ulasim.IsActive = true;
             await _db.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));

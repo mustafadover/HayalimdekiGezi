@@ -44,7 +44,7 @@
             {
                 <div class="col yemek-karti-kolon">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
-                        <img src="@(!string.IsNullOrEmpty(yemek.ResimUrl) ? yemek.ResimUrl : "/images/yemekler/varsayilan.jpg")"
+                        <img loading="lazy" src="@(!string.IsNullOrEmpty(yemek.ResimUrl) ? yemek.ResimUrl : "/images/yemekler/varsayilan.jpg")"
                              class="card-img-top"
                              alt="@yemek.YemekAdi"
                              style="height: 220px; object-fit: cover;">

@@ -182,8 +182,10 @@ namespace HayalimdekiGezi.Controllers
                 throw;
             }
 
+            // Önerilerde konum yok: admin'i haritadan konum seçebileceği düzenleme sayfasına gönder
+            TempData["IlceBilgi"] = "Öneri onaylandı ve yayınlandı. Rota haritasında görünmesi için lütfen haritadan konumunu seçip kaydedin.";
             return RedirectToAction(
-                "Details", "Ilce", new { id = yeniYer.Id });
+                "Edit", "Ilce", new { id = yeniYer.Id });
         }
 
         [HttpGet]

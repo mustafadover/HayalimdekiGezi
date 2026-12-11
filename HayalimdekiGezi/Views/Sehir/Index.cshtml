@@ -25,7 +25,7 @@
         {
             <div class="col sehir-karti" data-isim="@item.Adi">
                 <div class="card h-100 shadow-sm border-0">
-                    <img src="@(!string.IsNullOrEmpty(item.ResimUrl) ? item.ResimUrl : "/images/sehirler/varsayilan.jpg")"
+                    <img loading="lazy" src="@(!string.IsNullOrEmpty(item.ResimUrl) ? item.ResimUrl : "/images/sehirler/varsayilan.jpg")"
                          class="card-img-top"
                          alt="@item.Adi"
                          style="height: 200px; object-fit: cover;">

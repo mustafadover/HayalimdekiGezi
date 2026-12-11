@@ -1,0 +1,25 @@
+﻿@{
+    var kod = (int)(ViewBag.Kod ?? 500);
+    var bulunamadi = kod == 404;
+    ViewData["Title"] = bulunamadi ? "Sayfa bulunamadı" : "Bir sorun oluştu";
+}
+
+<div class="container py-5 text-center" style="max-width: 560px;">
+    <div class="display-1 fw-bold text-primary mb-2">@kod</div>
+    <h1 class="h3 fw-bold mb-3">
+        @(bulunamadi ? "Aradığın sayfa bulunamadı" : "Bir sorun oluştu")
+    </h1>
+    <p class="text-muted mb-4">
+        @(bulunamadi
+            ? "Sayfa taşınmış, silinmiş ya da adres yanlış yazılmış olabilir."
+            : "İsteğin şu anda yerine getirilemedi. Lütfen biraz sonra tekrar dene.")
+    </p>
+    <div class="d-flex gap-2 justify-content-center">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary rounded-pill px-4">
+            <i class="bi bi-house-door me-1"></i> Ana sayfaya dön
+        </a>
+        <a asp-controller="Ilce" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-geo-alt me-1"></i> Bölgelere göz at
+        </a>
+    </div>
+</div>

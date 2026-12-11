@@ -1,5 +1,6 @@
 ﻿@{
     Layout = "_Layout";
+    ViewData["Title"] = "Giriş Yap";
 }
 
 <div class="container mt-5">
@@ -24,9 +25,15 @@
                         </div>
 
                         <div class="text-danger mb-3" asp-validation-summary="ModelOnly"></div>
+                        @if (TempData["GirisHata"] is string girisHata)
+                        {
+                            <div class="text-danger mb-3">@girisHata</div>
+                        }
 
                         <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
                     </form>
+
+                    <partial name="_GoogleButonu" model="@((string?)ViewBag.ReturnUrl)" />
 
                     <p class="text-center mt-3 mb-0">
                         Hesabın yok mu?

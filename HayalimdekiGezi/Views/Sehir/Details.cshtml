@@ -58,9 +58,38 @@
             <hr />
             <div class="mb-2">
                 <h4 class="text-dark fw-bold"><i class="bi bi-compass text-success"></i> Gezilecek Yerler</h4>
-                <p class="text-muted lh-base">
-                    @(string.IsNullOrEmpty(Model.GezilecekYerler) ? "Gezilecek yerler rehberi henüz hazırlanmadı." : Model.GezilecekYerler)
-                </p>
+                @{
+                    var rehberYerleri = ViewBag.Bolgeler as List<HayalimdekiGezi.Models.Ilce> ?? new List<HayalimdekiGezi.Models.Ilce>();
+                    const int gosterilecek = 12;
+                }
+                @if (!string.IsNullOrEmpty(Model.GezilecekYerler))
+                {
+                    <p class="text-muted lh-base mb-3"><span class="fw-semibold text-dark">Öne çıkanlar:</span> @Model.GezilecekYerler</p>
+                }
+                @if (rehberYerleri.Any())
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var yer in rehberYerleri.Take(gosterilecek))
+                        {
+                            <a asp-controller="Ilce" asp-action="Details" asp-route-id="@yer.Id"
+                               class="badge rounded-pill text-bg-light border text-decoration-none fw-normal px-3 py-2"
+                               title="@yer.Aciklama">
+                                <i class="bi bi-geo-alt text-danger me-1"></i>@yer.IlceAdi
+                            </a>
+                        }
+                        @if (rehberYerleri.Count > gosterilecek)
+                        {
+                            <button type="button" class="badge rounded-pill text-bg-primary border-0 px-3 py-2"
+                                    onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('location-tab')).show()">
+                                +@(rehberYerleri.Count - gosterilecek) yer daha
+                            </button>
+                        }
+                    </div>
+                }
+                else if (string.IsNullOrEmpty(Model.GezilecekYerler))
+                {
+                    <p class="text-muted lh-base">Gezilecek yerler rehberi henüz hazırlanmadı.</p>
+                }
             </div>
         </div>
 
@@ -76,7 +105,7 @@
                                 <div class="row g-0 h-100">
                                     <div class="col-4">
                                         <img src="@(!string.IsNullOrEmpty(yemek.ResimUrl) ? yemek.ResimUrl : "/images/yemekler/varsayilan.jpg")"
-                                             class="img-fluid h-100 w-100"
+                                             class="img-fluid h-100 w-100" loading="lazy"
                                              alt="@yemek.YemekAdi"
                                              style="object-fit: cover; min-height: 120px;">
                                     </div>
@@ -126,7 +155,7 @@
                                 <div class="card-body d-flex flex-column justify-content-between py-3">
                                     <div class="mb-3">
                                         <h5 class="card-title mb-1 fw-bold text-dark">@bolge.IlceAdi</h5>
-                                        <small class="text-muted">Bölge Kodu: <code class="text-secondary">#@bolge.IlceKodu</code></small>
+                                        <small class="text-muted lh-sm d-block">@(string.IsNullOrWhiteSpace(bolge.Aciklama) || bolge.Aciklama.Trim() == "-" ? "Detaylar için inceleyin." : bolge.Aciklama)</small>
                                     </div>
                                     <div class="text-end">
                                         <a asp-controller="Ilce" asp-action="Details" asp-route-id="@bolge.Id" class="btn btn-outline-primary btn-sm rounded-pill px-3">

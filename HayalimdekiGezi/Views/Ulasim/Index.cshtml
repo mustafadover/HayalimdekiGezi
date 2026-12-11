@@ -12,15 +12,25 @@
             <h2 class="fw-bold text-dark mb-0">Ulaşım ve Akıllı Rota Planlayıcı</h2>
             <p class="text-muted mb-0">Hangi şehre, hangi ulaşım aracıyla, ne kadar sürede ve bütçeyle seyahat edeceğinizi planlayın.</p>
         </div>
-        <div>
-            <button class="btn btn-primary btn-lg px-4 rounded-3 shadow-sm fw-semibold" type="button" onclick="prepareCreateForm()">
-                <i class="bi bi-plus-circle-fill me-2"></i> Yeni Rota Ekle
-            </button>
-        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div>
+                <button class="btn btn-primary btn-lg px-4 rounded-3 shadow-sm fw-semibold" type="button" onclick="prepareCreateForm()">
+                    <i class="bi bi-plus-circle-fill me-2"></i> Yeni Rota Ekle
+                </button>
+            </div>
+        }
     </div>
+
+    @if (TempData["UlasimHata"] is string ulasimHata)
+    {
+        <div class="alert alert-danger rounded-3" role="alert">@ulasimHata</div>
+    }
 
     @await Html.PartialAsync("~/Views/Rota/_Planlayici.cshtml")
 
+    @if (User.IsInRole("Admin"))
+    {
     <div class="collapse mb-5 @(ViewBag.DinamikPanelAcik == true ? "show" : "")" id="collapseCreateForm">
         <div class="card border-0 shadow rounded-4 p-4 bg-light-subtle border-top border-primary border-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -155,12 +165,13 @@
             </form>
         </div>
     </div>
+    }
 
     <div class="row">
         <div class="col-12">
             @foreach (var item in Model)
             {
-                <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+                <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="@(item.IsActive ? "" : "opacity: .6;")">
                     <div class="card-body p-4 bg-white border-start border-primary border-5">
                         <div class="row align-items-center">
 
@@ -172,6 +183,10 @@
                                     <div style="max-width: 70%;">
                                         <div class="fw-bold text-dark fs-5 text-truncate">@item.KalkisYeri <i class="bi bi-arrow-right text-primary mx-1"></i> @item.VarisYeri</div>
                                         <span class="badge bg-light text-secondary border mt-1">Popüler Rota</span>
+                                        @if (!item.IsActive)
+                                        {
+                                            <span class="badge bg-secondary mt-1"><i class="bi bi-eye-slash me-1"></i>Pasif – ziyaretçilere görünmüyor</span>
+                                        }
                                     </div>
                                 </div>
 
@@ -270,19 +285,35 @@
                         }
                     </div>
 
+                    @if (User.IsInRole("Admin"))
+                    {
                     <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-light border-top">
                         <span class="text-muted small me-auto"><i class="bi bi-gear-fill me-1"></i> Rota Yönetimi</span>
 
                         <button class="btn btn-sm btn-white border shadow-sm rounded-3 px-3 fw-medium text-dark"
-                                onclick="prepareEditForm(@item.Id, '@item.KalkisYeri', '@item.VarisYeri', @item.MesafeKm, '@item.OrtalamaMaliyet', '@item.SureKisisel', '@item.SureOtobus', '@item.SureUcak', '@item.SureVapur', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SihirbazOnerisi ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.KritikUyari ?? ""))')">
+                                onclick="prepareEditForm(@item.Id, '@Html.Raw(JavaScriptEncoder.Default.Encode(item.KalkisYeri))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.VarisYeri))', @item.MesafeKm, '@Html.Raw(JavaScriptEncoder.Default.Encode(item.OrtalamaMaliyet))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SureKisisel))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SureOtobus))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SureUcak ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SureVapur ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.SihirbazOnerisi ?? ""))', '@Html.Raw(JavaScriptEncoder.Default.Encode(item.KritikUyari ?? ""))', @(item.IsActive ? "true" : "false"))">
                             <i class="bi bi-pencil-square text-warning me-1"></i> Düzenle
                         </button>
 
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-white border shadow-sm rounded-3 px-3 fw-medium text-danger"
-                           onclick="return confirm('@item.KalkisYeri -> @item.VarisYeri rotasını silmek istediğinize emin misiniz?')">
-                            <i class="bi bi-trash3-fill me-1"></i> Sil
-                        </a>
+                        @if (item.IsActive)
+                        {
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('@Html.Raw(JavaScriptEncoder.Default.Encode(item.KalkisYeri + " -> " + item.VarisYeri)) rotasını silmek istediğinize emin misiniz?')">
+                                <button type="submit" class="btn btn-sm btn-white border shadow-sm rounded-3 px-3 fw-medium text-danger">
+                                    <i class="bi bi-trash3-fill me-1"></i> Sil
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Yayinla" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success shadow-sm rounded-3 px-3 fw-medium">
+                                    <i class="bi bi-eye me-1"></i> Yeniden yayınla
+                                </button>
+                            </form>
+                        }
                     </div>
+                    }
 
                 </div>
             }
@@ -291,6 +322,8 @@
 </div>
 
 @section Scripts {
+    @if (User.IsInRole("Admin"))
+    {
     <script>
         var formBS = new bootstrap.Collapse(document.getElementById('collapseCreateForm'), { toggle: false });
 
@@ -303,6 +336,7 @@
 
             // Tüm inputları sıfırla
             document.getElementById('input_Id').value = "0";
+            document.getElementById('input_IsActive').checked = true;
             document.getElementById('input_KalkisYeri').value = "";
             document.getElementById('input_VarisYeri').value = "";
             document.getElementById('input_MesafeKm').value = "";
@@ -319,7 +353,7 @@
         }
 
         // Düzenleme Moduna Geçiş (Karttaki verileri forma basar)
-        function prepareEditForm(id, kalkis, varis, mesafe, maliyet, kisisel, otobus, ucak, vapur, öneri, uyari) {
+        function prepareEditForm(id, kalkis, varis, mesafe, maliyet, kisisel, otobus, ucak, vapur, öneri, uyari, aktif) {
             document.getElementById('rotaForm').action = '/Ulasim/Edit';
             document.getElementById('formPanelTitle').innerText = '📝 Rotayı Düzenleme Paneli';
             document.getElementById('btnSubmitForm').innerText = '🔄 Verileri Güncelle';
@@ -337,9 +371,11 @@
             document.getElementById('input_SureVapur').value = vapur;
             document.getElementById('input_SihirbazOnerisi').value = öneri;
             document.getElementById('input_KritikUyari').value = uyari;
+            document.getElementById('input_IsActive').checked = aktif;
 
             formBS.show();
             document.getElementById('collapseCreateForm').scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+    }
 }

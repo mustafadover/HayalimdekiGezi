@@ -56,7 +56,7 @@
 <body>
 
     <header class="sticky-header">
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow py-3">
+        <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow py-3">
             <div class="container">
                 <a class="navbar-brand fw-bold text-dark fs-4" asp-controller="Home" asp-action="Index">
                     <i class="bi bi-compass-fill text-primary"></i> Hayalimdeki<span class="text-primary">Gezi</span>
@@ -64,7 +64,7 @@
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                <div class="navbar-collapse collapse d-xl-inline-flex justify-content-end">
                     <ul class="navbar-nav gap-1 text-nowrap">
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Anasayfa</a></li>
                         <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Sehir" asp-action="Index"><i class="bi bi-building me-1"></i> Şehirler</a></li>
@@ -130,6 +130,8 @@
                 <div class="d-flex gap-4">
                     <a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">Anasayfa</a>
                     <a asp-controller="Ulasim" asp-action="Index" asp-fragment="rotaPlanlayici" class="text-secondary text-decoration-none hover-text-primary">Ulaşım ve Rota</a>
+                    <a asp-controller="Home" asp-action="Privacy" class="text-secondary text-decoration-none hover-text-primary">Gizlilik</a>
+                    <a asp-controller="Home" asp-action="GorselKaynaklari" class="text-secondary text-decoration-none hover-text-primary">Görsel Kaynakları</a>
                 </div>
             </div>
         </div>

@@ -1,0 +1,812 @@
+[
+    {
+        "yemek":  "Adana",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/adana.jpg",
+        "dosya":  "Varda Demiryolu Koprusu.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Varda_Demiryolu_Koprusu.jpg",
+        "yazar":  "MUSTAFA TOR",
+        "lisans":  "CC BY-SA 2.5",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    {
+        "yemek":  "Adıyaman",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/adiyaman.jpg",
+        "dosya":  "Adiyaman, Turkey 02.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Adiyaman,_Turkey_02.jpg",
+        "yazar":  "Bernard Gagnon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Afyonkarahisar",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/afyonkarahisar.jpg",
+        "dosya":  "Burgberg Afyonkarahisar 02.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Burgberg_Afyonkarahisar_02.jpg",
+        "yazar":  "Ingeborg Simon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Ağrı",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/agri.jpg",
+        "dosya":  "00 3411 İshak Paşa Sarayı - Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:00_3411_%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_-_Turkey.jpg",
+        "yazar":  "W. Bulach",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Amasya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/amasya.jpg",
+        "dosya":  "Amasya\u0027ya bakış.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Amasya%27ya_bak%C4%B1%C5%9F.JPG",
+        "yazar":  "Kullanıcı:Selçuk Bağrışen",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Ankara",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/ankara.jpg",
+        "dosya":  "Ankara Kalesi\u0027nden şehir panoraması.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ankara_Kalesi%27nden_%C5%9Fehir_panoramas%C4%B1.JPG",
+        "yazar":  "Bjørn Christian Tørrissen",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Antalya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/antalya.jpg",
+        "dosya":  "Falezlerden Antalya Konyaaltı Plajına doğru bir görünüm.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+        "yazar":  "Esginmurat",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Artvin",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/artvin.jpg",
+        "dosya":  "Artvin city.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Artvin_city.jpg",
+        "yazar":  "Utancan",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Aydın",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/aydin.jpg",
+        "dosya":  "Kusadasi Hafen Apr2005.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kusadasi_Hafen_Apr2005.jpg",
+        "yazar":  "",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Balıkesir",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/balikesir.jpg",
+        "dosya":  "General view of Ayvalık (cropped).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:General_view_of_Ayval%C4%B1k_(cropped).jpg",
+        "yazar":  "Maurice Flesier",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Bilecik",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bilecik.jpg",
+        "dosya":  "Bilecik.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Bilecik.jpg",
+        "yazar":  "Samet Berber",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Bingöl",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bingol.jpg",
+        "dosya":  "Bingolcitycenter.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Bingolcitycenter.jpg",
+        "yazar":  "Bingolll",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Bitlis",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bitlis.jpg",
+        "dosya":  "Bêdlis.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:B%C3%AAdlis.jpg",
+        "yazar":  "Dûrzan",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Bolu",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bolu.jpg",
+        "dosya":  "TR Bolu asv2021-10 img23 Beyazıt Mosque.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:TR_Bolu_asv2021-10_img23_Beyaz%C4%B1t_Mosque.jpg",
+        "yazar":  "A.Savin",
+        "lisans":  "FAL",
+        "lisansUrl":  "http://artlibre.org/licence/lal/en"
+    },
+    {
+        "yemek":  "Burdur",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/burdur.jpg",
+        "dosya":  "Burdur manzara - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Burdur_manzara_-_panoramio.jpg",
+        "yazar":  "Nihat1988",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Bursa",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bursa.jpg",
+        "dosya":  "71 Bursa la Grande Moschea.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:71_Bursa_la_Grande_Moschea.jpg",
+        "yazar":  "Beñat Irasuegi",
+        "lisans":  "CC BY-SA 2.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+        "yemek":  "Çanakkale",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/canakkale.jpg",
+        "dosya":  "1915 Çanakkale Bridge1.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:1915_%C3%87anakkale_Bridge1.JPG",
+        "yazar":  "Glabb",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Çankırı",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/cankiri.jpg",
+        "dosya":  "General view of Çankırı.jpeg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:General_view_of_%C3%87ank%C4%B1r%C4%B1.jpeg",
+        "yazar":  "XperfectTR",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Çorum",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/corum.jpg",
+        "dosya":  "CorumMuseum1.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:CorumMuseum1.jpg",
+        "yazar":  "Klaus-Peter Simon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Denizli",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/denizli.jpg",
+        "dosya":  "Pamukkale Traventines, Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Pamukkale_Traventines,_Turkey.jpg",
+        "yazar":  "Juicybear213",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Diyarbakır",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/diyarbakir.jpg",
+        "dosya":  "Diyarbakır Surları, Diyarbakır Turkey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Surlar%C4%B1,_Diyarbak%C4%B1r_Turkey.jpg",
+        "yazar":  "İbrahimtrn00",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Edirne",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/edirne.jpg",
+        "dosya":  "Selimiye Mosque and The Statue of Architect Sinan - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Selimiye_Mosque_and_The_Statue_of_Architect_Sinan_-_panoramio.jpg",
+        "yazar":  "Tevfik Teker",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Elazığ",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/elazig.jpg",
+        "dosya":  "Elazig Izzetpascha-Moschee.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Elazig_Izzetpascha-Moschee.jpg",
+        "yazar":  "Klaus-Peter Simon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Erzincan",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/erzincan.jpg",
+        "dosya":  "Erzincanmerkezi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Erzincanmerkezi.jpg",
+        "yazar":  "Erzincann",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Erzurum",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/erzurum.jpg",
+        "dosya":  "Erzurum, Turkey - panoramio (14).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Erzurum,_Turkey_-_panoramio_(14).jpg",
+        "yazar":  "Ben Bender",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Eskişehir",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/eskisehir.jpg",
+        "dosya":  "Eskişehir Porsuk Çayı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Eski%C5%9Fehir_Porsuk_%C3%87ay%C4%B1.jpg",
+        "yazar":  "Raicem",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Gaziantep",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/gaziantep.jpg",
+        "dosya":  "AntepCastleView.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:AntepCastleView.jpg",
+        "yazar":  "Vav",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Giresun",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/giresun.jpg",
+        "dosya":  "Giresun - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Giresun_-_panoramio.jpg",
+        "yazar":  "Korkut Tas",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Gümüşhane",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/gumushane.jpg",
+        "dosya":  "Gümüşhane Genel.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:G%C3%BCm%C3%BC%C5%9Fhane_Genel.JPG",
+        "yazar":  "Ghanevalilik",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Hakkari",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/hakkari.jpg",
+        "dosya":  "Hakkari.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Hakkari.jpg",
+        "yazar":  "VOA",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Hatay",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/hatay.jpg",
+        "dosya":  "Antioch Saint Pierre Church Front.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Antioch_Saint_Pierre_Church_Front.JPG",
+        "yazar":  "Volkan Hatem",
+        "lisans":  "CC BY 2.5",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+        "yemek":  "Isparta",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/isparta.jpg",
+        "dosya":  "DaglardanIsparta.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:DaglardanIsparta.jpg",
+        "yazar":  "Isparta at Turkish Wikipedia",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Mersin",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/mersin.jpg",
+        "dosya":  "Korykos - Kızkalesi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Korykos_-_K%C4%B1zkalesi.jpg",
+        "yazar":  "Zeynel Cebeci",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "İstanbul",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/istanbul.jpg",
+        "dosya":  "Bosphorus Bridge (235499411).jpeg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_(235499411).jpeg",
+        "yazar":  "Alexxx Malev",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "İzmir",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/izmir.jpg",
+        "dosya":  "İzmir Clock Tower, December 2018.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C4%B0zmir_Clock_Tower,_December_2018.jpg",
+        "yazar":  "BSRF",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kars",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kars.jpg",
+        "dosya":  "20110419 Tas Kopru bridge Kars Turkey Panorama.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:20110419_Tas_Kopru_bridge_Kars_Turkey_Panorama.jpg",
+        "yazar":  "Ggia",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kastamonu",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kastamonu.jpg",
+        "dosya":  "Kastamonu Kalesi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kastamonu_Kalesi.jpg",
+        "yazar":  "Acar54",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kayseri",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kayseri.jpg",
+        "dosya":  "Fortress of Kayseri 01.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Fortress_of_Kayseri_01.jpg",
+        "yazar":  "Bernard Gagnon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kırklareli",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kirklareli.jpg",
+        "dosya":  "Kırklareli Arasta.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:K%C4%B1rklareli_Arasta.jpg",
+        "yazar":  "Morphosis at Turkish Wikipedia",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Kırşehir",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kirsehir.jpg",
+        "dosya":  "Cacabey.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Cacabey.jpg",
+        "yazar":  "Omur Tanyel",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kocaeli",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kocaeli.jpg",
+        "dosya":  "Izmit genel.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Izmit_genel.jpg",
+        "yazar":  "Ucandairebaskani",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Konya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/konya.jpg",
+        "dosya":  "Konya 21 (cropped).JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Konya_21_(cropped).JPG",
+        "yazar":  "Perencal",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Kütahya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kutahya.jpg",
+        "dosya":  "Kütahya Germiyan Konakları evleri.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:K%C3%BCtahya_Germiyan_Konaklar%C4%B1_evleri.jpg",
+        "yazar":  "SusamCocuk",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Malatya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/malatya.jpg",
+        "dosya":  "Günpınar Waterfall Nature Park, Malatya, Darende.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:G%C3%BCnp%C4%B1nar_Waterfall_Nature_Park,_Malatya,_Darende.jpg",
+        "yazar":  "Meira2020",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Manisa",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/manisa.jpg",
+        "dosya":  "Manisa Muradiye Camii Muradiye Camii side to southwest 6124.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Manisa_Muradiye_Camii_Muradiye_Camii_side_to_southwest_6124.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kahramanmaraş",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kahramanmaras.jpg",
+        "dosya":  "Kahramanmaraş city center.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kahramanmara%C5%9F_city_center.jpg",
+        "yazar":  "Myrat",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Mardin",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/mardin.jpg",
+        "dosya":  "Mardin, Mardin Merkez-Mardin, Turkey - panoramio (1).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Mardin,_Mardin_Merkez-Mardin,_Turkey_-_panoramio_(1).jpg",
+        "yazar":  "Ben Bender",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Muğla",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/mugla.jpg",
+        "dosya":  "Muğla 22.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Mu%C4%9Fla_22.JPG",
+        "yazar":  "Perencal",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Muş",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/mus.jpg",
+        "dosya":  "Mush 1213.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Mush_1213.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Nevşehir",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/nevsehir.jpg",
+        "dosya":  "Nevsehirpanorama.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Nevsehirpanorama.jpg",
+        "yazar":  "NuriCanY",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Niğde",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/nigde.jpg",
+        "dosya":  "Nigde Kale 1228.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Nigde_Kale_1228.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Ordu",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/ordu.jpg",
+        "dosya":  "Ordu boztepe - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ordu_boztepe_-_panoramio.jpg",
+        "yazar":  "Öner Akgün",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Rize",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/rize.jpg",
+        "dosya":  "ArchBridgeOverFirtinaDeresi@Rize-Turkey-1.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:ArchBridgeOverFirtinaDeresi@Rize-Turkey-1.JPG",
+        "yazar":  "Dr. Zeynel Cebeci",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+        "yemek":  "Sakarya",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/sakarya.jpg",
+        "dosya":  "Adapazarı-Sakarya Panorama.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Adapazar%C4%B1-Sakarya_Panorama.jpg",
+        "yazar":  "Acar54",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Samsun",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/samsun.jpg",
+        "dosya":  "Samsun - panoramio (11).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Samsun_-_panoramio_(11).jpg",
+        "yazar":  "sami yılmaz",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Siirt",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/siirt.jpg",
+        "dosya":  "Siirt Ulu Camii 1543.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Siirt_Ulu_Camii_1543.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Sinop",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/sinop.jpg",
+        "dosya":  "Sinop Overview 2009.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Sinop_Overview_2009.JPG",
+        "yazar":  "Bjørn Christian Tørrissen",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Sivas",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/sivas.jpg",
+        "dosya":  "Gök medrese - Sivas - Turquie.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:G%C3%B6k_medrese_-_Sivas_-_Turquie.jpg",
+        "yazar":  "Alexjes98",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Tekirdağ",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/tekirdag.jpg",
+        "dosya":  "Tekirdağ Sahil... - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tekirda%C4%9F_Sahil..._-_panoramio.jpg",
+        "yazar":  "Sinan Şahin",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Tokat",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/tokat.jpg",
+        "dosya":  "Tokat panorama 2012.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Tokat_panorama_2012.JPG",
+        "yazar":  "Lubunya",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Trabzon",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/trabzon.jpg",
+        "dosya":  "Altındere Valley Park \u0026 Sümela Monestry.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Alt%C4%B1ndere_Valley_Park_%26_S%C3%BCmela_Monestry.jpg",
+        "yazar":  "Frhtmst",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Tunceli",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/tunceli.jpg",
+        "dosya":  "Dêrsim.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:D%C3%AArsim.jpg",
+        "yazar":  "Dûrzan Cîrano",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Şanlıurfa",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/sanliurfa.jpg",
+        "dosya":  "Balikli Göl 03.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Balikli_G%C3%B6l_03.jpg",
+        "yazar":  "Bernard Gagnon",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Uşak",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/usak.jpg",
+        "dosya":  "Uşak Eski Evleri 6.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:U%C5%9Fak_Eski_Evleri_6.jpg",
+        "yazar":  "Hamdigumus",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Van",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/van.jpg",
+        "dosya":  "Akdamar Island on Lake Van with the Armenian Church of the Holy Cross and Mount Artos in the background.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Akdamar_Island_on_Lake_Van_with_the_Armenian_Church_of_the_Holy_Cross_and_Mount_Artos_in_the_background.jpg",
+        "yazar":  "Bryce Edwards",
+        "lisans":  "CC BY 2.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+        "yemek":  "Yozgat",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/yozgat.jpg",
+        "dosya":  "Ormancıların Emekleri Burada - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ormanc%C4%B1lar%C4%B1n_Emekleri_Burada_-_panoramio.jpg",
+        "yazar":  "AHMET AKGÜL",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Zonguldak",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/zonguldak.jpg",
+        "dosya":  "Zonguldak 51.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Zonguldak_51.jpg",
+        "yazar":  "İncelemeelemani",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Aksaray",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/aksaray.jpg",
+        "dosya":  "Ihlara Valley - panoramio (31).jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ihlara_Valley_-_panoramio_(31).jpg",
+        "yazar":  "Tevfik Teker",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Bayburt",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bayburt.jpg",
+        "dosya":  "BayburtKalesi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:BayburtKalesi.jpg",
+        "yazar":  "Steven Isaacson from Somerville, MA, USA",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Karaman",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/karaman.jpg",
+        "dosya":  "Karaman 4862.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Karaman_4862.jpg",
+        "yazar":  "Dosseman",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Kırıkkale",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kirikkale.jpg",
+        "dosya":  "Kırıkkale 1 (2013) - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:K%C4%B1r%C4%B1kkale_1_(2013)_-_panoramio.jpg",
+        "yazar":  "71ergun",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Batman",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/batman.jpg",
+        "dosya":  "+F249.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%2BF249.jpg",
+        "yazar":  "Ferhat 72 at Turkish Wikipedia",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Şırnak",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/sirnak.jpg",
+        "dosya":  "Şırnak şehir görünümü.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:%C5%9E%C4%B1rnak_%C5%9Fehir_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+        "yazar":  "Zmangeldi",
+        "lisans":  "CC BY-SA 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+        "yemek":  "Bartın",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/bartin.jpg",
+        "dosya":  "Bartin SehirMerkezi.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Bartin_SehirMerkezi.jpg",
+        "yazar":  "Wixama",
+        "lisans":  "CC BY 4.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+        "yemek":  "Ardahan",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/ardahan.jpg",
+        "dosya":  "Ardahan.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Ardahan.JPG",
+        "yazar":  "Jaba1977",
+        "lisans":  "Attribution",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Iğdır",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/igdir.jpg",
+        "dosya":  "Iğdır ve Ağrı Dağı.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:I%C4%9Fd%C4%B1r_ve_A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1.jpg",
+        "yazar":  "Sabri76",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Yalova",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/yalova.jpg",
+        "dosya":  "Departing Yalova.JPG",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Departing_Yalova.JPG",
+        "yazar":  "Annikat53",
+        "lisans":  "CC BY-SA 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+        "yemek":  "Karabük",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/karabuk.jpg",
+        "dosya":  "Karabuk.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Karabuk.jpg",
+        "yazar":  "Maximus1x2",
+        "lisans":  "CC0",
+        "lisansUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+        "yemek":  "Kilis",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/kilis.jpg",
+        "dosya":  "Kilis city center.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Kilis_city_center.jpg",
+        "yazar":  "Brian Dell",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    },
+    {
+        "yemek":  "Düzce",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/duzce.jpg",
+        "dosya":  "Düzce - panoramio.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:D%C3%BCzce_-_panoramio.jpg",
+        "yazar":  "fatihset",
+        "lisans":  "CC BY 3.0",
+        "lisansUrl":  "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+        "yemek":  "Osmaniye",
+        "sehir":  "",
+        "resim":  "/images/sehirler/wiki/osmaniye.jpg",
+        "dosya":  "Osmaniyenin genel görüntüsü.jpg",
+        "sayfa":  "https://commons.wikimedia.org/wiki/File:Osmaniyenin_genel_g%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg",
+        "yazar":  "tacirci",
+        "lisans":  "Public domain",
+        "lisansUrl":  null
+    }
+]

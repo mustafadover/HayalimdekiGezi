@@ -3,6 +3,7 @@ using HayalimdekiGezi.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Security.Claims;
@@ -13,7 +14,8 @@ using HayalimdekiGezi.ViewModels;
 
 namespace HayalimdekiGezi.Controllers
 {
-    [AllowAnonymous]
+    // Sınıf düzeyinde [AllowAnonymous] yok: aksi halde işlemlerdeki [Authorize] etiketleri geçersiz kalıyordu.
+    // Herkese açık işlemler (Index, Hesapla, YerAra, Paylasim) ayrıca [AllowAnonymous] ile işaretli.
     public class RotaController : Controller
     {
         private readonly IHttpClientFactory _httpClientFactory;
@@ -30,12 +32,15 @@ namespace HayalimdekiGezi.Controllers
             _db = db;
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public IActionResult Index()
         {
             return View();
         }
 
+        [AllowAnonymous]
+        [EnableRateLimiting("RotaServisi")]
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> Hesapla(
@@ -413,6 +418,8 @@ namespace HayalimdekiGezi.Controllers
         private static readonly MemoryCache AramaOnbellegi = new(new MemoryCacheOptions { SizeLimit = 256 });
         private sealed record YerAramaSonucu(string Ad, double Enlem, double Boylam);
 
+        [AllowAnonymous]
+        [EnableRateLimiting("RotaServisi")]
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> YerAra(string? q, CancellationToken cancellationToken)
@@ -430,7 +437,7 @@ namespace HayalimdekiGezi.Controllers
 
             // Geocoding, Directions'tan ayrı bir servis adresi kullanır.
             var adres = _configuration["OpenRouteService:GeocodeUrl"]
-                ?? "https://api.openrouteservice.org/geocode/search";
+                ?? "https://api.heigit.org/pelias/v1/search"; // eski api.openrouteservice.org adresi kapatıldı
             using var istemci = _httpClientFactory.CreateClient();
             istemci.Timeout = TimeSpan.FromSeconds(20);
             using var istek = new HttpRequestMessage(HttpMethod.Get,

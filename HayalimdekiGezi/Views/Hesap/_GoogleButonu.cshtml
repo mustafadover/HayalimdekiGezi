@@ -1,0 +1,21 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model string?
+@inject SignInManager<IdentityUser> SignInManager
+@{
+    // Google anahtarları ayarlanmamışsa buton hiç gösterilmez
+    var googleVar = (await SignInManager.GetExternalAuthenticationSchemesAsync())
+        .Any(s => s.Name == "Google");
+}
+@if (googleVar)
+{
+    <div class="d-flex align-items-center my-3">
+        <hr class="flex-grow-1" />
+        <span class="mx-2 text-muted small">veya</span>
+        <hr class="flex-grow-1" />
+    </div>
+    <form asp-controller="Hesap" asp-action="GoogleIleGiris" asp-route-returnUrl="@Model" method="post">
+        <button type="submit" class="btn btn-outline-dark w-100 rounded-pill">
+            <i class="bi bi-google me-2"></i> Google ile devam et
+        </button>
+    </form>
+}

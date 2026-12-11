@@ -1,4 +1,8 @@
-@model HayalimdekiGezi.Models.Ilce
+﻿@model HayalimdekiGezi.Models.Ilce
+@{
+    var aksiyon = ViewContext.RouteData.Values["action"]?.ToString() ?? "Edit";
+    ViewData["Title"] = aksiyon == "Create" ? "Yeni Bölge Ekle" : "Bölge Düzenle";
+}
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -10,17 +14,21 @@
                     </h5>
                 </div>
                 <div class="card-body p-4 bg-white">
-                    <form asp-action="@(ViewContext.RouteData.Values["action"].ToString())" method="post">
+                    @if (TempData["IlceBilgi"] is string ilceBilgi)
+                    {
+                        <div class="alert alert-info small rounded-3">@ilceBilgi</div>
+                    }
+                    <form asp-action="@(aksiyon)" method="post">
                         @Html.AntiForgeryToken()
                         <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-                        @if (ViewContext.RouteData.Values["action"].ToString() == "Edit")
+                        @if (aksiyon == "Edit")
                         {
                             <input type="hidden" asp-for="Id" />
                             <input type="hidden" asp-for="IlceKodu" />
                         }
 
-                        @if (ViewContext.RouteData.Values["action"].ToString() == "Create")
+                        @if (aksiyon == "Create")
                         {
                             <div class="mb-3">
                                 <label asp-for="SehirId" class="form-label fw-semibold text-secondary">Bağlı Olduğu Şehir</label>
@@ -50,6 +58,41 @@
                             <span asp-validation-for="Aciklama" class="text-danger small"></span>
                         </div>
 
+                        <div class="mb-4">
+                            <label asp-for="Adres" class="form-label fw-semibold text-secondary">Adres</label>
+                            <input asp-for="Adres" class="form-control rounded-3" placeholder="Örn: Kozan, Adana" />
+                            <span asp-validation-for="Adres" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">
+                                Harita Konumu
+                            </label>
+
+                            <p class="small text-muted">
+                                Haritayı yakınlaştırıp yerin araçla ulaşılabilen girişine
+                                veya otoparkına tıklayın. İşaretçiyi sürükleyebilirsiniz.
+                            </p>
+
+                            <input type="hidden" asp-for="Enlem" />
+                            <input type="hidden" asp-for="Boylam" />
+
+                            <div id="konumHaritasi"
+                                 class="rounded-3 border"
+                                 style="height: 350px;"></div>
+
+                            <div id="konumBilgisi" class="small text-muted mt-2"></div>
+
+                            <span asp-validation-for="Enlem" class="text-danger small"></span>
+                            <span asp-validation-for="Boylam" class="text-danger small"></span>
+
+                            <button type="button"
+                                    id="konumuTemizle"
+                                    class="btn btn-sm btn-outline-secondary mt-2">
+                                Konumu Temizle
+                            </button>
+                        </div>
+
                         <div class="d-flex gap-2 justify-content-end border-top pt-3">
                             <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-4">İptal</a>
                             <button type="submit" class="btn btn-sm btn-success rounded-pill px-4">
@@ -62,3 +105,104 @@
         </div>
     </div>
 </div>
+@section Scripts {
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        (() => {
+            const enlemInput = document.getElementById("Enlem");
+            const boylamInput = document.getElementById("Boylam");
+            const bilgi = document.getElementById("konumBilgisi");
+
+            const ondalikAyirici = @Html.Raw(
+                                            System.Text.Json.JsonSerializer.Serialize(
+                                                    System.Globalization.CultureInfo.CurrentCulture
+                                                            .NumberFormat.NumberDecimalSeparator));
+
+            function sayiyaCevir(deger) {
+                if (!deger || !deger.trim()) return null;
+
+                const sayi = Number(deger.replace(",", "."));
+                return Number.isFinite(sayi) ? sayi : null;
+            }
+
+            const enlem = sayiyaCevir(enlemInput.value);
+            const boylam = sayiyaCevir(boylamInput.value);
+
+            const konumVar =
+                enlem !== null && boylam !== null &&
+                enlem >= -90 && enlem <= 90 &&
+                boylam >= -180 && boylam <= 180;
+
+            const harita = L.map("konumHaritasi").setView(
+                konumVar ? [enlem, boylam] : [39, 35],
+                konumVar ? 15 : 6
+            );
+
+            L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    maxZoom: 19,
+                    attribution:
+                        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }
+            ).addTo(harita);
+
+            let isaretci = null;
+
+            function alanlariGuncelle(lat, lng) {
+                enlemInput.value =
+                    lat.toFixed(6).replace(".", ondalikAyirici);
+
+                boylamInput.value =
+                    lng.toFixed(6).replace(".", ondalikAyirici);
+
+                bilgi.textContent =
+                    `Seçilen konum: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            }
+
+            function konumSec(lat, lng) {
+                if (isaretci) {
+                    isaretci.setLatLng([lat, lng]);
+                } else {
+                    isaretci = L.marker(
+                        [lat, lng],
+                        { draggable: true }
+                    ).addTo(harita);
+
+                    isaretci.on("dragend", function () {
+                        const konum = isaretci.getLatLng();
+                        alanlariGuncelle(konum.lat, konum.lng);
+                    });
+                }
+
+                alanlariGuncelle(lat, lng);
+            }
+
+            if (konumVar) {
+                konumSec(enlem, boylam);
+            } else {
+                bilgi.textContent = "Henüz konum seçilmedi.";
+            }
+
+            harita.on("click", function (olay) {
+                konumSec(olay.latlng.lat, olay.latlng.lng);
+            });
+
+            document.getElementById("konumuTemizle")
+                .addEventListener("click", function () {
+                    if (isaretci) {
+                        harita.removeLayer(isaretci);
+                        isaretci = null;
+                    }
+
+                    enlemInput.value = "";
+                    boylamInput.value = "";
+                    bilgi.textContent = "Henüz konum seçilmedi.";
+                });
+        })();
+    </script>
+}

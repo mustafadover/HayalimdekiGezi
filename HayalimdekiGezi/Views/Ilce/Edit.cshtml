@@ -1,4 +1,8 @@
-@model HayalimdekiGezi.Models.Ilce
+﻿@model HayalimdekiGezi.Models.Ilce
+@{
+    var aksiyon = ViewContext.RouteData.Values["action"]?.ToString() ?? "Edit";
+    ViewData["Title"] = aksiyon == "Create" ? "Yeni Bölge Ekle" : "Bölge Düzenle";
+}
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -10,17 +14,21 @@
                     </h5>
                 </div>
                 <div class="card-body p-4 bg-white">
-                    <form asp-action="@(ViewContext.RouteData.Values["action"].ToString())" method="post">
+                    @if (TempData["IlceBilgi"] is string ilceBilgi)
+                    {
+                        <div class="alert alert-info small rounded-3">@ilceBilgi</div>
+                    }
+                    <form asp-action="@(aksiyon)" method="post">
                         @Html.AntiForgeryToken()
                         <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-                        @if (ViewContext.RouteData.Values["action"].ToString() == "Edit")
+                        @if (aksiyon == "Edit")
                         {
                             <input type="hidden" asp-for="Id" />
                             <input type="hidden" asp-for="IlceKodu" />
                         }
 
-                        @if (ViewContext.RouteData.Values["action"].ToString() == "Create")
+                        @if (aksiyon == "Create")
                         {
                             <div class="mb-3">
                                 <label asp-for="SehirId" class="form-label fw-semibold text-secondary">Bağlı Olduğu Şehir</label>
@@ -48,6 +56,12 @@
                             <label asp-for="Aciklama" class="form-label fw-semibold text-secondary">Bölge Açıklaması / Gezi Notları</label>
                             <textarea asp-for="Aciklama" class="form-control rounded-3" rows="3" placeholder="Bu bölge hakkında tanıtıcı bilgiler veya notlar ekleyin..."></textarea>
                             <span asp-validation-for="Aciklama" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Adres" class="form-label fw-semibold text-secondary">Adres</label>
+                            <input asp-for="Adres" class="form-control rounded-3" placeholder="Örn: Kozan, Adana" />
+                            <span asp-validation-for="Adres" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">

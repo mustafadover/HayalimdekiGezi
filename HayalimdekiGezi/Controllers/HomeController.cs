@@ -25,8 +25,10 @@ namespace HayalimdekiGezi.Controllers
                 .Take(3)
                 .ToListAsync();
 
+            // Ana sayfada sadece fotoğrafı olan yemekler gösterilsin
             ViewBag.AnasayfaYemekleri = await _context.Yemekler
                 .AsNoTracking()
+                .Where(y => y.ResimUrl != null && y.ResimUrl != "" && !y.ResimUrl.Contains("varsayilan"))
                 .OrderBy(_ => Guid.NewGuid())
                 .Take(3)
                 .ToListAsync();
@@ -34,7 +36,22 @@ namespace HayalimdekiGezi.Controllers
             return View();
         }
 
+        // Durum kodu sayfası (ör. 404). Program.cs'teki UseStatusCodePagesWithReExecute buraya yönlendirir.
+        [Route("Home/Hata/{kod:int}")]
+        public IActionResult Hata(int kod)
+        {
+            Response.StatusCode = kod;
+            ViewBag.Kod = kod;
+            return View();
+        }
+
         public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        // Wikimedia Commons fotoğraflarının yazar ve lisans bilgileri
+        public IActionResult GorselKaynaklari()
         {
             return View();
         }

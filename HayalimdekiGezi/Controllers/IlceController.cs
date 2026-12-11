@@ -20,10 +20,44 @@ namespace HayalimdekiGezi.Controllers
             _db = db;
         }
 
+        private const int SayfaBoyutu = 25;
+
+        // Sunucu tarafı sayfalama: 1.358 kaydın hepsini tek seferde göndermek yerine
+        // arama/şehir filtresiyle 25'er kayıt listelenir.
         [AllowAnonymous]
-        public IActionResult Index()
+        public IActionResult Index(string? q, int? sehirId, int sayfa = 1)
         {
-            var ilceler = _db.Ilceler.Include(i => i.Sehir).ToList();
+            var sorgu = _db.Ilceler.AsNoTracking().Include(i => i.Sehir).AsQueryable();
+
+            if (sehirId is > 0)
+                sorgu = sorgu.Where(i => i.SehirId == sehirId);
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var aranan = q.Trim();
+                sorgu = sorgu.Where(i => (i.IlceAdi != null && i.IlceAdi.Contains(aranan))
+                                      || (i.Aciklama != null && i.Aciklama.Contains(aranan))
+                                      || (i.Sehir != null && i.Sehir.Adi != null && i.Sehir.Adi.Contains(aranan)));
+            }
+
+            var toplam = sorgu.Count();
+            var sayfaSayisi = Math.Max(1, (int)Math.Ceiling(toplam / (double)SayfaBoyutu));
+            sayfa = Math.Clamp(sayfa, 1, sayfaSayisi);
+
+            var ilceler = sorgu
+                .OrderBy(i => i.Sehir!.Adi)
+                .ThenBy(i => i.IlceAdi)
+                .Skip((sayfa - 1) * SayfaBoyutu)
+                .Take(SayfaBoyutu)
+                .ToList();
+
+            ViewBag.Q = q;
+            ViewBag.SehirId = sehirId;
+            ViewBag.Sayfa = sayfa;
+            ViewBag.SayfaSayisi = sayfaSayisi;
+            ViewBag.Toplam = toplam;
+            ViewBag.SehirSecenekleri = new SelectList(_db.Sehirler.AsNoTracking().OrderBy(s => s.Adi).ToList(), "Id", "Adi", sehirId);
+
             return View(ilceler);
         }
 
@@ -51,6 +85,11 @@ namespace HayalimdekiGezi.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(Ilce ilce)
         {
+            if (ilce.Enlem.HasValue != ilce.Boylam.HasValue)
+            {
+                ModelState.AddModelError(string.Empty, "Konumu haritadan yeniden seçiniz.");
+            }
+
             if (ModelState.IsValid)
             {
                 var sonEklenenLokasyon = _db.Ilceler
@@ -102,6 +141,7 @@ namespace HayalimdekiGezi.Controllers
             {
                 mevcut.IlceAdi = ilce.IlceAdi;
                 mevcut.Aciklama = ilce.Aciklama;
+                mevcut.Adres = ilce.Adres;
                 mevcut.Enlem = ilce.Enlem;
                 mevcut.Boylam = ilce.Boylam;
 
