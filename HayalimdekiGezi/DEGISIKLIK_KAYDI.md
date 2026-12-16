@@ -100,12 +100,18 @@ Konum: proje klasörü (`HayalimdekiGezi\DEGISIKLIK_KAYDI.md`) ve claude.ai'deki
 - **Hata sayfası** (`Views/Shared/Error.cshtml`): İngilizce şablon ve "Development Mode" açıklaması kaldırıldı; 404 sayfasıyla aynı tarzda Türkçe "Bir sorun oluştu" sayfası (ana sayfa / bölgeler düğmeleri, küçük hata kodu).
 - **Şifre değiştirme** (yeni): `HesapController.SifreDegistir` (GET/POST, `[Authorize]`) + `Views/Hesap/SifreDegistir.cshtml`. Mevcut şifre + yeni şifre (2 kez); başarıda oturum yenilenir. Google ile açılmış (şifresiz) hesaplara bilgi mesajı gösterir.
 - **Menü** (`_Layout.cshtml`): giriş yapmış kullanıcıya "Şifre" bağlantısı (Çıkış Yap'ın solunda).
+- **GitHub**: değişiklikler `56c856f` commit'iyle master'a gönderildi ("Yayına alma: Türkçe hata sayfası, şifre değiştirme sayfası, yayın yedeği scripti"). Commit'te gizli dosya yok.
+- **GitHub hesabı yeniden açıldı** (16.12.2026, destek e-postası): giriş yapmamış ziyaretçi profili ve `HayalimdekiGezi` deposunu (Public) görebiliyor. Depo "About" kısmına açıklama ("Türkiye'nin şehirleri, gezilecek yerleri ve yöresel lezzetleri için gezi rehberi") ve site bağlantısı eklendi.
 - Yayınlandı (Build → Publish). Admin şifresi canlı sitede yeni "Şifre" sayfasından güçlü bir şifreyle değiştirildi (16.12.2026). Not: bilgisayardaki LocalDB'de eski şifre duruyor; iki veritabanı artık ayrı.
+- **Deneme hesabı silindi** (canlı veritabanı, Run T-SQL, tek transaction + Id/e-posta/rol kontrolü): `der@den.co` ile ona ait 2 rota planı ve 1 yer önerisi. Kalan kullanıcılar: `admin@hayalimdekigezi.com` (Admin) ve `mustafa.dover@gmail.com` (Google). LocalDB'de deneme hesabı hâlâ duruyor.
+
+## 16 Aralık 2026 – Telefonda menü sorunu
+- Sorun: telefon/tablette "Ulaşım ve Rota" sayfasında üst menü görünmüyordu (diğer sayfalarda vardı).
+- Neden: `_Layout.cshtml` düzeni `body { height: 100vh; overflow: hidden }` + içerik kutusu kendi içinde kayıyordu. Telefonda 100vh adres çubuğu yüzünden ekrandan uzun; menüdeki bağlantı `/Ulasim#rotaPlanlayici` bölüme atlarken sayfanın tamamını da kaydırıp menüyü ekran dışına itiyordu, `overflow: hidden` yüzünden geri kaydırılamıyordu.
+- Çözüm (`_Layout.cshtml`): sayfa normal kayıyor; menü `position: sticky; top: 0` ile üstte sabit; `min-height: 100dvh`; `section[id] { scroll-margin-top: 90px }` (bölüm başlığı menünün altında kalmasın). Alt bilgi artık sayfanın sonunda (kısa sayfalarda yine en altta).
+- Mobil görünümde (375 px) test edildi: kaydırınca menü üstte kalıyor, hamburger menü açılıyor. Yayına alınması için Build → Publish.
 
 ## Bekleyen / ileride yapılabilecekler
-- GitHub destek yanıtını beklemek; hesap açılınca profilin ve HayalimdekiGezi'nin dışarıdan görünürlüğünü kontrol etmek.
-- 3 kullanıcıdan deneme hesaplarını gerekirse silmek.
-- Son değişiklikleri GitHub'a göndermek (`.gitignore`, `Scripts/Yayin_Yedegi_Al.sql`, hata sayfası, şifre değiştirme, `DEGISIKLIK_KAYDI.md`).
 - Kodda değişiklik olunca: Visual Studio → Publish (veritabanı değişikliği varsa ayrıca sunucu veritabanına uygulanmalı).
 - 37 yemeğe kendi fotoğraflarını yüklemek (Yemek düzenleme ekranından).
 - Site ilgi görürse: alan adı (Cloudflare) + MonsterASP Premium.

@@ -12,23 +12,32 @@
     <link rel="stylesheet" href="~/HayalimdekiGezi.styles.css" asp-append-version="true" />
 
     <style>
+            /* Sayfa normal kaydırılır; menü üstte sabit kalır.
+               (Eski 100vh + overflow:hidden düzeni telefonda adres çubuğu ve
+               #rotaPlanlayici gibi bağlantılarla menüyü ekranın dışına itiyordu.) */
             body {
                 display: flex;
                 flex-direction: column;
-                height: 100vh;
-                overflow: hidden;
+                min-height: 100vh;
+                min-height: 100dvh;
                 background-color: #f8f9fa;
             }
 
             .sticky-header {
+                position: sticky;
+                top: 0;
                 flex-shrink: 0;
                 z-index: 1030;
             }
 
             .main-content {
-                flex: 1 1 auto;
-                overflow-y: auto;
+                flex: 1 0 auto;
                 position: relative;
+            }
+
+            /* Bağlantıyla bir bölüme gidilince başlık sabit menünün altında kalmasın */
+            section[id] {
+                scroll-margin-top: 90px;
             }
 
             .sticky-footer {
