@@ -91,6 +91,12 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
+                                   asp-controller="Hesap" asp-action="SifreDegistir" title="Şifre Değiştir">
+                                    <i class="bi bi-key me-1"></i> Şifre
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <form asp-controller="Hesap" asp-action="CikisYap"
                                       method="post" class="m-0">
                                     <button type="submit"

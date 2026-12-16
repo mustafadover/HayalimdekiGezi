@@ -1,4 +1,5 @@
 ﻿using HayalimdekiGezi.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -177,6 +178,60 @@ namespace HayalimdekiGezi.Controllers
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return LocalRedirect(returnUrl);
             return RedirectToAction("Index", "Home");
+        }
+
+        // Giriş yapmış kullanıcının şifresini değiştirmesi
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> SifreDegistir()
+        {
+            var kullanici = await _userManager.GetUserAsync(User);
+            if (kullanici == null) return RedirectToAction(nameof(GirisYap));
+
+            ViewBag.SifreVar = await _userManager.HasPasswordAsync(kullanici);
+            return View();
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SifreDegistir(string mevcutSifre, string yeniSifre, string yeniSifreTekrar)
+        {
+            var kullanici = await _userManager.GetUserAsync(User);
+            if (kullanici == null) return RedirectToAction(nameof(GirisYap));
+
+            ViewBag.SifreVar = await _userManager.HasPasswordAsync(kullanici);
+            if (!(bool)ViewBag.SifreVar)
+            {
+                return View();
+            }
+
+            if (string.IsNullOrWhiteSpace(mevcutSifre) || string.IsNullOrWhiteSpace(yeniSifre))
+            {
+                ModelState.AddModelError("", "Lütfen tüm alanları doldurun.");
+                return View();
+            }
+
+            if (yeniSifre != yeniSifreTekrar)
+            {
+                ModelState.AddModelError("", "Yeni şifre ile tekrarı aynı değil.");
+                return View();
+            }
+
+            var sonuc = await _userManager.ChangePasswordAsync(kullanici, mevcutSifre, yeniSifre);
+            if (!sonuc.Succeeded)
+            {
+                foreach (var hata in sonuc.Errors)
+                {
+                    ModelState.AddModelError("", hata.Description);
+                }
+                return View();
+            }
+
+            // Oturum yenilenir; kullanıcı çıkış yapmadan devam eder
+            await _signInManager.RefreshSignInAsync(kullanici);
+            TempData["SifreMesaj"] = "Şifren başarıyla değiştirildi.";
+            return RedirectToAction(nameof(SifreDegistir));
         }
 
         private IActionResult GirisHatasi(string mesaj, string? returnUrl)

@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Sunucuya özel gizli ayarlar (şifre, API anahtarları) - asla commit edilmez
+appsettings.Production.json

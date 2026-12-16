@@ -71,14 +71,41 @@ Konum: proje klasörü (`HayalimdekiGezi\DEGISIKLIK_KAYDI.md`) ve claude.ai'deki
 - **Klasör düzeni**: tek seferlik script/veri dosyaları `Scripts/` klasörüne taşındı (indirme script'leri `..\wwwroot` yolunu kullanıyor); `Kontrol_Sorgulari.sql` silindi; "Yapıştırılan metin(3).txt" → `Scripts/Koordinat_Notlari.txt`.
 - İndirme script'leri: Wikimedia standart küçük boyut (960 px) kullanıyor; 429'da bekleyip tekrar deniyor, inmiş olanları atlıyor.
 - Eski (lisansı belirsiz) şehir resimleri `wwwroot/images/sehirler/` kökünden silindi; klasörde sadece `wiki/` ve `varsayilan.jpg` kaldı.
+- **GitHub**: tüm değişiklikler `bbcd4b8` commit'iyle `github.com/mustafadover/HayalimdekiGezi` (master) deposuna gönderildi. Commit'te gizli bilgi yok (anahtarlar User Secrets'ta, .bak yedekler depo dışında).
 
 ---
 
+## 12 Aralık 2026 – GitHub hesabı
+- Sorun: depolar "Public" görünse de giriş yapmamış ziyaretçilere profil ve depolar 404 veriyor (GitHub hesabı gizlemiş).
+- Olası neden: 11 ay önce hesaba eklenmiş spam deposu `conceptdraw-project-mac-unlocked-edition` (sahte "free download" sayfası).
+- Kontroller: güvenlik kaydı (son 90 gün) temiz; yetkili uygulamalar resmi (GitHub Android, Visual Studio, VS Code); 2 token hiç kullanılmamış, tam yetkili `myvbk` token'ının silinmesi önerildi.
+- Yapılan: spam deposu silindi, GitHub'a yeniden etkinleştirme (reinstatement) talebi gönderildi (12.12.2026). Yanıt mustafa.dover@gmail.com adresine gelecek.
+
+## 16 Aralık 2026 – Yayına alma (MonsterASP.NET ücretsiz plan)
+- Karar: önce ücretsiz barındırma; site ilgi görürse alan adı (Cloudflare .com ≈ 10,4 $/yıl) + MonsterASP Premium.
+- **Web sitesi**: `hayalimdekigezi.runasp.net` (site118627, Free, EU, .NET 10 destekli, 256 MB RAM, 5 GB disk).
+- **Veritabanı**: `db88441.databaseasp.net` (MSSQL 2025, Free, 1 GB, collation **Turkish_CI_AS**). Bağlantı sadece barındırılan siteden çalışır.
+- **Veri aktarımı**: `Scripts/Yayin_Yedegi_Al.sql` ile LocalDB yedeği alındı (`C:\Users\Lui\source\repos\HayalimdekiGezi_yayin_2026-12-16.bak`), panelde Backups → Upload BAK file → Restore ile db88441'e yüklendi.
+  - Kontrol (Run T-SQL): 16 tablo; Ilceler 1358, Sehirler 81, Yemekler 134, AspNetUsers 3, RotaPlanlari 3, Ulasim 8, YerOnerileri 4, __EFMigrationsHistory 10 → eksiksiz.
+- **Google Auth Platform**:
+  - Branding: uygulama adı "Hayalimdeki Gezi", ana sayfa `https://hayalimdekigezi.runasp.net`, gizlilik `.../Home/Privacy`, yetkili alan `runasp.net` (logo yok → doğrulama gerekmez).
+  - Audience: **In production** (herkes Gmail ile girebilir).
+  - Clients: JavaScript origin `https://hayalimdekigezi.runasp.net`, redirect `https://hayalimdekigezi.runasp.net/signin-google` eklendi (localhost:7207 duruyor).
+- **Gizli ayarlar**: sunucuda `wwwroot/appsettings.Production.json` (ConnectionStrings:DefaultConnection, Authentication:Google:ClientId/ClientSecret, OpenRouteService:ApiKey). Dosya `.gitignore`'a eklendi, projeye/GitHub'a girmez. Yayın profilinde "sunucudaki fazla dosyaları silme" kapalı (SkipExtraFilesOnServer) → her yayında korunur.
+- **Yayın**: MonsterASP → Deploy → Visual Studio access → WebDeploy açıldı, publish profile içe aktarıldı (`Properties/PublishProfiles/site118627-WebDeploy.pubxml`, git'e girmez). Visual Studio Publish başarılı (Release, ~3,5 dk).
+- **HTTPS**: Let's Encrypt sertifikası (ücretsiz, otomatik yenilenir, ilk bitiş 04.03.2027) + "Force redirect to HTTPS" açık. Sertifika devreye girene kadar birkaç dakika "bağlantı sıfırlandı" hatası verdi, sonra düzeldi.
+- **Canlı test** (`https://hayalimdekigezi.runasp.net`): tüm ana sayfalar 200, şehir (81) / yemek (98) / ana sayfa görselleri eksiksiz, yer arama (ORS) çalışıyor, 404 sayfası Türkçe, Google ile giriş çalışıyor.
+
+## 16 Aralık 2026 – Yayın sonrası düzeltmeler
+- **Hata sayfası** (`Views/Shared/Error.cshtml`): İngilizce şablon ve "Development Mode" açıklaması kaldırıldı; 404 sayfasıyla aynı tarzda Türkçe "Bir sorun oluştu" sayfası (ana sayfa / bölgeler düğmeleri, küçük hata kodu).
+- **Şifre değiştirme** (yeni): `HesapController.SifreDegistir` (GET/POST, `[Authorize]`) + `Views/Hesap/SifreDegistir.cshtml`. Mevcut şifre + yeni şifre (2 kez); başarıda oturum yenilenir. Google ile açılmış (şifresiz) hesaplara bilgi mesajı gösterir.
+- **Menü** (`_Layout.cshtml`): giriş yapmış kullanıcıya "Şifre" bağlantısı (Çıkış Yap'ın solunda).
+- Yayınlandı (Build → Publish). Admin şifresi canlı sitede yeni "Şifre" sayfasından güçlü bir şifreyle değiştirildi (16.12.2026). Not: bilgisayardaki LocalDB'de eski şifre duruyor; iki veritabanı artık ayrı.
+
 ## Bekleyen / ileride yapılabilecekler
-- **Canlıya alırken (yayına çıkış listesi):**
-  - Google Auth Platform → Clients → "HayalimdekiGezi Web": gerçek alan adının yönlendirme adresini ekle (`https://<alanadi>/signin-google`).
-  - Google Auth Platform → Audience → **Publish app** (o zamana kadar sadece test kullanıcıları girebilir; localhost'ta gerek yok).
-  - User Secrets sunucuda çalışmaz: Google ClientId/Secret ve OpenRouteService anahtarını sunucunun ortam değişkenlerine / ayarlarına taşı.
-  - Bağlantı dizesini LocalDB yerine sunucudaki SQL Server'a göre ayarla, migration'ları uygula, yemek görselleri klasörünü (`wwwroot/images/yemekler/wiki`) yayına dahil et.
+- GitHub destek yanıtını beklemek; hesap açılınca profilin ve HayalimdekiGezi'nin dışarıdan görünürlüğünü kontrol etmek.
+- 3 kullanıcıdan deneme hesaplarını gerekirse silmek.
+- Son değişiklikleri GitHub'a göndermek (`.gitignore`, `Scripts/Yayin_Yedegi_Al.sql`, hata sayfası, şifre değiştirme, `DEGISIKLIK_KAYDI.md`).
+- Kodda değişiklik olunca: Visual Studio → Publish (veritabanı değişikliği varsa ayrıca sunucu veritabanına uygulanmalı).
 - 37 yemeğe kendi fotoğraflarını yüklemek (Yemek düzenleme ekranından).
-- Git'e commit.
+- Site ilgi görürse: alan adı (Cloudflare) + MonsterASP Premium.

@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Şifre Değiştir";
+    var sifreVar = ViewBag.SifreVar as bool? ?? true;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Şifre Değiştir</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SifreMesaj"] is string mesaj)
+                    {
+                        <div class="alert alert-success">@mesaj</div>
+                    }
+
+                    @if (!sifreVar)
+                    {
+                        <p class="text-muted mb-0">
+                            Hesabına Google ile giriş yaptığın için bu sitede ayrı bir şifren yok.
+                            Şifre işlemlerini Google hesabından yönetebilirsin.
+                        </p>
+                    }
+                    else
+                    {
+                        <form asp-action="SifreDegistir" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Mevcut şifre</label>
+                                <input type="password" name="mevcutSifre" class="form-control" autocomplete="current-password" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Yeni şifre</label>
+                                <input type="password" name="yeniSifre" class="form-control" autocomplete="new-password" required />
+                                <div class="form-text">En az 6 karakter; büyük harf, küçük harf, rakam ve sembol içermeli. Uzun bir şifre (12+ karakter) daha güvenlidir.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Yeni şifre (tekrar)</label>
+                                <input type="password" name="yeniSifreTekrar" class="form-control" autocomplete="new-password" required />
+                            </div>
+
+                            <div class="text-danger mb-3" asp-validation-summary="ModelOnly"></div>
+
+                            <button type="submit" class="btn btn-primary w-100">Şifreyi Değiştir</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
