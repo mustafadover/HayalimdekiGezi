@@ -78,7 +78,11 @@
             {
                 <div class="col-md-4">
                     <a asp-controller="Yemek" asp-action="Index" class="text-decoration-none">
-                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-light">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-light position-relative">
+                            @if (yemek.ResimUrl?.Contains("/yemekler/ai/") == true)
+                            {
+                                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2 fw-normal" title="Bu görsel yapay zekâ ile oluşturulmuştur; yemeğin gerçek fotoğrafı değildir.">Temsili görsel</span>
+                            }
                             <img src="@(string.IsNullOrWhiteSpace(yemek.ResimUrl) ? "/images/yemekler/varsayilan.jpg" : yemek.ResimUrl)"
                                  class="card-img-top" alt="@yemek.YemekAdi" loading="lazy"
                                  style="height: 160px; object-fit: cover;">

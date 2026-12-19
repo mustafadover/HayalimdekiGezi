@@ -109,9 +109,19 @@ Konum: proje klasörü (`HayalimdekiGezi\DEGISIKLIK_KAYDI.md`) ve claude.ai'deki
 - Sorun: telefon/tablette "Ulaşım ve Rota" sayfasında üst menü görünmüyordu (diğer sayfalarda vardı).
 - Neden: `_Layout.cshtml` düzeni `body { height: 100vh; overflow: hidden }` + içerik kutusu kendi içinde kayıyordu. Telefonda 100vh adres çubuğu yüzünden ekrandan uzun; menüdeki bağlantı `/Ulasim#rotaPlanlayici` bölüme atlarken sayfanın tamamını da kaydırıp menüyü ekran dışına itiyordu, `overflow: hidden` yüzünden geri kaydırılamıyordu.
 - Çözüm (`_Layout.cshtml`): sayfa normal kayıyor; menü `position: sticky; top: 0` ile üstte sabit; `min-height: 100dvh`; `section[id] { scroll-margin-top: 90px }` (bölüm başlığı menünün altında kalmasın). Alt bilgi artık sayfanın sonunda (kısa sayfalarda yine en altta).
-- Mobil görünümde (375 px) test edildi: kaydırınca menü üstte kalıyor, hamburger menü açılıyor. Yayına alınması için Build → Publish.
+- Mobil görünümde (375 px) test edildi: kaydırınca menü üstte kalıyor, hamburger menü açılıyor. Yayınlandı; kullanıcı telefonda düzeldiğini doğruladı (19.12.2026).
+
+## 19 Aralık 2026 – Fotoğrafsız 37 yemeğe temsili (yapay zekâ) görsel
+- Commons'ta yeniden arama: 37 yemekten sadece Amasra Salatası ("neredeyse" Amasra) ve Melocan (ham filiz) için uygun fotoğraf vardı; Sembusek.jpg lisansı şüpheli. Google Görseller'deki fotoğraflar telifli (yemek siteleri, AA, Instagram) → kullanılmadı.
+- Çözüm: Google Gemini ile her yemek için gerçekçi, aynı tarzda (ahşap masa, doğal ışık, 4:3, yazısız) **temsili görsel** üretildi. Tarifler sitedeki açıklamalardan.
+- Her görsel Google Görseller'deki gerçek fotoğraflarla karşılaştırıldı; 8'i yeniden üretildi: Zafer Gazozu (renksiz sade gazoz), Giresun Simidi (burgusuz, açık renk), Gömme (kömbe biçimi), Gökçümen Hamursuzu (yassı kat kat), Malay (kaşık malayı), Guymak (tepside kızarmış, dilimli), Omaç Helvası (şekilli, cevizli), Çine Köftesi (küçük yuvarlak).
+- Dosyalar: `wwwroot/images/yemekler/ai/*.jpg` (37 adet, 1100×825, toplam ~6,7 MB).
+- **"Temsili görsel" etiketi**: `ResimUrl` içinde `/yemekler/ai/` olan görsellerde gösterilir — `Views/Yemek/Index.cshtml`, `Views/Home/Index.cshtml`, `Views/Sehir/Details.cshtml`.
+- **Görsel Kaynakları** (`Views/Home/GorselKaynaklari.cshtml`): "Temsili yemek görselleri" açıklama bölümü eklendi.
+- **Veritabanı**: `Scripts/Yemek_AI_Gorselleri_Guncelle.sql` — yalnızca varsayılan görseli olan 37 yemeğin ResimUrl'ini günceller; ayrıca Zafer Gazozu açıklamasındaki hata düzeltilir ("çilek aromalı" → renksiz sade gazoz). LocalDB ve canlı veritabanında (MonsterASP Run T-SQL) ayrı ayrı çalıştırılmalı.
+- Yayınlandı ve canlı veritabanında çalıştırıldı (19.12.2026): GuncellenenYemek 37, DuzeltilenAciklama 1, VarsayilanKalan 0. Canlı kontrol: Lezzetler sayfasında 37 temsili görsel yükleniyor, 37 etiket görünüyor, "Görsel yakında" kalmadı; 134 yemeğin hepsi görselli.
 
 ## Bekleyen / ileride yapılabilecekler
 - Kodda değişiklik olunca: Visual Studio → Publish (veritabanı değişikliği varsa ayrıca sunucu veritabanına uygulanmalı).
-- 37 yemeğe kendi fotoğraflarını yüklemek (Yemek düzenleme ekranından).
+- İleride gerçek fotoğraf bulunursa temsili görsellerin yerine konabilir (Yemek düzenleme ekranından; etiket kendiliğinden kalkar).
 - Site ilgi görürse: alan adı (Cloudflare) + MonsterASP Premium.

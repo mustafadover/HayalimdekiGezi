@@ -49,6 +49,11 @@
                              alt="@yemek.YemekAdi"
                              style="height: 220px; object-fit: cover;">
 
+                        @if (yemek.ResimUrl?.Contains("/yemekler/ai/") == true)
+                        {
+                            <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 fw-normal" title="Bu görsel yapay zekâ ile oluşturulmuştur; yemeğin gerçek fotoğrafı değildir.">Temsili görsel</span>
+                        }
+
                         <span class="badge bg-primary position-absolute top-0 start-0 m-3 fs-6 rounded-pill shadow">
                             📍 @(yemek.Sehir != null ? yemek.Sehir.Adi : "Bilinmeyen Şehir")
                         </span>

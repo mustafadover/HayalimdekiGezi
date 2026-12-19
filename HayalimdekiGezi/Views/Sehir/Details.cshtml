@@ -103,7 +103,11 @@
                         <div class="col">
                             <div class="card h-100 shadow-sm border-0 bg-light rounded-3 overflow-hidden">
                                 <div class="row g-0 h-100">
-                                    <div class="col-4">
+                                    <div class="col-4 position-relative">
+                                        @if (yemek.ResimUrl?.Contains("/yemekler/ai/") == true)
+                                        {
+                                            <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-1 fw-normal" style="font-size:.65rem" title="Bu görsel yapay zekâ ile oluşturulmuştur; yemeğin gerçek fotoğrafı değildir.">Temsili görsel</span>
+                                        }
                                         <img src="@(!string.IsNullOrEmpty(yemek.ResimUrl) ? yemek.ResimUrl : "/images/yemekler/varsayilan.jpg")"
                                              class="img-fluid h-100 w-100" loading="lazy"
                                              alt="@yemek.YemekAdi"
