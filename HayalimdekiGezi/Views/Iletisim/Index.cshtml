@@ -1,0 +1,128 @@
+﻿@model HayalimdekiGezi.Models.IletisimMesaji
+@{
+    ViewData["Title"] = "Hakkında ve İletişim";
+    ViewData["Description"] = "HayalimdekiGezi'nin hikâyesi: Fullstack Development eğitiminden doğan bir gezi rehberi projesi. Öneri, görüş ve iş teklifleri için iletişim formu.";
+    var tamam = TempData["IletisimTamam"] as bool? == true;
+}
+
+<div class="container py-4" style="max-width: 960px;">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <h1 class="fw-bold mb-3"><i class="bi bi-compass-fill text-primary me-2"></i>Hakkında</h1>
+
+            <p class="lead text-secondary">
+                HayalimdekiGezi; Türkiye'nin 81 şehrini, 1.300'den fazla gezilecek yerini ve yöresel lezzetlerini
+                bir araya getiren ücretsiz bir gezi rehberi.
+            </p>
+
+            <h2 class="h5 fw-bold mt-4">Projenin hikâyesi</h2>
+            <p>
+                Bu site, 2026'da tamamladığım 200 saatlik <strong>Fullstack Development</strong> eğitiminde
+                öğrendiklerimi gerçek bir projede uygulamak için başladı. Kursta temelini attığım uygulamayı
+                kendi başıma büyüttüm: veritabanını yüzlerce yerle doldurdum, koordinatları tek tek kontrol ettim;
+                harita üzerinde rota planlayıcı, Google ile giriş, kaydedilip paylaşılabilen rotalar ekledim
+                ve sonunda siteyi yayına aldım.
+            </p>
+            <p>
+                Yani burası hem bir gezi rehberi hem de öğrenmeye devam ettiğim yaşayan bir proje.
+                Yeni özellikler ve bilgiler zamanla eklenmeye devam edecek.
+            </p>
+
+            <h2 class="h5 fw-bold mt-4">Geliştirici</h2>
+            <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0 fw-bold"
+                     style="width:56px;height:56px;font-size:1.25rem;" aria-hidden="true">MD</div>
+                <div>
+                    <div class="fw-bold">Mustafa Döver</div>
+                    <div class="small text-muted mb-2">Nevşehir</div>
+                    <p class="mb-0">
+                        1999'dan bu yana bilgisayar, ağ ve sunucu sistemlerinde kurulum, bakım ve teknik destek
+                        alanında çalışıyorum. Bilgisayar Programcılığı önlisans eğitimimi, 2026'da Skilled Hub
+                        Fullstack Development programıyla güncelledim; artık yazılım geliştirme tarafına ağırlık veriyorum.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="h6 fw-bold mt-4 text-secondary">Kullanılan teknolojiler</h2>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge rounded-pill text-bg-light border">C#</span>
+                <span class="badge rounded-pill text-bg-light border">ASP.NET Core MVC (.NET 10)</span>
+                <span class="badge rounded-pill text-bg-light border">Entity Framework Core</span>
+                <span class="badge rounded-pill text-bg-light border">SQL Server</span>
+                <span class="badge rounded-pill text-bg-light border">ASP.NET Core Identity</span>
+                <span class="badge rounded-pill text-bg-light border">Google ile giriş</span>
+                <span class="badge rounded-pill text-bg-light border">JavaScript</span>
+                <span class="badge rounded-pill text-bg-light border">Bootstrap</span>
+                <span class="badge rounded-pill text-bg-light border">OpenStreetMap</span>
+                <span class="badge rounded-pill text-bg-light border">OpenRouteService</span>
+            </div>
+
+            <h2 class="h5 fw-bold mt-4">Bana ulaş</h2>
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <i class="bi bi-envelope text-primary me-2"></i>
+                    <a href="mailto:musdov50@gmail.com?subject=HayalimdekiGezi">musdov50@gmail.com</a>
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-github text-primary me-2"></i>
+                    <a href="https://github.com/mustafadover" target="_blank" rel="noopener">github.com/mustafadover</a>
+                </li>
+            </ul>
+            <p class="small text-muted">
+                Öneri, görüş, hata bildirimi ya da iş teklifleri için yandaki formu kullanabilir veya doğrudan e-posta gönderebilirsin.
+                Yeni bir yer önermek istersen <a asp-controller="YerOnerisi" asp-action="Create">Yer Öner</a> sayfasını kullan.
+            </p>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="h4 fw-bold mb-3"><i class="bi bi-chat-dots text-primary me-2"></i>İletişim formu</h2>
+
+                    @if (tamam)
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle me-1"></i> Mesajın ulaştı, teşekkürler! En kısa sürede e-posta ile dönüş yapacağım.
+                        </div>
+                    }
+
+                    <form asp-action="Index" method="post" novalidate>
+                        <div class="text-danger small mb-2" asp-validation-summary="ModelOnly"></div>
+
+                        @* Bal tuzağı: insanlar görmez, botlar doldurur *@
+                        <div style="position:absolute; left:-10000px;" aria-hidden="true">
+                            <label>Web siteniz <input type="text" name="webSitesi" tabindex="-1" autocomplete="off" /></label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="form-label">Adın</label>
+                            <input asp-for="AdSoyad" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Eposta" class="form-label">E-posta adresin</label>
+                            <input asp-for="Eposta" type="email" class="form-control" autocomplete="email" />
+                            <span asp-validation-for="Eposta" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Konu" class="form-label">Konu <span class="text-muted small">(isteğe bağlı)</span></label>
+                            <input asp-for="Konu" class="form-control" />
+                            <span asp-validation-for="Konu" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Mesaj" class="form-label">Mesajın</label>
+                            <textarea asp-for="Mesaj" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Mesaj" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                            <i class="bi bi-send me-1"></i> Gönder
+                        </button>
+                        <p class="small text-muted mt-2 mb-0">
+                            Adın ve e-posta adresin sadece sana dönüş yapmak için kullanılır, kimseyle paylaşılmaz.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

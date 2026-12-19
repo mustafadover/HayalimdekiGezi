@@ -50,8 +50,41 @@
         }
     </form>
 
-    <div class="card border-0 shadow-sm rounded-4 p-4">
-        <div class="table-responsive">
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4">
+        @* Telefon ve tablet: kart listesi. Satırın tamamına dokununca detay sayfası açılır. *@
+        <div class="d-md-none">
+            @if (!Model.Any())
+            {
+                <p class="text-center text-muted py-4 mb-0">Aramanıza uygun yer bulunamadı.</p>
+            }
+            <div class="list-group list-group-flush">
+                @foreach (var item in Model)
+                {
+                    <div class="list-group-item px-1 py-3">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                            <div class="flex-grow-1" style="min-width: 0;">
+                                <span class="badge bg-primary rounded-pill mb-1">@item.Sehir?.Adi</span>
+                                <div class="fw-bold">@item.IlceAdi</div>
+                                <div class="small text-muted" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                                    @(string.IsNullOrEmpty(item.Aciklama) ? "-" : item.Aciklama)
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-right text-primary fs-5 flex-shrink-0"></i>
+                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="d-flex gap-2 mt-2">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil-square"></i> Düzenle</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Sil</a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        @* Bilgisayar: tablo görünümü *@
+        <div class="table-responsive d-none d-md-block">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
@@ -72,7 +105,7 @@
                             <td>
                                 <span class="badge bg-primary px-3 py-2 rounded-pill">@item.Sehir?.Adi</span>
                             </td>
-                            <td class="fw-bold">@item.IlceAdi</td>
+                            <td class="fw-bold"><a asp-action="Details" asp-route-id="@item.Id" class="text-dark text-decoration-none">@item.IlceAdi</a></td>
                             <td class="text-truncate" style="max-width: 320px;" title="@item.Aciklama">
                                 @(string.IsNullOrEmpty(item.Aciklama) ? "-" : item.Aciklama)
                             </td>

@@ -1,9 +1,21 @@
+@inject IConfiguration Config
+@inject IWebHostEnvironment Env
+@inject HayalimdekiGezi.Data.VeritabaniContext Db
 <!DOCTYPE html>
 <html lang="tr" class="h-100">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - HayalimdekiGezi</title>
+    <meta name="description" content="@(ViewData["Description"] as string ?? "Türkiye'nin 81 şehri, 1.300'den fazla gezilecek yeri ve yöresel lezzetleri için ücretsiz gezi rehberi. Rotanı planla, yol üstündeki yerleri keşfet.")" />
+    @if (Env.EnvironmentName == "Production")
+    {
+        var gscKod = Config["GoogleSearchConsole:Dogrulama"];
+        if (!string.IsNullOrWhiteSpace(gscKod))
+        {
+            <meta name="google-site-verification" content="@gscKod" />
+        }
+    }
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
@@ -87,12 +99,26 @@
                             </a>
                         </li>
 
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover" asp-controller="Iletisim" asp-action="Index"><i class="bi bi-info-circle me-1"></i> Hakkında</a></li>
+
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
                                    asp-controller="YerOnerisi" asp-action="Bekleyenler">
                                     <i class="bi bi-hourglass-split me-1"></i> Bekleyenler
+                                </a>
+                            </li>
+                            var yeniMesaj = 0;
+                            try { yeniMesaj = Db.IletisimMesajlari.Count(m => !m.Okundu); } catch { }
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold px-2 rounded-pill nav-hover"
+                                   asp-controller="Iletisim" asp-action="Mesajlar">
+                                    <i class="bi bi-envelope me-1"></i> Mesajlar
+                                    @if (yeniMesaj > 0)
+                                    {
+                                        <span class="badge bg-danger rounded-pill ms-1">@yeniMesaj</span>
+                                    }
                                 </a>
                             </li>
                         }
@@ -140,11 +166,12 @@
         <div class="container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
                 <div class="mb-2 mb-md-0 fw-medium text-secondary">
-                    <i class="bi bi-compass-fill text-primary me-1"></i> &copy; 2026 - HayalimdekiGezi
+                    <i class="bi bi-compass-fill text-primary me-1"></i> &copy; 2026 HayalimdekiGezi · <a asp-controller="Iletisim" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">Mustafa Döver</a>
                 </div>
-                <div class="d-flex gap-4">
+                <div class="d-flex flex-wrap justify-content-center gap-3">
                     <a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">Anasayfa</a>
                     <a asp-controller="Ulasim" asp-action="Index" asp-fragment="rotaPlanlayici" class="text-secondary text-decoration-none hover-text-primary">Ulaşım ve Rota</a>
+                    <a asp-controller="Iletisim" asp-action="Index" class="text-secondary text-decoration-none hover-text-primary">İletişim</a>
                     <a asp-controller="Home" asp-action="Privacy" class="text-secondary text-decoration-none hover-text-primary">Gizlilik</a>
                     <a asp-controller="Home" asp-action="GorselKaynaklari" class="text-secondary text-decoration-none hover-text-primary">Görsel Kaynakları</a>
                 </div>
@@ -159,5 +186,12 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
+    @* Ziyaretçi istatistiği: Cloudflare Web Analytics (çerezsiz). Sadece yayındaki sitede ve token girilmişse çalışır. *@
+    @{ var cfToken = Config["CloudflareAnalytics:Token"]; }
+    @if (Env.EnvironmentName == "Production" && !string.IsNullOrWhiteSpace(cfToken))
+    {
+        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "@cfToken"}'></script>
+    }
 </body>
 </html>

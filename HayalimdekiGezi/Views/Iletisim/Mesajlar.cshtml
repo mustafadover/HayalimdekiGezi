@@ -1,0 +1,59 @@
+﻿@model List<HayalimdekiGezi.Models.IletisimMesaji>
+@{
+    ViewData["Title"] = "Gelen Mesajlar";
+    var tr = TimeZoneInfo.FindSystemTimeZoneById(OperatingSystem.IsWindows() ? "Turkey Standard Time" : "Europe/Istanbul");
+    var okunmamis = Model.Count(m => !m.Okundu);
+}
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 fw-bold m-0"><i class="bi bi-envelope text-primary me-2"></i>Gelen Mesajlar</h1>
+        <span class="text-muted small">@Model.Count mesaj · @okunmamis okunmamış</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-light border text-muted">Henüz mesaj yok.</div>
+    }
+
+    @foreach (var m in Model)
+    {
+        var tarih = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(m.Tarih, DateTimeKind.Utc), tr);
+        <div class="card border-0 shadow-sm rounded-4 mb-3 @(m.Okundu ? "opacity-75" : "border-start border-4 border-primary")">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                    <div>
+                        @if (!m.Okundu)
+                        {
+                            <span class="badge bg-primary me-1">Yeni</span>
+                        }
+                        <strong>@m.AdSoyad</strong>
+                        <a href="mailto:@m.Eposta?subject=@Uri.EscapeDataString("Re: " + (m.Konu ?? "HayalimdekiGezi"))" class="ms-1 small">@m.Eposta</a>
+                    </div>
+                    <span class="text-muted small">@tarih.ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(m.Konu))
+                {
+                    <div class="fw-semibold mb-1">@m.Konu</div>
+                }
+                <p class="mb-3" style="white-space: pre-line;">@m.Mesaj</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="mailto:@m.Eposta?subject=@Uri.EscapeDataString("Re: " + (m.Konu ?? "HayalimdekiGezi"))" class="btn btn-sm btn-primary">
+                        <i class="bi bi-reply"></i> Yanıtla
+                    </a>
+                    <form asp-action="OkunduYap" method="post" class="m-0">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <input type="hidden" name="okundu" value="@(m.Okundu ? "false" : "true")" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                            @(m.Okundu ? "Okunmadı yap" : "Okundu yap")
+                        </button>
+                    </form>
+                    <form asp-action="Sil" method="post" class="m-0" onsubmit="return confirm('Bu mesaj silinsin mi?');">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Sil</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

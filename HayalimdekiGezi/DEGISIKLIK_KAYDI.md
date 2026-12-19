@@ -121,7 +121,39 @@ Konum: proje klasörü (`HayalimdekiGezi\DEGISIKLIK_KAYDI.md`) ve claude.ai'deki
 - **Veritabanı**: `Scripts/Yemek_AI_Gorselleri_Guncelle.sql` — yalnızca varsayılan görseli olan 37 yemeğin ResimUrl'ini günceller; ayrıca Zafer Gazozu açıklamasındaki hata düzeltilir ("çilek aromalı" → renksiz sade gazoz). LocalDB ve canlı veritabanında (MonsterASP Run T-SQL) ayrı ayrı çalıştırılmalı.
 - Yayınlandı ve canlı veritabanında çalıştırıldı (19.12.2026): GuncellenenYemek 37, DuzeltilenAciklama 1, VarsayilanKalan 0. Canlı kontrol: Lezzetler sayfasında 37 temsili görsel yükleniyor, 37 etiket görünüyor, "Görsel yakında" kalmadı; 134 yemeğin hepsi görselli.
 
+## 19 Aralık 2026 – Ziyaretçi sayacı (hazırlık)
+- **Cloudflare Web Analytics** için kod hazır (çerezsiz, ücretsiz): `_Layout.cshtml` sonunda beacon script'i; yalnızca Production ortamında ve `appsettings.json` → `CloudflareAnalytics:Token` doluysa çalışır (localhost sayılmaz). Token gizli değildir (sayfa kaynağında görünür), appsettings.json'da durabilir.
+- **Gizlilik** (`Views/Home/Privacy.cshtml`): Cloudflare Web Analytics maddesi eklendi.
+- Cloudflare hesabı açıldı (Google ile), Web Analytics'e `hayalimdekigezi.runasp.net` eklendi; token `appsettings.json`'a yazıldı. Script Cloudflare'in yeni biçimine göre `type="module"`. Ziyaret istatistikleri: Cloudflare paneli → Analytics & Logs → Web Analytics.
+
+## 19 Aralık 2026 – Google'a tanıtma (SEO) hazırlığı
+- **Site haritası** (yeni `Controllers/SitemapController.cs`): `/sitemap.xml` dinamik üretilir — ana sayfalar + 81 şehir (`/Sehir/Details/{id}`) + tüm gezilecek yerler (`/Ilce/Details/{id}`, ~1.358). 1 saat önbellek.
+- **robots.txt** (aynı controller, `/robots.txt`): her şeye izin; `/Hesap/`, `/Rota/Planlarim`, `/YerOnerisi/` taranmaz; site haritası adresi bildirilir.
+- **Meta açıklama** (`_Layout.cshtml`): varsayılan `<meta name="description">` (sayfa `ViewData["Description"]` ile özelleştirebilir).
+- **Search Console doğrulaması**: `_Layout.cshtml` Production'da `appsettings.json` → `GoogleSearchConsole:Dogrulama` doluysa `google-site-verification` meta etiketini basar.
+- Search Console'da URL ön eki mülkü (`https://hayalimdekigezi.runasp.net/`) eklendi; doğrulama **HTML dosyası** yöntemiyle: `wwwroot/googledac78bf38ecf4bcf.html` (silinmemeli, yoksa doğrulama düşer). Meta etiket yolu kullanılmadı (appsettings'teki `GoogleSearchConsole:Dogrulama` boş kalabilir).
+- Yayınlandı ve canlı kontrol edildi (19.12.2026): `/sitemap.xml` 1.446 adres (7 ana sayfa + 81 şehir + 1.358 yer), `/robots.txt` ve meta açıklama yerinde, Cloudflare sayacı sayfada.
+- Search Console: sahiplik doğrulandı, `sitemap.xml` gönderildi → durum **Başarılı**, 1.446 sayfa keşfedildi. Google'da görünmesi birkaç gün–birkaç hafta sürebilir; Search Console → Performans/Sayfalar'dan izlenebilir.
+
+## 19 Aralık 2026 – Bölgeler sayfası telefonda
+- Sorun: telefonda Bölgeler tablosu ekrana sığmıyor, detay ("İncele") düğmesine ulaşmak için yana kaydırmak gerekiyordu.
+- Çözüm (`Views/Ilce/Index.cshtml`): telefon/tablette (md altı) tablo yerine kart listesi — şehir etiketi, yer adı, 2 satır açıklama ve sağda ok; satırın tamamına dokununca detay açılır. Admin'e Düzenle/Sil düğmeleri altta. Bilgisayarda tablo aynen duruyor; yer adı da artık detaya bağlantı.
+
+## 19 Aralık 2026 – Hakkında ve iletişim
+- **Hakkında / İletişim sayfası** (yeni `Controllers/IletisimController.cs`, `Views/Iletisim/Index.cshtml`, adres `/Iletisim`): site tanıtımı, "Nevşehir'den Mustafa Döver tarafından geliştirildi", e-posta (`musdov50@gmail.com`) ve GitHub bağlantısı, iletişim formu (ad, e-posta, konu, mesaj).
+- **Hakkında metni** CV'ye göre zenginleştirildi: "Projenin hikâyesi" (2026 Skilled Hub 200 saatlik Fullstack Development eğitiminde öğrenilenlerin gerçek projede uygulanıp geliştirilmesi), "Geliştirici" kartı (1999'dan beri bilişim/teknik destek, Bilgisayar Programcılığı önlisans), "Kullanılan teknolojiler" etiketleri. Telefon numarası ve işyeri bilgisi bilerek konmadı.
+- **Spam koruması**: gizli bal tuzağı alanı + aynı IP'den 10 dakikada en fazla 3 mesaj + antiforgery.
+- **Mesajlar** (admin, `/Iletisim/Mesajlar`): gelen mesajlar listesi, okunmamışlar üstte; Yanıtla (mailto), Okundu/Okunmadı yap, Sil. Menüde "Mesajlar" bağlantısı ve okunmamış sayısı rozeti (yalnız admin).
+- E-posta bildirimi yok (MonsterASP ücretsiz plan e-posta göndermiyor) → yeni mesajlar panelden takip edilir.
+- **Model** `Models/IletisimMesaji.cs` + `VeritabaniContext.IletisimMesajlari` → yeni tablo `IletisimMesajlari` (migration gerekli).
+- **Menü/alt bilgi** (`_Layout.cshtml`): "Hakkında" menüde; alt bilgide "© 2026 HayalimdekiGezi · Mustafa Döver" ve "İletişim" bağlantısı; alt bilgi bağlantıları telefonda alt satıra kayıyor.
+- **Site haritası**: `/Iletisim` eklendi.
+- **Migration** `20261219190159_IletisimMesajlari` (yalnızca IletisimMesajlari tablosu). Canlı veritabanı: `Scripts/Iletisim_Tablosu_Canli.sql` (Run T-SQL, tekrar çalıştırılabilir) → TabloVar 1, MigrationKaydi 1.
+- Yayınlandı ve canlı kontrol edildi (19.12.2026): `/Iletisim` açılıyor (Hakkında, Projenin hikâyesi, Geliştirici, Teknolojiler, form + antiforgery + bal tuzağı), e-posta musdov50@gmail.com, menüde "Hakkında", alt bilgide ad; Bölgeler'de telefon kartları (25/sayfa) ve masaüstü tablo; site haritası 1.447 adres (`/Iletisim` dahil).
+- Canlı form testi (kullanıcı, 19.12.2026 22:11): mesaj kaydedildi, admin Mesajlar sayfasında "Yeni" etiketiyle ve doğru Türkiye saatiyle göründü.
+
 ## Bekleyen / ileride yapılabilecekler
 - Kodda değişiklik olunca: Visual Studio → Publish (veritabanı değişikliği varsa ayrıca sunucu veritabanına uygulanmalı).
 - İleride gerçek fotoğraf bulunursa temsili görsellerin yerine konabilir (Yemek düzenleme ekranından; etiket kendiliğinden kalkar).
+- Ziyaretçi sayısı: Cloudflare → Analytics & Logs → Web Analytics. Google'dan gelen aramalar: Search Console → Performans.
 - Site ilgi görürse: alan adı (Cloudflare) + MonsterASP Premium.
